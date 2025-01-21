@@ -19,6 +19,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
         <body>
             <h1>Hola desde un servidor Python</h1>
             <p>Este es un servidor simple que responde a solicitudes GET.</p>
+            <img src='https://www.python.org/static/community_logos/python-logo-master-v3-TM.png' alt='Python Logo'> 
         </body>
         </html>"""
 
