@@ -35,6 +35,8 @@ class TestSimpleHTTPServer(unittest.TestCase):
         # Verifica que el contenido HTML esperado esté en la respuesta
         self.assertIn("<h1>Hola desde un servidor Python</h1>", response.text)
         self.assertIn("<p>Este es un servidor simple que responde a solicitudes GET.</p>", response.text)
+        self.assertIn("<p>Web del “El Duo Aesthetic”.</p>", response.text)
+        self.assertIn("<img src='https://www.python.org/static/community_logos/python-logo-master-v3-TM.png' alt='Python Logo'>", response.text)
 
 
 if __name__ == '__main__':
