@@ -1,0 +1,29 @@
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #002b5c; /* Azul oscuro marino */
+  color: #fff;
+  padding: 5px 20px;
+}
+
+.header .logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.header-right a {
+  margin-left: 15px;
+}
+
+.header-right a img {
+  filter: brightness(0) invert(1); /* Blanco para íconos */
+  transition: transform 0.2s;
+}
+
+.header-right img:hover {
+  transform: scale(1.1);
+}

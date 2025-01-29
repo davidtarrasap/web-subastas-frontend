@@ -1,0 +1,17 @@
+/* Columna Derecha */
+.right-column {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #9aadd3;
+  padding: 0px;
+  border-radius: 0px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.right-column .decorative-video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
