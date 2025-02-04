@@ -13,17 +13,27 @@
   font-weight: bold;
   color: #fff;
   text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.header .logo:hover {
+  transform: scale(1.1);
 }
 
 .header-right a {
   margin-left: 15px;
+  color: white;         
+  transition: color 0.3s;
+  display: inline-block; /* Necesario para que funcione el transform en los <a> */ 
 }
 
-.header-right a img {
-  filter: brightness(0) invert(1); /* Blanco para íconos */
-  transition: transform 0.2s;
+.header-right i {
+  color: white;  
+  font-size: 24px; 
+  transition: transform 0.3s ease; /* Transición suave */
 }
 
-.header-right img:hover {
-  transform: scale(1.1);
+.header-right i:hover,
+.header-right a:hover {
+  transform: scale(1.2);
 }
