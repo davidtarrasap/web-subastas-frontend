@@ -2,7 +2,7 @@
 .button {
     padding: 10px 20px;
     border: none;
-    background-color: #002b5c;
+    background-color: #1c3f60;
     color: white;
     border-radius: 5px;
     cursor: pointer;
@@ -28,7 +28,6 @@
 
 /* General Icon Styles */
 .icon {
-    color: white; /* Set the icon color */
     font-size: 24px; /* Base size */
     transition: transform 0.3s ease, color 0.3s ease; /* Smooth scaling and color transitions */
     display: inline-block; /* Ensures scaling works correctly */
