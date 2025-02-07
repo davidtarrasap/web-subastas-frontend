@@ -10,7 +10,9 @@
     <link rel="stylesheet" href="css/login_signin.css">
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/components.css">
-    <script defer src="js/script.js"></script> <!-- Carga el script después del HTML -->
+    <script defer src="js/script.js"></script>
+    <script defer src="js/selectors.js"></script>
+
 </head>
 <body class="layout-container">
     <!-- Header -->
@@ -86,21 +88,20 @@
                     <label for="region">
                         Choose your region:
                     </label>
-                    <select class="form-select">name = "city names" id = "city names"
+                    <select class="form-select" id = "region">
                         <option value="madrid">madrid</option>
-                        <option value="las rozas">las rozas</option>
-                        <option value="majadahonda">majadahonda</option>
-                        <option value="pozuelo">pozuelo</option>
+                        <option value="galicia">valencia</option>
+                        <option value="navarra">andalucia</option>
+                        <option value="valencia">valencia</option>
+                        <option value="andalucia">andalucia</option>
+                        <option value="LaRioja">país vasco</option>
                     </select>
                     <br>
-                    <label for="region">
-                        Choose your region:
+                    <label for="city">
+                        Choose your city:
                     </label>
-                    <select class="form-select">name = "region names" id = "region names"
-                        <option value="madrid">madrid</option>
-                        <option value="país vasco">país vasco</option>
-                        <option value="andalucia">andalucia</option>
-                        <option value="valencia">valencia</option>
+                    <select class="form-select" id = "city" name="city">
+                        <option value="">Selecciona una ciudad</option>
                     </select>
                     <br>
                     <label for = "direccion">
