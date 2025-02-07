@@ -1,0 +1,28 @@
+.search-results-main {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.result-card {
+    display: flex;
+    align-items: center;
+    border: 2px solid #ddd;  /* Borde gris claro */
+    padding: 15px;  /* Espacio interno */
+    border-radius: 8px;  /* Esquinas redondeadas */
+    gap: 15px;  /* Espacio entre elementos */
+}
+
+.item-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover; /*evita distorsion*/
+    border-radius: 8px;
+}
+
+.item-info {
+    flex-grow: 1;
+}

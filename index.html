@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="src/css/main_page.css">
     <link rel="stylesheet" href="src/css/normalize.css">
     <link rel="stylesheet" href="src/css/components.css">
+    <link rel="stylesheet" href="src/css/results.css">
     <script defer src="src/js/script.js"></script> <!-- Carga el script después del HTML -->
 </head>
 
@@ -38,7 +39,6 @@
         <div class = "main-header">
             <a href="index.html" class="logo"><img src="../LOGOS/2.png" alt="Logo" width="50"></a>
             <div class="search-container">
-                
                 <div class="search-bar">
                     <i class="fi fi-rr-search icon"></i>
                     <input type="text" placeholder="Buscar cualquier artículo..." class="search-input">
@@ -69,12 +69,50 @@
     </header>
 
 
-    <main class="home-main">
-
-
-
-
+    <main class="search-results-main">
+        <h2>Resultados de busqueda</h2>
+        <div class = "results-container">
+            <div class = "result-card">
+                <img src = "PRODUCTOS/casco moto.jpg" alt = "Casco de moto" class= "item-image">
+                <div class = "item-info">
+                    <h3>Nombre del artículo</h3>
+                    <p>Descripción del artículo</p>
+                    <p>Oferta actual: 0€</p>
+                    <button class="bid-button">Pujar</button>
+                </div>
+            </div>
+            <div class = "result-card">
+                <img src = "PRODUCTOS/mancuernas.jpg" alt = "Mancuernas" class= "item-image">
+                <div class = "item-info">
+                    <h3>Nombre del artículo2</h3>
+                    <p>Descripción del artículo2</p>
+                    <p>Oferta actual: 10€</p>
+                    <button class="bid-button">Pujar</button>
+                </div>
+            </div>
+            <div class = "result-card">
+                <img src = "PRODUCTOS/sofa.jpg" alt = "Sofa" class= "item-image">
+                <div class = "item-info">
+                    <h3>Nombre del artículo</h3>
+                    <p>Descripción del artículo</p>
+                    <p>Oferta actual: 0€</p>
+                    <button class="bid-button">Pujar</button>
+                </div>
+            </div>
+            <div class = "result-card">
+                <img src = "PRODUCTOS/botas niños.jpg" alt = "Botas de niño" class= "item-image">
+                <div class = "item-info">
+                    <h3>Nombre del artículo2</h3>
+                    <p>Descripción del artículo2</p>
+                    <p>Oferta actual: 10€</p>
+                    <button class="bid-button">Pujar</button>
+                </div>
+            </div>
+        </div>
     </main>
+
+
+
     <!-- Footer -->
     <footer class="footer">
         <main class="footer-container">
