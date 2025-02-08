@@ -10,10 +10,10 @@
 .result-card {
     display: flex;
     align-items: center;
-    border: 2px solid #ddd;  /* Borde gris claro */
-    padding: 15px;  /* Espacio interno */
-    border-radius: 8px;  /* Esquinas redondeadas */
-    gap: 15px;  /* Espacio entre elementos */
+    border: 2px solid #ddd;  
+    padding: 15px;  
+    border-radius: 8px;  
+    gap: 15px;  
 }
 
 .item-image {
