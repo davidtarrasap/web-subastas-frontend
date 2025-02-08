@@ -30,13 +30,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-function validateEmail(email)
+function validateEmail(user)
 {
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    return emailRegex.test(email);
+    return emailRegex.test(user);
 }
 
-function validateEmail(password)
+function validatePassword(password)
 {
     const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
     return passwordRegex.test(password);
@@ -46,3 +46,41 @@ function passwordConfirmation(password, passwordConfirmation)
 {
     return password === passwordConfirmation;
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const registerForm = document.querySelector("#register-container form");
+    
+    if (registerForm)
+    {
+        registerForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const email = document.querySelector("#usuario").value;
+            const password = document.querySelector("#password").value;
+            const confirmPassword = document.querySelector("#confirm_password").value;
+
+            if (!validateEmail(email))
+            {
+                alert("Correo electrónico no valido!");
+                return;
+            }
+
+            if (!validatePassword(password))
+            {
+                alert("La contraseña debe ser de al menos longitud 8 y tener al menos una mayúscula, un número y un carácter especial!");
+                return;
+            }
+
+            if (!passwordConfirmation(password, confirmPassword))
+            {
+                alert("Las contraseñas no coinciden!");
+                return;
+            }
+
+            alert("Usuario registrado correctamente!");
+            registerForm.submit();
+        })
+    }
+
+})
