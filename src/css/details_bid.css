@@ -18,6 +18,24 @@
     border-radius: 10px;
 }
 
+.smaller-image img {
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.smaller-image:hover {
+    opacity: 0.7;
+}
+
+.small_image {
+    width: 150px;
+    height: 650px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
 .auction-details {
     flex: 1;
     display: flex;
@@ -63,8 +81,6 @@
 .button:hover {
     background: #a8c4e2;
 }
-
-
 
 
 @media (max-width: 600px)
