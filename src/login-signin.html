@@ -10,9 +10,9 @@
     <link rel="stylesheet" href="css/login_signin.css">
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/components.css">
-    <script defer src="js/script.js"></script> 
-    <script defer src="js/selector.js"></script> 
-    
+    <script defer src="js/script.js"></script>
+    <script defer src="js/selectors.js"></script>
+
 </head>
 <body class="layout-container">
     <!-- Header -->
@@ -85,27 +85,24 @@
                     </label>
                     <input id="date of birth" type="date" placeholder="Introduce tu fecha de nacimiento" required>
                     <br>
-                    <label for = "ciudad">
-                        Choose your city:
-                    </label> 
-                    <select class="form-select">name = "city names" id = "city names"
+                    <label for="region">
+                        Choose your region:
+                    </label>
+                    <select class="form-select" id = "region">
                         <option value="madrid">madrid</option>
-                        <option value="las rozas">las rozas</option>
-                        <option value="majadahonda">majadahonda</option>
-                        <option value="pozuelo">pozuelo</option>
+                        <option value="galicia">valencia</option>
+                        <option value="navarra">andalucia</option>
+                        <option value="valencia">valencia</option>
+                        <option value="andalucia">andalucia</option>
+                        <option value="LaRioja">país vasco</option>
                     </select>
                     <br>
-                    <!-- <input id="ciudad" type="text" placeholder="Introduce tu ciudad" required> -->
-                    <label for = "region">
-                        Choose your region:
-                    </label> 
-                    <select class="form-select">name = "region names" id = "region names"
-                        <option value="madrid">madrid</option>
-                        <option value="país vasco">país vasco</option>
-                        <option value="andalucia">andalucia</option>
-                        <option value="valencia">valencia</option>
+                    <label for="city">
+                        Choose your city:
+                    </label>
+                    <select class="form-select" id = "city" name="city">
+                        <option value="">Selecciona una ciudad</option>
                     </select>
-                    <!-- <input id="region" type="text" placeholder="Introduce tu ciudad" required> -->
                     <br>
                     <label for = "direccion">
                         Dirección
@@ -138,7 +135,6 @@
                 </form>
             </div>
         </section>
-
 
         <!-- Columna Derecha -->
         <section class="right-column">
