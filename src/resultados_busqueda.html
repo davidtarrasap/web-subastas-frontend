@@ -7,10 +7,11 @@
     <title>Subastas Aesthetic | Compra y venta de artículos variados</title>
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="src/css/main_page.css">
-    <link rel="stylesheet" href="src/css/normalize.css">
-    <link rel="stylesheet" href="src/css/components.css">
-    <script defer src="src/js/script.js"></script> <!-- Carga el script después del HTML -->
+    <link rel="stylesheet" href="css/main_page.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/results.css">
+    <script defer src="js/script.js"></script> <!-- Carga el script después del HTML -->
 </head>
 
 <body class="layout-container">
@@ -77,12 +78,50 @@
     </header>
 
 
-    <main class="home-main">
-
-
-
-
+    <main class="search-results-main">
+        <h2>Resultados de busqueda</h2>
+        <div class = "results-container">
+            <div class = "result-card">
+                <img src = "../PRODUCTOS/casco moto.jpg" alt = "Casco de moto" class= "item-image">
+                <div class = "item-info">
+                    <h3>Casco de moto</h3>
+                    <p>Descripción del artículo</p>
+                    <p>Oferta actual: 35€</p>
+                    <button class="bid-button">Pujar</button>
+                </div>
+            </div>
+            <div class = "result-card">
+                <img src = "../PRODUCTOS/mancuernas.jpg" alt = "Mancuernas" class= "item-image">
+                <div class = "item-info">
+                    <h3>Mancuernas</h3>
+                    <p>Descripción del artículo2</p>
+                    <p>Oferta actual: 10€</p>
+                    <button class="bid-button">Pujar</button>
+                </div>
+            </div>
+            <div class = "result-card">
+                <img src = "../PRODUCTOS/sofa.jpg" alt = "Sofa" class= "item-image">
+                <div class = "item-info">
+                    <h3>Sofa</h3>
+                    <p>Descripción del artículo</p>
+                    <p>Oferta actual: 145€</p>
+                    <button class="bid-button">Pujar</button>
+                </div>
+            </div>
+            <div class = "result-card">
+                <img src = "../PRODUCTOS/botas niños.jpg" alt = "Botas de niño" class= "item-image">
+                <div class = "item-info">
+                    <h3>Botas de niño</h3>
+                    <p>Descripción del artículo2</p>
+                    <p>Oferta actual: 33€</p>
+                    <button class="bid-button">Pujar</button>
+                </div>
+            </div>
+        </div>
     </main>
+
+
+
     <!-- Footer -->
     <footer class="footer">
         <main class="footer-container">
