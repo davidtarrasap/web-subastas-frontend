@@ -1,32 +1,179 @@
 
-/* HEADER MENÚ DE CATEGORÍAS */
+/* MENUS DE CATEGORÍAS */
 .menu-categories{
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     background-color: white;
     color: #1c3f60;
+    gap: 5%;
     padding: 10px;
     border-bottom: 1px solid #c7cace;
+    font-weight: bold;
 }
-
 .menu-categories a {
     color: #1c3f60;
     text-decoration: none;
     font-size: 15px;
-    margin-inline-start: 5%;
-    margin-inline-end: 5%;
     transition: transform 0.3s ease;
 }
-
 .menu-categories a:hover {
     text-decoration: underline;
     transform: scale(1.2);
 }
+
+.category-item {
+    display: flex;
+    flex-direction: column; /* Apila imagen y texto en columna */
+    align-items: center; /* Centra la imagen y el texto */
+    text-align: center;
+}
+.category-name {
+    padding: 3px;
+    font-size: 15px;
+    color: #1c3f60;
+    transition: transform 0.3s ease, text-decoration 0.3s ease;
+}
+.category-item:hover .round-image {
+    transform: scale(1.2);
+}
+.category-item:hover .category-name {
+    text-decoration: underline;
+    transform: scale(1.1);
+    background-color: #ffcc00;
+    border-radius: 15%;
+}
 /*-------------- Main -----------------*/ 
 /*Grid Layout */
+.main-home-page{
+    display: grid;
+    grid-template-rows: auto auto auto; /* 3 filas */
+    gap: 20px;
+    padding: 20px;    
+    color: #001a40;
+}
+
+/* Fila superior con 2 columnas */
+.grid-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas */
+    gap: 20px;
+}
+
+/* Secciones dentro del grid (primeras 2 secciones)*/
+.featured-auctions {
+    background: #1c3f60;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgb(28, 63, 96);
+    max-width: 100%;
+}
+.recently-viewed {
+    color:#001a40;
+    padding: 15px;
+    max-width: 100%;
+}
+
+/* contenedores de los articulos en cada seccion del grid (dos tipos, los de la primera fila y los de la segunda)*/
+.articles-container {
+    display: flex;
+    padding: 10px;
+    gap: 10px; /* Espacio entre artículos */
+    overflow-x: auto; /* Permite desplazamiento horizontal si es necesario */
+    flex-wrap: nowrap; /* Asegura que los elementos no se pasen a una nueva fila */
+    white-space: nowrap; /* Evita que los elementos se envuelvan en nuevas líneas */
+    padding-bottom: 10px; /* Espacio extra para evitar cortes */
+    max-width: 100%;
+    border-radius: 10px;
+}
+.recently-viewed .articles-container {
+    display: flex;
+    padding: 10px;
+    gap: 10px; /* Espacio entre artículos */
+    overflow-x: auto; /* Permite desplazamiento horizontal si es necesario */
+    flex-wrap: nowrap; /* Asegura que los elementos no se pasen a una nueva fila */
+    white-space: nowrap; /* Evita que los elementos se envuelvan en nuevas líneas */
+    padding-bottom: 10px; /* Espacio extra para evitar cortes */
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+/* Card con toda la info de un articulo: imagen, precio, nombre */
+.article-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    color: #001a40;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(18, 40, 60, 0.15);
+    width: 200px; /* Mantiene un tamaño fijo */
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.article-card-recently-viewed {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    color: #001a40;
+    box-shadow: 0 2px 10px rgba(18, 40, 60, 0.15);
+    width: 200px; /* Mantiene un tamaño fijo */
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Detalles sobre estas card */
+.article-card-recently-viewed:hover,
+.article-card:hover {
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.5); /* Resalta con sombra amarilla */
+    transform: scale(1.05);
+}
+.article-card-recently-viewed:hover .article-title,
+.article-card:hover .article-title {
+    text-decoration: underline;
+}
+.article-card-recently-viewed img,
+.article-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Asegura que las imágenes sean siempre cuadradas */
+    object-fit: cover; /*reescala las imagenes para que no deformen*/
+
+}
+.article-card img {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* Mini descripción articulos */
+.article-title, .article-price {
+    font-size: 14px;
+    font-weight: bold;
+    color: #001a40;
+    overflow-wrap: break-word; /* Rompe las palabras largas por si es demasiado larga para la caja en donde está*/
+    white-space: normal; /* Permite saltos de línea */
+    max-width: 100%; /* Evita que el texto se extienda fuera del contenedor */
+    margin-inline: 5%;
+    margin-top: 5px;
+}
+.article-price{
+    margin-top: 0px;
+    font-size: 18px; /* Más grande que el título */
+    font-weight: bold;
+    color: black;
+}
+
+/* Manejo imagenes */
+.round-image {
+    width: 120px; /* Ajusta el tamaño según sea necesario */
+    height: 120px;
+    object-fit: cover; /* Asegura que la imagen cubra todo el área circular */
+    border-radius: 50%; /* Convierte la imagen en un círculo */
+}
+
+.decorative-image {
+    width: 100%; /* La imagen ocupa todo el ancho disponible */
+    max-height: 450px; /* Ajusta la altura máxima */
+    object-fit: cover; /* Corta la imagen si es necesario para llenar el espacio */
+}
 
 
-
-
-
-/* Responsive Design */
+/* Responsive Design (TODO)*/
