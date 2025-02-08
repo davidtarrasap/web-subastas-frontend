@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="LOGOS/2.png">
     <title>Subastas Aesthetic | Compra y venta de artículos variados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="src/css/main_page.css">
@@ -64,23 +65,114 @@
             </div>            
         </div>
 
-        <div>
-            <nav class="menu-categories">
+        <div class="menu-categories">
                 <a href="#">Juguetes</a>
                 <a href="#">Moda</a>
                 <a href="#">Casa</a>
                 <a href="#">Deportes</a>
                 <a href="#">Coleccionismo</a>
                 <a href="#">Electrodomésticos</a>
-            </nav>
         </div>
     </header>
 
 
-    <main class="home-main">
+    <main class="main-home-page">
+        <div class="grid-top">
+            <!-- Mis artículos en venta + Subastas en acción -->
+            <section class="featured-auctions">
+                <h2>Mis artículos en venta</h2>
+                <div class="articles-container">
+                    <a href="#" class="article-card">
+                        <img src="PRODUCTOS/polo.jpg" alt="Artículo 1">
+                        <p class="article-title">Polo de Diseño</p>
+                        <p class="article-price">80,90 EUR</p>
+                    </a>
+                    <a href="#" class="article-card">
+                        <img src="PRODUCTOS/mancuernas.jpg" alt="Artículo 3">
+                        <p class="article-title">Mancuernas gimnasio</p>
+                        <p class="article-price">50,00 EUR</p>
+                    </a>
+                    
+                </div>
+            </section>
+        
+            <section class="featured-auctions">
+                <h2>Subastas en acción</h2>
+                <div class="articles-container">
+                    <a href="#" class="article-card">
+                        <img src="PRODUCTOS/sofa.jpg" alt="Subasta 1">
+                        <p class="article-title">Sofá Relaxo</p>
+                        <p class="article-price">Última oferta: 1.000,00 EUR</p>
+                    </a>
+                    <a href="#" class="article-card">
+                        <img src="PRODUCTOS/botas niños.jpg" alt="Subasta 2">
+                        <p class="article-title">Botas para niño</p>
+                        <p class="article-price">Última oferta: 20,00 EUR</p>
+                    </a>
+                    
+                </div>
+            </section>
+        </div>
+    
+        <!-- Sección de Artículos Vistos Recientemente -->
+        <section class="recently-viewed">
+            <h2>Artículos vistos recientemente</h2>
+            <div class="articles-container">
+                <a href="detalle_articulo.html" class="article-card-recently-viewed">
+                    <img src="PRODUCTOS/casco moto.jpg" alt="Artículo visto">
+                    <p class="article-title">Reloj de Lujo</p>
+                    <p class="article-price">Última oferta: <strong>100,00 EUR</strong></p>
+                </a>
+                <a href="detalle_articulo.html" class="article-card-recently-viewed">
+                    <img src="PRODUCTOS/sofa.jpg" alt="Artículo visto">
+                    <p class="article-title">Zapatillas Nike</p>
+                    <p class="article-price">Última oferta: <strong>1000,00 EUR</strong></p>
+                </a>
+                <a href="detalle_articulo.html" class="article-card-recently-viewed">
+                    <img src="PRODUCTOS/polo.jpg" alt="Artículo visto">
+                    <p class="article-title">Mochila de Cuero</p>
+                    <p class="article-price">Última oferta: <strong>80,00 EUR</strong></p>
+                </a>
+            </div>
+        </section>
+        
+    
+        <!-- Sección de Lo Más en Subastas Aesthetic -->
+        <section>
+            <h2>Lo más en Subastas Aesthetic</h2>
+            <nav class="menu-categories">
+                <div class="category-item">
+                    <a href="#"><img class="round-image" src="FONDOS/juguete.png" alt="Juguetes"></a>
+                    <p class="category-name">Juguetes</p>
+                </div>
+                <div class="category-item">
+                    <a href="#"><img class="round-image" src="FONDOS/moda.png" alt="Moda"></a>
+                    <p class="category-name">Moda</p>
+                </div>
+                <div class="category-item">
+                    <a href="#"><img class="round-image" src="FONDOS/casa.png" alt="Casa"></a>
+                    <p class="category-name">Casa</p>
+                </div>
+                <div class="category-item">
+                    <a href="#"><img class="round-image" src="FONDOS/deportes.png" alt="Deportes"></a>
+                    <p class="category-name">Deportes</p>
+                </div>
+                <div class="category-item">
+                    <a href="#"><img class="round-image" src="FONDOS/coleccionismo.png" alt="Coleccionismo"></a>
+                    <p class="category-name">Coleccionismo</p>
+                </div>
+                <div class="category-item">
+                    <a href="#"><img class="round-image" src="FONDOS/electrodomesticos.png" alt="Electrodomésticos"></a>
+                    <p class="category-name">Electrodomésticos</p>
+                </div>
+            </nav>
+        </section>
 
-
-
+        
+        <!-- Sección de Imagen Decorativa -->
+        <section class="decorative-image">
+            <img src="FONDOS/3.png" alt="Imagen decorativa" class="decorative-image">
+        </section>
 
     </main>
     <!-- Footer -->
