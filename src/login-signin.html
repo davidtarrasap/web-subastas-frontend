@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/login_signin.css">
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/details_bid.css">
     <script defer src="js/script.js"></script>
     <script defer src="js/selectors.js"></script>
 
@@ -71,10 +72,26 @@
             <div id="register-container" style="display: none;">
                 <form method="post" class="form">
                     <label for="name">Nombre</label>
+                    <label for="name">Nombre</label>
                     <input id="name" type="text" placeholder="Introduce tu nombre" required>
 
                     <label for="surname">Apellidos</label>
+                    <label for="surname">Apellidos</label>
                     <input id="surname" type="text" placeholder="Introduce tus apellidos" required>
+
+                    <label for="date_of_birth">Fecha de nacimiento</label>
+                    <input id="date_of_birth" type="date" placeholder="Introduce tu fecha de nacimiento" required>
+                    
+                    <br>
+                    <label for="region">Choose your region:</label>
+                    <select class="form-select" id = "region">
+                        <option value="madrid">madrid</option>
+                        <option value="galicia">galicia</option>
+                        <option value="navarra">navarra</option>
+                        <option value="valencia">valencia</option>
+                        <option value="andalucia">andalucia</option>
+                        <option value="LaRioja">país vasco</option>
+                    </select>
 
                     <label for="date_of_birth">Fecha de nacimiento</label>
                     <input id="date_of_birth" type="date" placeholder="Introduce tu fecha de nacimiento" required>
@@ -98,20 +115,34 @@
 
                     <br>
                     <label for = "direccion">Dirección</label> 
+                    <label for="city">Choose your city:</label>
+                    <select class="form-select" id = "city" name="city">
+                        <option value="">Selecciona una ciudad</option>
+                    </select>
+
+                    <br>
+                    <label for = "direccion">Dirección</label> 
                     <input id="direccion" type="text" placeholder="Introduce tu direccion" required>
 
                     <label for = "codigo_postal">Código Postal</label> 
                     <input id="codigo_postal" type="text" placeholder="Introduce tu codigo postal" required>
+                    <label for = "codigo_postal">Código Postal</label> 
+                    <input id="codigo_postal" type="text" placeholder="Introduce tu codigo postal" required>
 
+                    <label for = "usuario">Usuario</label> 
                     <label for = "usuario">Usuario</label> 
                     <input id="usuario" type="text" placeholder="Introduce tu correo electrónico" required>
 
+                    <label for="password">Contraseña</label>
                     <label for="password">Contraseña</label>
                     <input id="password" type="password" placeholder="Introduce tu contraseña" required>
 
                     <label for="confirm_password">Confirmar Contraseña</label>
                     <input id="confirm_password" type="password" placeholder="Introduce la contraseña de nuevo" required>
+                    <label for="confirm_password">Confirmar Contraseña</label>
+                    <input id="confirm_password" type="password" placeholder="Introduce la contraseña de nuevo" required>
 
+                    <button type = "submit">Registrar</button>
                     <button type = "submit">Registrar</button>
                 </form>
             </div>
