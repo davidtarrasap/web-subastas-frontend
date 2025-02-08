@@ -1,119 +1,26 @@
-/*---------------- Header ------------------*/
-.header {
-    width: 100%;
-    background-color: #1c3f60;
-    color: white;
-}
 
-/* HEADER SUPERIOR */
-.top-header {
-    display: flex;
-    width: 100%;
-    background-color: white;
-    justify-content: space-between;
-    padding: 10px;
-    color: #1c3f60;
-    align-items: center;
-}
-
-.top-header a {
-    color: #1c3f60;
-    margin-left: 15px;
-    transition: color 0.3s;
-    display: inline-block;
-}
-
-.top-header button {
-    padding: 5px;
-}
-
-/* HEADER PRINCIPAL */
-.main-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px;
-    color: white;
-}
-
-/* Contenedor principal */
-.search-container {
-    display: flex;
-    justify-content: center; /* Centrar la barra */
-    align-items: center;
-    gap: 15px; /* Espacio entre la barra de búsqueda y el botón */
-    width: 100%;
-}
-
-/* SEARCH BAR */
-.search-bar {
-    display: flex;
-    align-items: center;
-    background: white;
-    border-radius: 30px; /* Redondeado de extremos */
-    width: 700px; /* Ajuste del tamaño de la barra search*/
-}
-.search-bar i {
-    margin-left: 10px;
-    padding: 10px;
-    color: #001a40;
-}
-
-/* Input de texto */
-.search-input {
-    flex-grow: 1;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    padding: 8px;
-    margin: 0 10px;
-}
-
-/* Select de categorías */
-.category-select {
-    border: none;
-    background: #f0f0f0;
-    padding: 15px;
-    border-end-end-radius: 30px;
-    border-top-right-radius: 30px;
-}
-
-
-/* Botón de búsqueda */
-.search-button {
-    background: #ffcc00;
-    color:#001a40;
-    border: none;
-    padding: 15px 24px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 30px;
-}
-
-.search-button:hover {
-    background: #ffae00;
-}
-
-/* MENÚ DE CATEGORÍAS */
+/* HEADER MENÚ DE CATEGORÍAS */
 .menu-categories{
     display: flex;
     justify-content: space-between;
     background-color: white;
     color: #1c3f60;
     padding: 10px;
+    border-bottom: 1px solid #c7cace;
 }
 
 .menu-categories a {
     color: #1c3f60;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 15px;
     margin-inline-start: 5%;
     margin-inline-end: 5%;
+    transition: transform 0.3s ease;
 }
 
 .menu-categories a:hover {
     text-decoration: underline;
+    transform: scale(1.2);
 }
 /*-------------- Main -----------------*/ 
 /*Grid Layout */
