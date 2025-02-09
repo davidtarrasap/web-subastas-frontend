@@ -38,7 +38,8 @@ function validateEmail(user)
 
 function validatePassword(password)
 {
-    const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
+    // const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
+    const passwordRegex = /^.{8,}$/
     return passwordRegex.test(password);
 }
 
@@ -57,8 +58,8 @@ document.addEventListener('DOMContentLoaded', function () {
             event.preventDefault();
 
             const email = document.querySelector("#usuario").value;
-            const password = document.querySelector("#password").value;
-            const confirmPassword = document.querySelector("#confirm_password").value;
+            const password = document.querySelector("#register_password").value;
+            const confirmPassword = document.querySelector("#register_confirm_password").value;
 
             if (!validateEmail(email))
             {
@@ -68,7 +69,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (!validatePassword(password))
             {
-                alert("La contraseña debe ser de al menos longitud 8 y tener al menos una mayúscula, un número y un carácter especial!");
+                // alert("La contraseña debe ser de al menos longitud 8 y tener al menos una mayúscula, un número y un carácter especial!");
+                alert("La contraseña debe ser de al menos longitud 8.");
                 return;
             }
 
