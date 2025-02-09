@@ -69,3 +69,70 @@
 }
 
 
+
+
+/*  ARTICULOS */
+/* contenedores de los articulos en cada seccion del grid (dos tipos, los de la primera fila y los de la segunda)*/
+.articles-container {
+    display: flex;
+    padding: 10px;
+    gap: 10px; /* Espacio entre artículos */
+    overflow-x: auto; /* Permite desplazamiento horizontal si es necesario */
+    flex-wrap: nowrap; /* Asegura que los elementos no se pasen a una nueva fila */
+    white-space: nowrap; /* Evita que los elementos se envuelvan en nuevas líneas */
+    padding-bottom: 10px; /* Espacio extra para evitar cortes */
+    max-width: 100%;
+    border-radius: 10px;
+}
+/* Card con toda la info de un articulo: imagen, precio, nombre (utilizado en main page y detalle de subasta)*/
+.article-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    color: #001a40;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(18, 40, 60, 0.15);
+    width: 200px; /* Mantiene un tamaño fijo */
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+/* Detalles sobre estas card */
+.article-card-recently-viewed:hover,
+.article-card:hover {
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.5); 
+    transform: scale(1.05);
+}
+.article-card-recently-viewed:hover .article-title,
+.article-card:hover .article-title {
+    text-decoration: underline;
+}
+/* Mini descripción articulos */
+.article-title, .article-price {
+    font-size: 14px;
+    font-weight: bold;
+    color: #001a40;
+    overflow-wrap: break-word; /* Rompe las palabras largas por si es demasiado larga para la caja en donde está*/
+    white-space: normal; /* Permite saltos de línea */
+    max-width: 100%; /* Evita que el texto se extienda fuera del contenedor */
+    margin-inline: 5%;
+    margin-top: 5px;
+}
+.article-price{
+    margin-top: 0px;
+    font-size: 18px; /* Más grande que el título */
+    font-weight: bold;
+    color: black;
+}
+
+/* Detalles sobre estas card IMAGENES*/
+.article-card-recently-viewed img,
+.article-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Asegura que las imágenes sean siempre cuadradas */
+    object-fit: cover; /*reescala las imagenes para que no deformen*/
+
+}
+.article-card img {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}

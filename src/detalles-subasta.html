@@ -73,7 +73,7 @@
     </header>
 
     <!-- Main Content -->
-
+    <main class="main-home-page">
     <div class = "auction-container">
         <div class = "auction-image">
             <img src = "../PRODUCTOS/casco moto.jpg" alt = "Image Product">
@@ -84,21 +84,52 @@
             <img src = "../PRODUCTOS/casco moto.jpg" alt = "Image small3  Product" class = "small_image" onclick = "changeImage(this)">
         </div>
 
-        <div class = "auction-details">
-            <h2>Product Name</h2>
-            <p>Estado: </p>
-            <p>Product Description</p>
-            <p class="price">Initial Price: $100</p>
-            <p class="price">Current Price: $150</p>
-            <p>Time Left: 2 days</p>
-            <button class = "button">Bid</button>
-            <button class = "button">Add to cart</button>
-            <button class = "button">Add to list</button>
-            <p>Envios: </p>
-            <p>Entrega: </p>
-            <p>Pagos: </p>
+        <div class="auction-details">
+            <h2>Casco de Moto Deportivo</h2>
+            <p class="product-condition"><strong>Estado:</strong> Nuevo</p>
+            <p class="product-description"><strong>Descripción:</strong> Casco de moto de alta seguridad, diseñado para máxima protección y comodidad. Fabricado con materiales de primera calidad y ventilación optimizada.</p>
+            
+            <div class="price-section">
+                <p class="price" data-label="Precio Inicial:">100 EUR</p>
+                <p class="price" data-label="Última Oferta:">150 EUR</p>
+                <p class="time-left">Tiempo Restante: <strong>2 días</strong></p>
+            </div>
+    
+            <div class="action-buttons">
+                <button class="button">Pujar</button>
+                <button class="button">Añadir al carrito</button>
+                <button class="button">Añadir a la lista</button>
+            </div>
+    
+            <div class="extra-info">
+                <p><strong>Envíos:</strong> Disponible en toda Europa</p>
+                <p><strong>Entrega:</strong> 3-5 días hábiles</p>
+                <p><strong>Pagos:</strong> Tarjeta de crédito, PayPal</p>
+            </div>
         </div>
     </div>
+    <!-- Productos Relacionados -->
+    <section class="related-products">
+        <h2>Productos Relacionados</h2>
+        <div class="articles-container">
+            <a href="detalle_articulo.html" class="article-card">
+                <img src="../PRODUCTOS/casco moto.jpg" alt="Guantes Moto">
+                <p class="article-title">Guantes de Moto</p>
+                <p class="article-price">Última oferta: <strong>50 EUR</strong></p>
+            </a>
+            <a href="detalle_articulo.html" class="article-card">
+                <img src="../PRODUCTOS/sofa.jpg" alt="Chaqueta Moto">
+                <p class="article-title">Chaqueta de Moto</p>
+                <p class="article-price">Última oferta: <strong>120 EUR</strong></p>
+            </a>
+            <a href="detalle_articulo.html" class="article-card">
+                <img src="../PRODUCTOS/polo.jpg" alt="Mochila Moto">
+                <p class="article-title">Mochila Impermeable</p>
+                <p class="article-price">Última oferta: <strong>80 EUR</strong></p>
+            </a>
+        </div>
+    </section>
+    </main>
     
     <!-- Footer -->
     <footer class="footer">
