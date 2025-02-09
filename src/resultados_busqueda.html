@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html class = "html" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../LOGOS/2.png">
+    <title>Subastas Aesthetic | Compra y venta de artículos variados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/main_page.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/results.css">
+    <script defer src="js/script.js"></script> <!-- Carga el script después del HTML -->
+</head>
+
+<body class="layout-container">
+    <header class = "header">
+        <div class="top-header">
+            <a href="login-signin.html">
+                <button class="button">Log-In / Sign-up</button>
+            </a>
+            <div>
+                <a href="#">
+                    <i class="fi fi-rr-user icon"></i>
+                </a>
+                <a href="#">
+                    <i class="fi fi-rr-shopping-cart icon"></i>
+                </a>
+                <a href="#">
+                    <i class="fi fi-rr-gavel icon"></i> <!-- Ícono de subastas -->
+                </a>
+                <a href="#">
+                    <i class="fi fi-rr-bell icon"></i> <!-- Ícono de notificaciones -->
+                </a>
+            </div>
+        </div>
+
+        <div class = "main-header">
+            <div class="logo-container">
+                <a href="../index.html" class="logo">
+                    <img src="../LOGOS/2.png" alt="Logo" width="50">
+                </a>
+                <div class="logo-text">
+                    <span>Subastas</span>
+                    <span>Aesthetic</span>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-bar">
+                    <a href="resultados_busqueda.html">
+                        <i class="fi fi-rr-search icon"></i>
+                    </a>
+                    <input type="text" placeholder="Buscar cualquier artículo..." class="search-input">
+                    <select class="category-select">
+                        <option value="all">Todas las categorías</option>
+                        <option value="toys">Juguetes</option>
+                        <option value="fashion">Moda</option>
+                        <option value="home">Casa</option>
+                        <option value="sports">Deportes</option>
+                        <option value="collection">Coleccionismo</option>
+                        <option value="electronics">Electrodomésticos</option>
+                    </select>
+                </div>
+                <a href="resultados_busqueda.html">
+                    <button class="button" type="submit">Buscar</button>
+                </a>
+            </div>            
+        </div>
+
+        <div class="menu-categories">
+                <a href="#">Juguetes</a>
+                <a href="#">Moda</a>
+                <a href="#">Casa</a>
+                <a href="#">Deportes</a>
+                <a href="#">Coleccionismo</a>
+                <a href="#">Electrodomésticos</a>
+        </div>
+    </header>
+
+    <main class="search-results-main">
+        <h2>Resultados de busqueda</h2>
+        <div>
+            <div class = "result-card">
+                <img src = "../PRODUCTOS/casco moto.jpg" alt = "Casco de moto" class= "item-image">
+                <div class = "item-info">
+                    <h3>Casco de moto</h3>
+                    <p>Descripción del artículo</p>
+                    <p>Oferta actual: 35€</p>
+                    <a href="detalles-subasta.html">
+                        <button class="button">Pujar</button>
+                    </a>
+                </div>
+            </div>
+            <div class = "result-card">
+                <img src = "../PRODUCTOS/mancuernas.jpg" alt = "Mancuernas" class= "item-image">
+                <div class = "item-info">
+                    <h3>Mancuernas</h3>
+                    <p>Descripción del artículo2</p>
+                    <p>Oferta actual: 10€</p>
+                    <a href="detalles-subasta.html">
+                        <button class="button">Pujar</button>
+                    </a>
+                </div>
+            </div>
+            <div class = "result-card">
+                <img src = "../PRODUCTOS/sofa.jpg" alt = "Sofa" class= "item-image">
+                <div class = "item-info">
+                    <h3>Sofa</h3>
+                    <p>Descripción del artículo</p>
+                    <p>Oferta actual: 145€</p>
+                    <a href="detalles-subasta.html">
+                        <button class="button">Pujar</button>
+                    </a>
+                </div>
+            </div>
+            <div class = "result-card">
+                <img src = "../PRODUCTOS/botas niños.jpg" alt = "Botas de niño" class= "item-image">
+                <div class = "item-info">
+                    <h3>Botas de niño</h3>
+                    <p>Descripción del artículo2</p>
+                    <p>Oferta actual: 33€</p>
+                    <a href="detalles-subasta.html">
+                        <button class="button">Pujar</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <main class="footer-container">
+            <div class="footer-column">
+                <h3>Comprar</h3>
+                <ul>
+                <li><a href="#">Cómo Comprar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Vender</h3>
+                <ul>
+                    <li><a href="#">Cómo Vender</a></li>
+                </ul>
+            </div>
+        
+            <div class="footer-column">
+                <h3>Acerca de SA.</h3>
+                <ul>
+                    <li><a href="#">Aviso Legal</a></li>
+                    <li><a href="#">Creadores</a></li>
+                    <li><a href="#">Descripción</a></li>
+                </ul>
+            </div>
+        
+            <div class="footer-column">
+                <h3>Comunidad</h3>
+                <ul>
+                    <li><a href="https://www.instagram.com" target="_blank">
+                        <i class="fa-brands fa-instagram icon"></i>
+                    </a></li>
+                    <li><a href="https://www.twitter.com" target="_blank">
+                        <i class="fa-brands fa-twitter icon"></i>
+                    </a></li>
+                </ul>
+            </div>
+        </main>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Subastas Aesthetic Inc. Creado por David Tarrasa y María González <a href="#">Privacidad</a>, 
+            <a href="#">Cookies</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
