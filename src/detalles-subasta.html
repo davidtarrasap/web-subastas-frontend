@@ -17,21 +17,58 @@
 </head>
 <body class="layout-container">
     <!-- Header -->
-    <header class="header-login-signin">
-        <a href="../index.html" class="logo"><img src="../LOGOS/2.png" alt="Logo" width="50"></a>
-        <div class="header-right">
-            <a href="#">
-                <i class="fi fi-rr-search icon"></i>
+    <header class = "header">
+        <div class="top-header">
+            <a href="login-signin.html">
+                <button class="button">Log-In / Sign-up</button>
             </a>
-            <a href="#">
-                <i class="fi fi-rr-user icon"></i>
-            </a>
-            <a href="#">
-                <i class="fi fi-rr-shopping-cart icon"></i>
-            </a>
-            <a href="#">
-                <i class="fi fi-rr-phone-call icon"></i>
-            </a>
+            <div>
+                <a href="#">
+                    <i class="fi fi-rr-user icon"></i>
+                </a>
+                <a href="#">
+                    <i class="fi fi-rr-shopping-cart icon"></i>
+                </a>
+                <a href="#">
+                    <i class="fi fi-rr-gavel icon"></i> <!-- Ícono de subastas -->
+                </a>
+                <a href="#">
+                    <i class="fi fi-rr-bell icon"></i> <!-- Ícono de notificaciones -->
+                </a>
+            </div>
+        </div>
+
+        <div class = "main-header">
+            <div class="logo-container">
+                <a href="../index.html" class="logo">
+                    <img src="../LOGOS/2.png" alt="Logo" width="50">
+                </a>
+                <div class="logo-text">
+                    <span>Subastas</span>
+                    <span>Aesthetic</span>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-bar">
+                    <a href="resultados_busqueda.html">
+                        <i class="fi fi-rr-search icon"></i>
+                    </a>
+                    <input type="text" placeholder="Buscar cualquier artículo..." class="search-input">
+                    <select class="category-select">
+                        <option value="all">Todas las categorías</option>
+                        <option value="toys">Juguetes</option>
+                        <option value="fashion">Moda</option>
+                        <option value="home">Casa</option>
+                        <option value="sports">Deportes</option>
+                        <option value="collection">Coleccionismo</option>
+                        <option value="electronics">Electrodomésticos</option>
+                    </select>
+                </div>
+                <a href="resultados_busqueda.html">
+                    <button class="button" type="submit">Buscar</button>
+                </a>
+            </div>            
         </div>
     </header>
 
