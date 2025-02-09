@@ -82,7 +82,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
             alert("Usuario registrado correctamente!");
             registerForm.submit();
+            window.location.href = "login-signin.html";
         })
     }
-
 })
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const loginForm = document.querySelector("#login-container form");
+
+    if (loginForm) {
+        loginForm.addEventListener("submit", function(event) {
+            event.preventDefault(); // Evita el envío automático
+
+            const email = document.querySelector("#email").value;
+            const username = document.querySelector("#username").value;
+            const password = document.querySelector("#password").value;
+
+            // Verificar que los campos no estén vacíos
+            if (email.trim() === "" || username.trim() === "" || password.trim() === "") {
+                alert("Por favor, completa todos los campos antes de iniciar sesión.");
+                return;
+            }
+
+            // Simulación de login exitoso (aquí se podría conectar con una API)
+            alert("Inicio de sesión exitoso. Redirigiendo a la página principal...");
+            window.location.href = "../index.html"; // Redirige a index.html
+        });
+    }
+});
