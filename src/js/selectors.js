@@ -30,10 +30,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
-function validateEmail(user)
+function validateEmail(email)
 {
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    return emailRegex.test(user);
+    return emailRegex.test(email);
 }
 
 function validatePassword(password)
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
         registerForm.addEventListener("submit", function(event) {
             event.preventDefault();
 
-            const email = document.querySelector("#usuario").value;
+            const email = document.querySelector("#register_email").value;
             const password = document.querySelector("#register_password").value;
             const confirmPassword = document.querySelector("#register_confirm_password").value;
 
