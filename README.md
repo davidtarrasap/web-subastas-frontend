@@ -36,5 +36,5 @@ App-Aesthetic/
 - Gestión de usuarios con login y registro.
 
 ## Autores
-- **David Tarrasa** - [GitHub](https://github.com/davidtarrasa)
-- **María González** - [GitHub](https://github.com/merygon)
+- **María González Gómez** - [GitHub](https://github.com/merygon)
+- **David Tarrasa Puebla** - [GitHub](https://github.com/davidtarrasa)
