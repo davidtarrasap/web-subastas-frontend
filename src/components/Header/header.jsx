@@ -1,0 +1,50 @@
+import Link from "next/link";
+import styles from "./styles.module.css";
+import Image from "next/image";
+import { FaUser, FaShoppingCart, FaGavel, FaBell } from "react-icons/fa"; // Iconos de usuario, carrito, subastas y notificaciones
+import SearchBar from "@/components/Header/partials/SearchBar/searchBar"; // Importar el SearchBar
+
+
+export default function Header() {
+  return (
+    <header className={styles.header}>
+      {/* Barra superior */}
+      <div className={styles.topHeader}>
+        <Link href="/login">
+          <button className={styles.button}>Log-In / Sign-up</button>
+        </Link>
+        <div className={styles.icons}>
+          <Link href="#"><FaUser className={styles.icon} /></Link>
+          <Link href="#"><FaShoppingCart className={styles.icon} /></Link>
+          <Link href="#"><FaGavel className={styles.icon} /></Link>
+          <Link href="#"><FaBell className={styles.icon} /></Link>
+        </div>
+      </div>
+
+      {/* Barra de búsqueda */}
+      <div className={styles.mainHeader}>
+        <div className={styles.logoContainer}>
+          <Link href="/">
+            <Image src="/logo2.png" alt="Logo" width={50} height={50}  />
+          </Link>
+          <div className={styles.logoText}>
+            <span>Subastas</span>
+            <span>Aesthetic</span>
+          </div>
+        </div>
+        <SearchBar/>
+      </div>
+
+      {/* Menú de categorías */}
+      <nav className={styles.menuCategories}>
+        <Link href="#">Juguetes</Link>
+        <Link href="#">Moda</Link>
+        <Link href="#">Casa</Link>
+        <Link href="#">Deportes</Link>
+        <Link href="#">Coleccionismo</Link>
+        <Link href="#">Electrodomésticos</Link>
+      </nav>
+    </header>
+  );
+}
+
