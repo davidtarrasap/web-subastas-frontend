@@ -1,4 +1,4 @@
-import ProductoCard from "@/components/ProductCard/product-card";
+import ProductoCard from "@/components/ProductCard/ProductCard";
 
 const productos = [
   { id: 1, nombre: "Reloj Rolex", precio: "5000 EUR" },

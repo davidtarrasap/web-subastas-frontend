@@ -1,5 +1,5 @@
 "use client";
-
+// usar FormData y subscribirme al evento submit
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
@@ -29,7 +29,7 @@ export default function FormRegister() {
   useEffect(() => {
     setCities(citiesPerRegion[region] || []);
     setCity("");
-  });
+  }, [region]);
 
   const validateEmail = (email) => {
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;

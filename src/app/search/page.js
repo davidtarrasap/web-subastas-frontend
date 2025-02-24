@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import AuctionsComponet from "@/components/ProductCard/product-card";
+import AuctionsComponet from "@/components/ProductCard/ProductCard";
 import { TextField, Typography } from "@mui/material";
 
 export default function SearchPage() {
