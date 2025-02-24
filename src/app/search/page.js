@@ -14,7 +14,7 @@ export default function SearchPage() {
       <TextField
         label="Search bid"
         variant="outlined"
-        value="{query}"
+        value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
 
