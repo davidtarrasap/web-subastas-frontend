@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import FormLogin from "@/components/Login/login";
 import VideoBackground from "@/components/VideoBackground"; // Opcional
 import styles from "./styles.module.css";
@@ -13,7 +12,7 @@ export default function LoginPage() {
       </section>
       <section className={styles.rightColumn}>
         <VideoBackground />{" "}
-        {/* Si no queremos el video, eliminamos esta línea */}
+        {/* { Si no queremos el video, eliminamos esta línea } */}
       </section>
     </div>
   );
