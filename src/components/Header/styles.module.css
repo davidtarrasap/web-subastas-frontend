@@ -31,6 +31,15 @@
     background-color: #1c3f60;
     color: white;
 }
+.SimpleHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* 🔹 Asegura que los iconos se alineen a la derecha */
+    padding: 25px;
+    background-color: #1c3f60;
+    color: white;
+}
+
 
 /* Contenedor del logo y el texto */
 .logoContainer {
@@ -51,8 +60,6 @@
     text-transform: uppercase;
     line-height: 1.1; /* Reduce espacio entre las palabras */
 }
-
-
 
 /* ICONOS */
 .icon {
