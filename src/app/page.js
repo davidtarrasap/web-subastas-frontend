@@ -1,19 +1,126 @@
-import ProductoCard from "@/components/ProductCard/product-card";
+import Image from "next/image";
+import styles from "./page.module.css";
+import Link from "next/link";
 
-const productos = [
-  { id: 1, nombre: "Reloj Rolex", precio: "5000 EUR" },
-  { id: 2, nombre: "Zapatillas Nike", precio: "120 EUR" },
+const subastas = [
+  {
+    id: 1,
+    titulo: "Sofá Relaxo",
+    precio: "1.000,00 EUR",
+    imagen: "/productos/sofa.jpg",
+  },
+  {
+    id: 2,
+    titulo: "Botas para niño",
+    precio: "20,00 EUR",
+    imagen: "/productos/botas.jpg",
+  },
 ];
 
-export default function Home() {
+const mis_subastas = [
+  {
+    id: 1,
+    titulo: "Sofá Relaxo",
+    precio: "1.000,00 EUR",
+    imagen: "/productos/sofa.jpg",
+  },
+  {
+    id: 2,
+    titulo: "Botas para niño",
+    precio: "20,00 EUR",
+    imagen: "/productos/botas.jpg",
+  },
+];
+
+const categorias = [
+  { nombre: "Juguetes", imagen: "/juguete.png" },
+  { nombre: "Moda", imagen: "/moda.png" },
+  { nombre: "Casa", imagen: "/casa.png" },
+  { nombre: "Deportes", imagen: "/deportes.png" },
+  { nombre: "Coleccionismo", imagen: "/coleccionismo.png" },
+  { nombre: "Electrodomesticos", imagen: "/electrodomesticos.png" },
+];
+
+export default function HomePage() {
   return (
-    <div>
-      <h1>Bienvenido a Subastas Aesthetic</h1>
-      <div className="productos-container">
-        {productos.map((prod) => (
-          <ProductoCard key={prod.id} producto={prod} />
-        ))}
+    <main className={styles.mainHomePage}>
+      <div className={styles.gridTop}>
+        <section className={styles.featuredAuctions}>
+          <h2>Artículos vistos recientemente</h2>
+          <div className={styles.articlesContainer}>
+            {subastas.map((subasta) => (
+              <Link
+                key={subasta.id}
+                href={`/productos/${subasta.id}`}
+                className={styles.articleCard}
+              >
+                <div className={styles.imageContainer}>
+                  <Image
+                    src={subasta.imagen}
+                    alt={subasta.titulo}
+                    width={200}
+                    height={200}
+                  />
+                </div>
+                <p className={styles.articleTitle}>{subasta.titulo}</p>
+                <p className={styles.articlePrice}>
+                  Última oferta: {subasta.precio}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.featuredAuctions}>
+          <h2>Estoy pujando por</h2>
+          <div className={styles.articlesContainer}>
+            {subastas.map((subasta) => (
+              <Link
+                key={subasta.id}
+                href={`/productos/${subasta.id}`}
+                className={styles.articleCard}
+              >
+                <div className={styles.imageContainer}>
+                  <Image
+                    src={subasta.imagen}
+                    alt={subasta.titulo}
+                    width={200}
+                    height={200}
+                  />
+                </div>
+                <p className={styles.articleTitle}>{subasta.titulo}</p>
+                <p className={styles.articlePrice}>
+                  Última oferta: {subasta.precio}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
-    </div>
+
+      <nav className={styles.menuCategories}>
+        {categorias.map((categoria, index) => (
+          <div key={index} className={styles.categoryItem}>
+            <Image
+              src={categoria.imagen}
+              alt={categoria.nombre}
+              width={120}
+              height={120}
+              className={styles.roundImage}
+            />
+            <p className={styles.categoryName}>{categoria.nombre}</p>
+          </div>
+        ))}
+      </nav>
+
+      <section className={styles.decorativeImage}>
+        <Image
+          src="/fondo_pie_pag1.png"
+          alt="Imagen decorativa"
+          width={1450}
+          height={500}
+        />
+      </section>
+    </main>
   );
 }
