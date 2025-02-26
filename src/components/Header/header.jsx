@@ -10,9 +10,14 @@ export default function Header() {
     <header className={styles.header}>
       {/* Barra superior */}
       <div className={styles.topHeader}>
-        <Link href="/login">
-          <button className={styles.button}>Log-In / Sign-up</button>
-        </Link>
+        <div>
+          <Link href="/login">
+            <button className={styles.button}>Log-In</button>
+          </Link>
+          <Link href="/register">
+            <button className={styles.button}>Sign-up</button>
+          </Link>
+        </div>
         <div className={styles.icons}>
           <Link href="#"><FaUser className={styles.icon} /></Link>
           <Link href="#"><FaShoppingCart className={styles.icon} /></Link>

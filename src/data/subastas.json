@@ -6,7 +6,7 @@
       "precioInicial": 5000,
       "ultimaOferta": 6200,
       "fechaCierre": "2025-03-10T12:00:00Z",
-      "categoria": "Relojes",
+      "categoria": "Coleccionismo",
       "imagen": "/images/rolex.jpg"
     },
     {
@@ -26,7 +26,7 @@
       "precioInicial": 800,
       "ultimaOferta": 1200,
       "fechaCierre": "2025-03-20T18:00:00Z",
-      "categoria": "Música",
+      "categoria": "Moleccionismo",
       "imagen": "/images/fender.jpg"
     },
     {
@@ -41,13 +41,213 @@
     },
     {
       "id": 5,
-      "nombre": "Coche Mini Cooper 2019",
-      "descripcion": "Vehículo en excelente estado.",
-      "precioInicial": 12000,
-      "ultimaOferta": 14500,
+      "nombre": "Coche Mini",
+      "descripcion": "Vehículo de juguete para niños",
+      "precioInicial": 12,
+      "ultimaOferta": 14,
       "fechaCierre": "2025-03-25T10:00:00Z",
-      "categoria": "Automóviles",
-      "imagen": "/images/mini_cooper.jpg"
+      "categoria": "Juguetes",
+      "imagen": "/images/mini_coche.jpg"
+    }, 
+    {
+      "id": 6,
+      "nombre": "Reloj Rolex Brabus",
+      "descripcion": "Reloj de lujo en perfecto estado.",
+      "precioInicial": 4000,
+      "ultimaOferta": 5200,
+      "fechaCierre": "2025-03-10T12:00:00Z",
+      "categoria": "Relojes",
+      "imagen": "/images/rolex.jpg"
+    },
+    {
+      "id": 7,
+      "nombre": "Zapatillas Nike Air Force",
+      "descripcion": "Edición limitada en color blanco.",
+      "precioInicial": 150,
+      "ultimaOferta": 300,
+      "fechaCierre": "2025-03-05T15:30:00Z",
+      "categoria": "Moda",
+      "imagen": "/images/jordan1.jpg"
+    },
+    {
+      "id": 8,
+      "nombre": "Lavadora Samsung EcoBubble",
+      "descripcion": "Lavadora de carga frontal con tecnología de ahorro de agua y energía.",
+      "precioInicial": 400,
+      "ultimaOferta": 550,
+      "fechaCierre": "2025-04-10T12:00:00Z",
+      "categoria": "Electrodomésticos",
+      "imagen": "/images/lavadora.jpg"
+    },
+    {
+      "id": 9,
+      "nombre": "Set de Cuchillos Profesionales Zwilling",
+      "descripcion": "Juego de cuchillos de acero inoxidable para chefs.",
+      "precioInicial": 120,
+      "ultimaOferta": 180,
+      "fechaCierre": "2025-04-15T18:00:00Z",
+      "categoria": "Casa",
+      "imagen": "/images/cuchillos.jpg"
+    },
+    {
+      "id": 10,
+      "nombre": "Bicicleta de Montaña Scott Scale 970",
+      "descripcion": "Bicicleta ligera con suspensión delantera y frenos de disco hidráulicos.",
+      "precioInicial": 900,
+      "ultimaOferta": 1100,
+      "fechaCierre": "2025-04-20T20:00:00Z",
+      "categoria": "Deportes",
+      "imagen": "/images/bicicleta.jpg"
+    },
+    {
+      "id": 11,
+      "nombre": "Máquina de Café Nespresso Vertuo",
+      "descripcion": "Cafetera automática con tecnología de extracción por centrifusión.",
+      "precioInicial": 150,
+      "ultimaOferta": 210,
+      "fechaCierre": "2025-04-25T10:00:00Z",
+      "categoria": "Electrodomésticos",
+      "imagen": "/images/nespresso.jpg"
+    },
+    {
+      "id": 12,
+      "nombre": "Set de Lego Star Wars Millennium Falcon",
+      "descripcion": "Modelo detallado del Millennium Falcon de la saga Star Wars.",
+      "precioInicial": 200,
+      "ultimaOferta": 280,
+      "fechaCierre": "2025-05-02T16:00:00Z",
+      "categoria": "Juguetes",
+      "imagen": "/images/lego_falcon.jpg"
+    },
+    {
+      "id": 13,
+      "nombre": "Figura Coleccionable Batman Edición Limitada",
+      "descripcion": "Estatua de Batman en resina con base iluminada.",
+      "precioInicial": 300,
+      "ultimaOferta": 400,
+      "fechaCierre": "2025-05-08T19:00:00Z",
+      "categoria": "Coleccionismo",
+      "imagen": "/images/batman.jpg"
+    },
+    {
+      "id": 14,
+      "nombre": "Chaqueta North Face Apex Flex",
+      "descripcion": "Chaqueta impermeable y cortavientos para montaña.",
+      "precioInicial": 180,
+      "ultimaOferta": 230,
+      "fechaCierre": "2025-05-15T12:00:00Z",
+      "categoria": "Moda",
+      "imagen": "/images/northface.jpg"
+    },
+    {
+      "id": 15,
+      "nombre": "Estantería de Madera Roble Macizo",
+      "descripcion": "Estantería de madera maciza con cinco niveles de almacenamiento.",
+      "precioInicial": 250,
+      "ultimaOferta": 320,
+      "fechaCierre": "2025-05-20T14:00:00Z",
+      "categoria": "Casa",
+      "imagen": "/images/estanteria.jpg"
+    }, 
+    {
+      "id": 21,
+      "nombre": "Set de Construcción Mecano",
+      "descripcion": "Juego de construcción con piezas de metal para ensamblar modelos mecánicos.",
+      "precioInicial": 80,
+      "ultimaOferta": 110,
+      "fechaCierre": "2025-05-02T12:00:00Z",
+      "categoria": "Juguetes",
+      "imagen": "/images/mecano.jpg"
+    },
+    {
+      "id": 22,
+      "nombre": "Bolso de Cuero Italiano",
+      "descripcion": "Bolso elegante de cuero genuino, color marrón, hecho a mano en Italia.",
+      "precioInicial": 150,
+      "ultimaOferta": 200,
+      "fechaCierre": "2025-05-04T15:00:00Z",
+      "categoria": "Moda",
+      "imagen": "/images/bolso_cuero.jpg"
+    },
+    {
+      "id": 23,
+      "nombre": "Mesa de Comedor Extensible",
+      "descripcion": "Mesa de comedor de madera de roble con opción extensible hasta 2.5m.",
+      "precioInicial": 500,
+      "ultimaOferta": 650,
+      "fechaCierre": "2025-05-06T18:00:00Z",
+      "categoria": "Casa",
+      "imagen": "/images/mesa_comedor.jpg"
+    },
+    {
+      "id": 24,
+      "nombre": "Bicicleta de Montaña Giant",
+      "descripcion": "Bicicleta todoterreno con suspensión total y marco de aluminio.",
+      "precioInicial": 1200,
+      "ultimaOferta": 1450,
+      "fechaCierre": "2025-05-08T14:30:00Z",
+      "categoria": "Deportes",
+      "imagen": "/images/bicicleta_montana.jpg"
+    },
+    {
+      "id": 25,
+      "nombre": "Moneda Antigua de Oro",
+      "descripcion": "Moneda de oro del siglo XIX, en excelente estado de conservación.",
+      "precioInicial": 800,
+      "ultimaOferta": 950,
+      "fechaCierre": "2025-05-10T16:00:00Z",
+      "categoria": "Coleccionismo",
+      "imagen": "/images/moneda_oro.jpg"
+    },
+    {
+      "id": 26,
+      "nombre": "Horno Eléctrico de Convección",
+      "descripcion": "Horno eléctrico con función de convección y capacidad de 30L.",
+      "precioInicial": 200,
+      "ultimaOferta": 260,
+      "fechaCierre": "2025-05-12T10:00:00Z",
+      "categoria": "Electrodomésticos",
+      "imagen": "/images/horno_conveccion.jpg"
+    },
+    {
+      "id": 27,
+      "nombre": "Muñeca Barbie Edición Coleccionista",
+      "descripcion": "Muñeca Barbie de colección, con vestido de gala y accesorios exclusivos.",
+      "precioInicial": 90,
+      "ultimaOferta": 130,
+      "fechaCierre": "2025-05-14T20:00:00Z",
+      "categoria": "Juguetes",
+      "imagen": "/images/barbie.jpg"
+    },
+    {
+      "id": 28,
+      "nombre": "Zapatos de Tacón Jimmy Choo",
+      "descripcion": "Zapatos de tacón de diseñador, edición limitada en color rojo.",
+      "precioInicial": 300,
+      "ultimaOferta": 400,
+      "fechaCierre": "2025-05-16T14:00:00Z",
+      "categoria": "Moda",
+      "imagen": "/images/zapatos_tacon.jpg"
+    },
+    {
+      "id": 29,
+      "nombre": "Cama King Size con Cabecera de Cuero",
+      "descripcion": "Cama tamaño King con cabecera tapizada en cuero negro.",
+      "precioInicial": 900,
+      "ultimaOferta": 1100,
+      "fechaCierre": "2025-05-18T18:30:00Z",
+      "categoria": "Casa",
+      "imagen": "/images/cama_king.jpg"
+    },
+    {
+      "id": 30,
+      "nombre": "Equipo de Entrenamiento TRX",
+      "descripcion": "Sistema de entrenamiento en suspensión con anclaje y correas ajustables.",
+      "precioInicial": 120,
+      "ultimaOferta": 160,
+      "fechaCierre": "2025-05-20T17:00:00Z",
+      "categoria": "Deportes",
+      "imagen": "/images/trx_entrenamiento.jpg"
     }
 ]
   
