@@ -1,7 +1,7 @@
 [
     {
       "id": 1,
-      "titulo": "Reloj Rolex Submariner",
+      "nombre": "Reloj Rolex Submariner",
       "descripcion": "Reloj de lujo en perfecto estado.",
       "precioInicial": 5000,
       "ultimaOferta": 6200,
@@ -11,7 +11,7 @@
     },
     {
       "id": 2,
-      "titulo": "Zapatillas Nike Air Jordan 1",
+      "nombre": "Zapatillas Nike Air Jordan 1",
       "descripcion": "Edición limitada en color rojo y negro.",
       "precioInicial": 150,
       "ultimaOferta": 300,
@@ -21,7 +21,7 @@
     },
     {
       "id": 3,
-      "titulo": "Guitarra Fender Stratocaster",
+      "nombre": "Guitarra Fender Stratocaster",
       "descripcion": "Guitarra eléctrica con sonido increíble.",
       "precioInicial": 800,
       "ultimaOferta": 1200,
@@ -31,7 +31,7 @@
     },
     {
       "id": 4,
-      "titulo": "iPhone 14 Pro Max",
+      "nombre": "iPhone 14 Pro Max",
       "descripcion": "Teléfono con 256GB de almacenamiento.",
       "precioInicial": 1000,
       "ultimaOferta": 1400,
@@ -41,7 +41,7 @@
     },
     {
       "id": 5,
-      "titulo": "Coche Mini Cooper 2019",
+      "nombre": "Coche Mini Cooper 2019",
       "descripcion": "Vehículo en excelente estado.",
       "precioInicial": 12000,
       "ultimaOferta": 14500,

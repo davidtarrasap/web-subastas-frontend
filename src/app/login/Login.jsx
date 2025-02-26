@@ -21,12 +21,14 @@ const login = async (user, pass) => {
         }),
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+          // Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
         },
       }
     );
     if (!response.ok) {
-      throw new Error("Error en la autenticación");
+      // throw new Error("Error en la autenticación");
+      const errorMessage = await response.text(); // Captura el mensaje de error del backend
+      throw new Error(tokenData.error || "Error en la autenticación");
     }
 
     const tokenData = response.json();
@@ -35,7 +37,7 @@ const login = async (user, pass) => {
 
     return tokenData;
   } catch (error) {
-    console.error("Error en la autenticación:", error);
+    console.error("Error en la autenticación:", error.message);
     return null;
   }
 };
@@ -43,23 +45,36 @@ const login = async (user, pass) => {
 
 
 export default function FormLogin() {
+  const router = useRouter();
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    const token = localStorage.getItem("accessToken");
+    if (token) {
+      router.push("/usuario"); // Si el usuario ya está autenticado, redirigirlo
+    }
+  }, []);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+
     const data = new FormData(e.currentTarget);
     const user = data.get("user");
     const passwd = data.get("passwd");
-    login(user, passwd);
-    // console.log({ user, passwd });
+
+    const result = await login(user, passwd);
+
+    if (result) {
+      console.log("Inicio de sesión exitoso");
+      router.push("/usuario");
+    } else {
+      setError("Usuario o contraseña incorrectos");
+    }
   };
 
-
-
   return (
-
     <form onSubmit={handleSubmit} className={styles.form}>
-      <label htmlFor="email">Correo Electrónico</label>
-      <TextField id="email" type="email" name = "email" label="Required" placeholder="Introduce tu correo electrónico" required />
 
       <label htmlFor="user">Usuario</label>
       <TextField id="user" type="text"  name="user" label="Required" placeholder="Introduce tu usuario" required/>
