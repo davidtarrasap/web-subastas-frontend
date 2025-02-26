@@ -6,6 +6,8 @@
     align-items: center;
     gap: 15px; /* Espacio entre la barra de búsqueda y el botón */
     color: #001a40;
+    position: relative; /* Permite que las sugerencias se mantengan dentro */
+
 }
 
 /* search button */
@@ -31,6 +33,8 @@
     align-items: center;
     border-radius: 30px; /* Redondeado de extremos */
     width: 65%; /* Ajuste del tamaño de la barra search*/
+    position: relative; /* Para que las sugerencias aparezcan justo debajo */
+
 }
 
 
@@ -90,3 +94,32 @@
     color: #ffcc00;
     transform: scale(1.5);
 }
+
+
+
+.suggestions {
+    position: absolute;
+    width: 100%;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    margin-top: 5px; /* Separa las sugerencias del input */
+    z-index: 100; /* Ajustado para no solaparse con otros elementos */
+    top: 100%; /* Hace que las sugerencias se posicionen justo debajo del input */
+    left: 0; /* Alinea las sugerencias con el input */
+  }
+  
+  .suggestionItem {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+    display: block;
+    text-align: left;
+  }
+  
+  .suggestionItem:hover {
+    background: #f0f0f0;
+  }
