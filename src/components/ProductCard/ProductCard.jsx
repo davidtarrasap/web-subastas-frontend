@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import subastasData from "@/data/subastas.json";
 import { TextField, Typography } from "@mui/material";
-import "@/app/results/page.module.css"
+import "@/app/search/page.module.css"
 
 export default function AuctionsComponent( {searchQuery}) {
   // si no ha buscado nada el usuario, lo mostramos todo
