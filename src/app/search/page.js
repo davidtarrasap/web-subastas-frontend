@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import AuctionsComponet from "@/components/ProductCard/ProductCard";
+import AuctionsComponent from "@/components/ProductCard/ProductCard";
 import { TextField, Typography } from "@mui/material";
 
 export default function SearchPage() {
@@ -18,7 +18,7 @@ export default function SearchPage() {
         onChange={(e) => setQuery(e.target.value)}
       />
 
-      <AuctionsComponet searchQuery={query} />
+      <AuctionsComponent searchQuery={query} />
     </div>
   );
 }

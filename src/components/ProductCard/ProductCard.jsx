@@ -4,32 +4,30 @@ import { useEffect, useState } from "react";
 import subastasData from "@/data/subastas.json";
 import { TextField, Typography } from "@mui/material";
 
-export default function AuctionsComponet( {searchQuery}) {
-  const [visibleBid, setVisibleBid] = useState(subastasData);
-
-  // const handleBid = (event) => {
-  //   const value = event.target.value.toLowerCase();
+export default function AuctionsComponent( {searchQuery}) {
+  // si no ha buscado nada el usuario, lo mostramos todo
+  const [visibleBid, setVisibleBid] = useState([]);
 
   useEffect(() => {
-    if (searchQuery)
-    {
-      setVisibleBid(
-        subastasData.filter((bid) => bid.titulo.toLowerCase().includes(searchQuery.toLowerCase()))
-      );
+    console.log("Subastas cargadas:", subastasData);
+
+    if (!searchQuery?.trim()) {
+      setVisibleBid(subastasData || []);
     }
-    else
-    {
-      setVisibleBid(subastasData);
-    }
-    }, [searchQuery]);
-    
+
+    const filteredBids = (subastasData || []).filter((bid) => 
+      bid.titulo?.toLowerCase().includes(searchQuery.toLowerCase())
+
+    );
+    setVisibleBid(filteredBids);
+  }, [searchQuery]);
 
   return (
     <div>
-      {visibleBid.lenght > 0 ? (
+      {visibleBid.length > 0 ? (
         visibleBid.map((bid, idx) => (
           <Typography key = {`bid-${idx}`}>
-            {bid.name} - {bid.value}
+            {bid.titulo} - {bid.ultimaOferta}
           </Typography>
           ))
         ) : (
