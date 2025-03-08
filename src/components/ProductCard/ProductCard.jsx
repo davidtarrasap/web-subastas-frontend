@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import subastasData from "@/data/subastas.json";
 import { TextField, Typography } from "@mui/material";
+import "@/app/results/page.module.css"
 
 export default function AuctionsComponent( {searchQuery}) {
   // si no ha buscado nada el usuario, lo mostramos todo
@@ -23,15 +24,20 @@ export default function AuctionsComponent( {searchQuery}) {
   }, [searchQuery]);
 
   return (
-    <div>
+    <div className="search-results-main">
       {visibleBid.length > 0 ? (
         visibleBid.map((bid, idx) => (
-          <Typography key = {`bid-${idx}`}>
-            {bid.titulo} - {bid.ultimaOferta}
-          </Typography>
+          <div key = {bid.id} className="result-card">
+            <img src={bid.imagen} alt = {bid.titulo} className="item-image"/>
+            <div className="item-info">
+            <Typography variant = "h6">{bid.titulo}</Typography>
+            <Typography variant = "body2">{bid.descripcion}</Typography>
+            <Typography variant = "body1">Last offer: ${bid.ultimaOferta}</Typography>
+            </div>
+          </div>
           ))
         ) : (
-          <Typography>
+          <Typography className="no-results">
             No results found
           </Typography>
         )}
