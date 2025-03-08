@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
-import FormLogin from "@/app/login/Login";
+import FormLogin from "@/components/Login/Login";
 import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
 import styles from "@/components/Login/styles.module.css";
-import HeaderSimple from "@/components/Header/headerSimple";
+import HeaderSimple from "@/components/Header/HeaderLR";
 
 export default function LoginPage() {
   return (
