@@ -1,3 +1,5 @@
+"use client";
+
 function changeImage(image) {
   const mainImage = document.querySelector(".auction-image img");
   mainImage.src = image.src;

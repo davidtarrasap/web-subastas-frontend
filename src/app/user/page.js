@@ -1,11 +1,15 @@
 import React from "react";
 import UserDetails from "@/components/DetailsUser/UserDetails";
+import HeaderSimple from "@/components/Header/HeaderSimple";
 
 const App = () => {
-  retrun(
-    <div>
-      <UserDetails />
-    </div>
+  return (
+    <>
+      <HeaderSimple />
+      <div>
+        <UserDetails />
+      </div>
+    </>
   );
 };
 

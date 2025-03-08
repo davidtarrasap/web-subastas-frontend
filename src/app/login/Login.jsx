@@ -28,12 +28,12 @@ const login = async (user, pass) => {
     if (!response.ok) {
       // throw new Error("Error en la autenticación");
       const errorMessage = await response.text(); // Captura el mensaje de error del backend
-      throw new Error(tokenData.error || "Error en la autenticación");
+      throw new Error(errorMessage || "Error en la autenticación");
     }
 
-    const tokenData = response.json();
-    localStorage.setItem("accessToken", tokenData.access);
-    localStorage.setItem("refreshToken", tokenData.refresh);
+    const tokenData = await response.json();
+    sessionStorage.setItem("accessToken", tokenData.access);
+    sessionStorage.setItem("refreshToken", tokenData.refresh);
 
     return tokenData;
   } catch (error) {
@@ -49,9 +49,9 @@ export default function FormLogin() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
+    const token = sessionStorage.getItem("accessToken");
     if (token) {
-      router.push("/usuario"); // Si el usuario ya está autenticado, redirigirlo
+      router.push("/user"); // Si el usuario ya está autenticado, redirigirlo
     }
   }, []);
 
@@ -67,7 +67,7 @@ export default function FormLogin() {
 
     if (result) {
       console.log("Inicio de sesión exitoso");
-      router.push("/usuario");
+      router.push("/user");
     } else {
       setError("Usuario o contraseña incorrectos");
     }

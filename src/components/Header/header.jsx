@@ -1,15 +1,28 @@
+"use client";
+
 import Link from "next/link";
 import styles from "./styles.module.css";
 import Image from "next/image";
 import { FaUser, FaShoppingCart, FaGavel, FaBell } from "react-icons/fa"; // Iconos de usuario, carrito, subastas y notificaciones
 import SearchBar from "@/components/Header/partials/SearchBar/SearchBar"; // Importar el SearchBar
+import { useState, useEffect } from "react";
+
 
 
 export default function Header() {
+  const [token, setToken] = useState(null);
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const sessionToken = sessionStorage.getItem("accessToken");
+      setToken(sessionToken);
+    }
+  }, []);
+
   return (
     <header className={styles.header}>
       {/* Barra superior */}
       <div className={styles.topHeader}>
+        {!token ? (
         <div>
           <Link href="/login">
             <button className={styles.button}>Log-In</button>
@@ -18,8 +31,15 @@ export default function Header() {
             <button className={styles.button}>Sign-up</button>
           </Link>
         </div>
+        ):(
+          <></>
+        )}
         <div className={styles.icons}>
-          <Link href="#"><FaUser className={styles.icon} /></Link>
+          {!token ? (
+            <></>
+          ):(
+            <Link href="/user"><FaUser className={styles.icon} /></Link>
+          )}
           <Link href="#"><FaShoppingCart className={styles.icon} /></Link>
           <Link href="#"><FaGavel className={styles.icon} /></Link>
           <Link href="#"><FaBell className={styles.icon} /></Link>

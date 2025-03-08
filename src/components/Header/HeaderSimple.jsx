@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styles from "./styles.module.css";
 import Image from "next/image";
-import { FaUser, FaShoppingCart, FaGavel, FaBell } from "react-icons/fa"; // Iconos de usuario, carrito, subastas y notificaciones
+import { FaSearch , FaShoppingCart, FaGavel, FaBell } from "react-icons/fa"; // Iconos de usuario, carrito, subastas y notificaciones
 
 
 
@@ -19,7 +19,7 @@ export default function Header() {
             </div>
           </div>
           <div className={styles.icons}>
-            <Link href="#"><FaUser className={styles.icon} /></Link>
+            <Link href="/"><FaSearch className={styles.icon}/></Link>
             <Link href="#"><FaShoppingCart className={styles.icon} /></Link>
             <Link href="#"><FaGavel className={styles.icon} /></Link>
             <Link href="#"><FaBell className={styles.icon} /></Link>
