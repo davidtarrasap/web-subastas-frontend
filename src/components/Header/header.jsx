@@ -2,7 +2,7 @@ import Link from "next/link";
 import styles from "./styles.module.css";
 import Image from "next/image";
 import { FaUser, FaShoppingCart, FaGavel, FaBell } from "react-icons/fa"; // Iconos de usuario, carrito, subastas y notificaciones
-import SearchBar from "@/components/Header/partials/SearchBar/searchBar"; // Importar el SearchBar
+import SearchBar from "@/components/Header/partials/SearchBar/SearchBar"; // Importar el SearchBar
 
 
 export default function Header() {

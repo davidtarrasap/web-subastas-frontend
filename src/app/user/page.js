@@ -1,3 +1,12 @@
-export default function SearchResults() {
-  return <h1>Resultados de Búsqueda</h1>;
-}
+import React from "react";
+import UserDetails from "@/components/DetailsUser/UserDetails";
+
+const App = () => {
+  retrun(
+    <div>
+      <UserDetails />
+    </div>
+  );
+};
+
+export default App;
