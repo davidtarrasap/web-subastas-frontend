@@ -31,6 +31,15 @@
     background-color: #1c3f60;
     color: white;
 }
+.SimpleHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* 🔹 Asegura que los iconos se alineen a la derecha */
+    padding: 25px;
+    background-color: #1c3f60;
+    color: white;
+}
+
 
 /* Contenedor del logo y el texto */
 .logoContainer {
@@ -52,8 +61,6 @@
     line-height: 1.1; /* Reduce espacio entre las palabras */
 }
 
-
-
 /* ICONOS */
 .icon {
     font-size: 20px;
@@ -66,3 +73,25 @@
     color: #ffcc00;
     transform: scale(1.5);
 }
+
+/* MENUS DE CATEGORÍAS */
+.menuCategories{
+    display: flex;
+    justify-content: center;
+    background-color: white;
+    color: #1c3f60;
+    gap: 5%;
+    padding: 10px;
+    border-bottom: 1px solid #c7cace;
+    font-weight: bold;
+  }
+  .menuCategories a {
+    color: #1c3f60;
+    text-decoration: none;
+    font-size: 15px;
+    transition: transform 0.3s ease;
+  }
+  .menuCategories a:hover {
+    text-decoration: underline;
+    transform: scale(1.2);
+  }

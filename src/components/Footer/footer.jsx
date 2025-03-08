@@ -2,7 +2,6 @@ import Link from "next/link";
 import styles from "./styles.module.css";
 import { FaInstagram, FaTwitter } from "react-icons/fa"; // Importamos los iconos
 
-
 export default function Footer() {
   return (
     <footer className={styles.footer}>
