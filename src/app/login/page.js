@@ -3,7 +3,7 @@ import Link from "next/link";
 import FormLogin from "@/app/login/Login";
 import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
 import styles from "@/components/Login/styles.module.css";
-import HeaderSimple from "@/components/Header/HeaderSimple";
+import HeaderSimple from "@/components/Header/headerSimple";
 
 export default function LoginPage() {
   return (

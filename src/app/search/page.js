@@ -3,12 +3,14 @@
 import { useState } from "react";
 import AuctionsComponent from "@/components/ProductCard/ProductCard";
 import { TextField, Typography } from "@mui/material";
+import Header from "@/components/Header/header";
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
 
   return (
     <div>
+      <Header />
       <h1>Search Auctions</h1>
 
       <TextField
