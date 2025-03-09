@@ -5,7 +5,7 @@ import styles from "./styles.module.css";
 export default function SearchBar({ searchQuery, setSearchQuery }) {
 
   const handleSearch = () => {
-    setSearchQuery(searchQuery.trim());
+    setSearchQuery(searchQuery ? searchQuery.trim() : "");
   };
 
   return (

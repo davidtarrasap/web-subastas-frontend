@@ -55,7 +55,7 @@ export default function Header({ searchQuery, setSearchQuery }) {
             <span>Aesthetic</span>
           </div>
         </div>
-        <SearchBar setSearchQuery={setSearchQuery} searchQuery={searchQuery}/>
+        <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
       </div>
 
       {/* Menú de categorías */}

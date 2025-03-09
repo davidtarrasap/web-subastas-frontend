@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import SearchBar from "@/components/Header/partials/SearchBar/SearchBar";
 import Header from "@/components/Header/Header";
 import styles from "./page.module.css";
 import { TextField, Typography } from "@mui/material";
@@ -26,7 +25,7 @@ export default function SearchPage() {
 
   return (
     <div>
-      <Header setSearchQuery={setSearchQuery} searchQuery={searchQuery} />
+      <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
       <h1>Search Auctions</h1>
       <div className="search-results-main">
         {filteredBid.length > 0
