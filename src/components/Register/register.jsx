@@ -15,6 +15,7 @@ const citiesPerRegion = {
 export default function RegisterForm({ onSubmit }) {
   const [cities, setCities] = useState([]);
   const [region, setRegion] = useState("");
+  
   useEffect(() => {
     setCities(citiesPerRegion[region] || []);
   }, [region]);
