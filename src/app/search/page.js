@@ -1,18 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import Header from "@/components/Header/Header";
 import styles from "./page.module.css";
-import { TextField, Typography } from "@mui/material";
+import { Button, TextField, Typography } from "@mui/material";
 import subastasData from "@/data/subastas.json";
 
 export default function SearchPage() {
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("query") || "";
-  // const [searchQuery, setSearchQuery] = useState("");
   const [filteredBid, setFilteredBid] = useState([]);
   const [hasSearched, setHasSearched] = useState(false);
+
+  const router = useRouter();
 
   useEffect(() => {
     if (searchQuery?.trim()) {
@@ -29,7 +30,6 @@ export default function SearchPage() {
   return (
     <div>
       <Header />
-      {/* <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} /> */}
       <h1>Search Auctions</h1>
       <div className="search-results-main">
         {filteredBid.length > 0
@@ -46,6 +46,16 @@ export default function SearchPage() {
                   <Typography variant="body1">
                     Last offer: ${bid.ultimaOferta}
                   </Typography>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={() =>
+                      router.push(`/resultDetails?id=${String(bid.id)}`)
+                    }
+                    className={styles.viewAuctionButton}
+                  >
+                    View Bid
+                  </Button>
                 </div>
               </div>
             ))

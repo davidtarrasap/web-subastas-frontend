@@ -6,9 +6,9 @@ const UserDetails = ({ name, mail, address }) => {
         <div className={styles.userDetailsContainer}>
             <h1>User Details</h1>
             <div className={styles.detailsContainer}>
-                <h2 className={styles.userName}>{name}</h2>
-                <p className={styles.userMail}>{mail}</p>
-                <p className={styles.userAddress}>{address}</p>
+                <h2 className={styles.userName}>Name: {name}</h2>
+                <p className={styles.userMail}>Mail: {mail}</p>
+                <p className={styles.userAddress}>Address: {address}</p>
             </div>
         </div>
     )
