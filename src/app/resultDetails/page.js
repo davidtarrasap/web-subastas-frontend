@@ -34,7 +34,6 @@ export default function ResultDetails() {
   return (
     <>
       <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-
       <BidDetails auction={auction} />
     </>
   );
