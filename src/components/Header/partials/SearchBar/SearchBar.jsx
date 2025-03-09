@@ -1,11 +1,19 @@
 "use client";
 import { FaSearch } from "react-icons/fa";
 import styles from "./styles.module.css";
+import { useRouter } from "next/navigation";
 
 export default function SearchBar({ searchQuery, setSearchQuery }) {
 
+  const router = useRouter();
+
   const handleSearch = () => {
-    setSearchQuery(searchQuery ? searchQuery.trim() : "");
+    const trimQuery = searchQuery.trim();
+    setSearchQuery(trimQuery);
+    if (trimQuery) {
+      router.push(`/search?query=${encodeURIComponent(trimQuery)}`);
+    }
+    // setSearchQuery(searchQuery ? searchQuery.trim() : "");
   };
 
   return (

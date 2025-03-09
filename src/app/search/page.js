@@ -1,13 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import Header from "@/components/Header/Header";
 import styles from "./page.module.css";
 import { TextField, Typography } from "@mui/material";
 import subastasData from "@/data/subastas.json";
 
 export default function SearchPage() {
-  const [searchQuery, setSearchQuery] = useState("");
+  const searchParams = useSearchParams();
+  const searchQuery = searchParams.get("query") || "";
+  // const [searchQuery, setSearchQuery] = useState("");
   const [filteredBid, setFilteredBid] = useState([]);
   const [hasSearched, setHasSearched] = useState(false);
 
@@ -25,7 +28,8 @@ export default function SearchPage() {
 
   return (
     <div>
-      <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+      <Header />
+      {/* <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} /> */}
       <h1>Search Auctions</h1>
       <div className="search-results-main">
         {filteredBid.length > 0

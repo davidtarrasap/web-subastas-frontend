@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
 import Header from "@/components/Header/Header";
+import { useState } from "react";
 
 const subastas = [
   {
@@ -43,9 +46,10 @@ const categorias = [
 ];
 
 export default function HomePage() {
+  const [searchQuery, setSearchQuery] = useState("");
   return (
     <>
-      <Header />
+      <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
       <main className={styles.mainHomePage}>
         <div className={styles.gridTop}>
           <section className={styles.featuredAuctions}>
