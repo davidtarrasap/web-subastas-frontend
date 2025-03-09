@@ -37,7 +37,7 @@ export default function BidDetails({auction}) {
         //         ))}
         //     </div>
         // </div>
-        <div class={styles.container}>
+        <div className={styles.container}>
         <Typography variant="h4">{auction.nombre}</Typography>
         <Typography variant="body1">{auction.descripcion}</Typography>
         <Typography variant="h6">Last offer: {currentPrice}$</Typography>
