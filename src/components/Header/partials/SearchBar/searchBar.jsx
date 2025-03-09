@@ -1,10 +1,7 @@
 "use client";
 import { FaSearch } from "react-icons/fa";
 import styles from "./styles.module.css";
-import subastasData from "@/data/subastas.json"
-import { TextField, Typography } from "@mui/material";
 import { useState } from "react";
-import Link from "next/link"; 
 import { useRouter } from "next/navigation";
 
 
