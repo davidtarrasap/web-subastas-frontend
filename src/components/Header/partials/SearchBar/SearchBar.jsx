@@ -1,12 +1,6 @@
 "use client";
 import { FaSearch } from "react-icons/fa";
 import styles from "./styles.module.css";
-import subastasData from "@/data/subastas.json";
-import { useState, useEffect } from "react";
-import { TextField, Typography } from "@mui/material";
-import { useRouter } from "next/navigation";
-
-
 
 export default function SearchBar({ searchQuery, setSearchQuery }) {
 

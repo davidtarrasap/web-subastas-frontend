@@ -7,8 +7,6 @@ import { FaUser, FaShoppingCart, FaGavel, FaBell } from "react-icons/fa"; // Ico
 import SearchBar from "@/components/Header/partials/SearchBar/SearchBar"; // Importar el SearchBar
 import { useState, useEffect } from "react";
 
-
-
 export default function Header({ searchQuery, setSearchQuery }) {
   const [token, setToken] = useState(null);
   useEffect(() => {
