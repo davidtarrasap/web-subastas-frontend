@@ -5,7 +5,7 @@ import subastasData from "@/data/subastas.json";
 import { TextField, Typography } from "@mui/material";
 import "@/app/search/page.module.css"
 
-export default function AuctionsComponent( {searchQuery}) {
+export default function ProductCard( {searchQuery}) {
   // si no ha buscado nada el usuario, lo mostramos todo
   const [visibleBid, setVisibleBid] = useState([]);
 
