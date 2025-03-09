@@ -1,26 +1,57 @@
 "use client";
 
-import { useState } from "react";
-import AuctionsComponent from "@/components/ProductCard/ProductCard";
-import { TextField, Typography } from "@mui/material";
+import { useState, useEffect } from "react";
+import SearchBar from "@/components/Header/partials/SearchBar/SearchBar";
 import Header from "@/components/Header/Header";
+import styles from "./page.module.css";
+import { TextField, Typography } from "@mui/material";
+import subastasData from "@/data/subastas.json";
 
 export default function SearchPage() {
-  const [query, setQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredBid, setFilteredBid] = useState([]);
+  const [hasSearched, setHasSearched] = useState(false);
+
+  useEffect(() => {
+    if (searchQuery?.trim()) {
+      const results = subastasData.filter((bid) =>
+        bid.nombre?.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+      setFilteredBid(results);
+    } else {
+      setFilteredBid([]);
+    }
+    setHasSearched(true);
+  }, [searchQuery]);
 
   return (
     <div>
-      <Header />
+      <Header setSearchQuery={setSearchQuery} searchQuery={searchQuery} />
       <h1>Search Auctions</h1>
-
-      <TextField
-        label="Search bid"
-        variant="outlined"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-
-      <AuctionsComponent searchQuery={query} />
+      <div className="search-results-main">
+        {filteredBid.length > 0
+          ? filteredBid.map((bid) => (
+              <div key={bid.id} className={styles.resultCard}>
+                {/* <img
+                  src={bid.imagen}
+                  alt={bid.titulo}
+                  className={styles.itemImage}
+                /> */}
+                <div className={styles.itemInfo}>
+                  <Typography variant="h6">{bid.nombre}</Typography>
+                  <Typography variant="body2">{bid.descripcion}</Typography>
+                  <Typography variant="body1">
+                    Last offer: ${bid.ultimaOferta}
+                  </Typography>
+                </div>
+              </div>
+            ))
+          : hasSearched && (
+              <Typography className={styles.noResults}>
+                No results found
+              </Typography>
+            )}
+      </div>
     </div>
   );
 }

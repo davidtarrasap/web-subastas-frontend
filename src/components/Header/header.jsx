@@ -9,7 +9,7 @@ import { useState, useEffect } from "react";
 
 
 
-export default function Header() {
+export default function Header({ searchQuery, setSearchQuery }) {
   const [token, setToken] = useState(null);
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -57,7 +57,7 @@ export default function Header() {
             <span>Aesthetic</span>
           </div>
         </div>
-        <SearchBar/>
+        <SearchBar setSearchQuery={setSearchQuery} searchQuery={searchQuery}/>
       </div>
 
       {/* Menú de categorías */}
