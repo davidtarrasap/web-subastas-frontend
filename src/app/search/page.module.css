@@ -1,13 +1,12 @@
-.search-results-main {
-    border: 1px solid #ccc;
-    border-radius: 10px;
+.searchResultsMain {
     padding: 15px;
     margin: 10px 0;
     background-color: #f9f9f9;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: black;
 }
 
-.result-card {
+.resultCard {
     display: flex;
     align-items: center;
     border: 2px solid #ddd;  
@@ -16,13 +15,13 @@
     gap: 15px;  
 }
 
-.item-image {
+.itemImage {
     width: 120px;
     height: 120px;
     object-fit: cover; /*evita distorsion*/
     border-radius: 8px;
 }
 
-.item-info {
+.itemInfo {
     flex-grow: 1;
 }

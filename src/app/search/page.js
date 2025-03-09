@@ -6,10 +6,13 @@ import Header from "@/components/Header/Header";
 import styles from "./page.module.css";
 import { Button, TextField, Typography } from "@mui/material";
 import subastasData from "@/data/subastas.json";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function SearchPage() {
   const searchParams = useSearchParams();
-  const searchQuery = searchParams.get("query") || "";
+  const initialQuery = searchParams.get("query") || "";
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [filteredBid, setFilteredBid] = useState([]);
   const [hasSearched, setHasSearched] = useState(false);
 
@@ -29,13 +32,13 @@ export default function SearchPage() {
 
   return (
     <div>
-      <Header />
-      <h1>Search Auctions</h1>
-      <div className="search-results-main">
+      <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+      <div className={styles.searchResultsMain}>
+        <h1>Search Auctions</h1>
         {filteredBid.length > 0
           ? filteredBid.map((bid) => (
               <div key={bid.id} className={styles.resultCard}>
-                {/* <img
+                {/* <Image
                   src={bid.imagen}
                   alt={bid.titulo}
                   className={styles.itemImage}
