@@ -19,7 +19,7 @@ export default function FormRegister() {
       <main className={styles.mainRegister}>
         <section className={styles.leftColumn}>
           <h1>Registrarse</h1>
-          <RegisterForm />
+          <RegisterForm onSubmit={handleSubmit} />
         </section>
         <section className={styles.rightColumn}>
           <VideoBackground />
