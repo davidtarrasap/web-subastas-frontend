@@ -2,12 +2,12 @@
 .searchContainer {
     flex: 1; /* Ocupa todo el espacio restante */
     display: flex;
+    flex-direction: row;
     justify-content: center; /* Centrar la barra */
     align-items: center;
-    gap: 15px; /* Espacio entre la barra de búsqueda y el botón */
+    gap: 15px; 
     color: #001a40;
     position: relative; /* Permite que las sugerencias se mantengan dentro */
-
 }
 
 /* search button */
@@ -31,10 +31,9 @@
     background: white;
     display: flex;
     align-items: center;
-    border-radius: 30px; /* Redondeado de extremos */
-    width: 65%; /* Ajuste del tamaño de la barra search*/
+    border-radius: 30px; 
+    width: 65%; 
     position: relative; /* Para que las sugerencias aparezcan justo debajo */
-
 }
 
 
@@ -123,3 +122,16 @@
   .suggestionItem:hover {
     background: #f0f0f0;
   }
+
+.search-resutls.main {
+    width: 65%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.noResults {
+    color:#ff4d4d;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
