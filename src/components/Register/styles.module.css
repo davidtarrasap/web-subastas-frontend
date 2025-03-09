@@ -1,3 +1,16 @@
+.mySelect {
+    background-color: #fff;     /* color de fondo */
+    border: 1px solid #ccc;     /* borde gris */
+    border-radius: 4px;         /* esquinas redondeadas */
+    padding: 6px;               /* algo de espacio interno */
+    font-size: 14px;            /* tamaño de letra */
+    color: #333;                /* color de texto */
+    outline: none;              /* quita el borde azul al hacer click */
+    transition: border-color 0.2s ease;
+}
+
+
+
 /*-------------- Main -----------------*/ 
 .mainRegister {
     display: grid;
@@ -21,7 +34,6 @@
     background-color: #ffffff;
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     height: 50%;
     min-height: 100vh;
 }
