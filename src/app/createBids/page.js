@@ -16,8 +16,6 @@ export default function BidsFormPage() {
         </section>
         <section className={styles.rightColumn}>
           <h1>Añada imagenes del producto</h1>
-          {/* <VideoBackground />{" "} */}
-          {/* Si no queremos el video, eliminamos esta línea */}
         </section>
       </section>
     </>

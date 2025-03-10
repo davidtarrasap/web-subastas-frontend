@@ -61,7 +61,7 @@ export default function BidsForm() {
         required
       />
 
-      <label for="image" >
+      <label htmlFor="image" >
         Subir Imágenes
       </label>
       <input
