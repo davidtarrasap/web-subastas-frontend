@@ -22,8 +22,8 @@ export default function BidsForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Aquí podrías hacer tus validaciones o llamada a backend
-    alert("¡Subasta creada (ficticiamente)!");
+    // Aquí podría ir una validacion o llamada a backend
+    alert("¡Subasta creada!");
   };
 
   return (
@@ -69,6 +69,7 @@ export default function BidsForm() {
       name="image"
       type="file"
       multiple
+      required
       /> <br />
 
       <button type="submit" className={styles.button}>Create Bid</button>
