@@ -8,11 +8,14 @@ import * as React from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 
+import { useBids } from "@/context/BidContext"
+
 
 
 export default function BidsForm() {
   const router = useRouter();
   const formRef = useRef(null);
+  const { addBid } = useBids();
   
   const handleReset = () => {
     if (formRef.current) {
@@ -22,7 +25,19 @@ export default function BidsForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Aquí podría ir una validacion o llamada a backend
+
+    const newBid = {
+      id: Date.now(),
+      nombre: e.target.nombre.value,
+      descripcion: e.target.descripcion.value,
+      precioInicial: e.target.precioInicial.value,
+      fechaCierre: e.target.fechaCierre.value,
+      imagen: e.target.imagen.files[0] ? URL.createObjectURL(e.target.imagen.files[0]) : null,
+    };
+
+    addBid(newBid);
+
+    
     alert("¡Subasta creada!");
     router.push("/myBids")
   };
@@ -35,8 +50,8 @@ export default function BidsForm() {
 
       <label htmlFor="title">Nombre/Título</label>
       <TextField
-        id="title"
-        name="title"
+        id="nombre"
+        name="nombre"
         label="Nombre"
         size="small"
         required
@@ -44,8 +59,8 @@ export default function BidsForm() {
 
       <label htmlFor="description">Descripción</label>
       <TextField
-        id="description"
-        name="description"
+        id="descripcion"
+        name="descripcion"
         label="Descripción"
         size="small"
         multiline
@@ -53,21 +68,30 @@ export default function BidsForm() {
         required
       />
 
-      <label htmlFor="deadline">Fecha límite de la subasta</label>
+      <label htmlFor="precioInicial">Precio Inicial</label>
       <TextField
-        id="deadline"
-        name="deadline"
+        id="precioInicial"
+        name="precioInicial"
+        label="Precio Inicial"
+        size="small"
+        required
+      />
+
+      <label htmlFor="fechaCierre">Fecha límite de la subasta</label>
+      <TextField
+        id="fechaCierre"
+        name="fechaCierre"
         type="date"
         size="small"
         required
       />
 
-      <label htmlFor="image" >
+      <label htmlFor="imagen" >
         Subir Imágenes
       </label>
       <input
-      id="image"
-      name="image"
+      id="imagen"
+      name="imagen"
       type="file"
       multiple
       required
