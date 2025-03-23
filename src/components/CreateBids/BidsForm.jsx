@@ -24,6 +24,7 @@ export default function BidsForm() {
     e.preventDefault();
     // Aquí podría ir una validacion o llamada a backend
     alert("¡Subasta creada!");
+    router.push("/myBids")
   };
 
   return (
