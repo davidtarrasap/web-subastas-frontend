@@ -1,13 +1,30 @@
 "use client";
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useRouter } from "next/navigation";
 import styles from "./styles.module.css"
-
-import { useBids } from "@/context/BidContext"
+import { useApiManager } from '@/hooks/useApiManager';
 
 const MyBids = () => {
     const router = useRouter();
-    const { bids, deleteBid } = useBids();
+    const { bids, setBids, deleteBid } = useBids();
+    const { get } = useApiManager();
+
+    // Obtener las subastas del backend al montar el componente
+    useEffect(() => {
+        const fetchBids = async () => {
+            try {
+                const data = await get("subastas");
+                // if (!response.ok) {
+                //     throw new Error("Error al obtener las subastas");
+                // }
+                // const data = await response.json();
+                setBids(data);
+            } catch (error) {
+                console.error("Error al obtener las subastas:", error);
+            }
+        };
+        fetchBids();
+    }, [get, setBids]);
 
     const handleCreateAuction = () => {
         router.push("/createBids")
@@ -17,9 +34,21 @@ const MyBids = () => {
         router.push(`/createBids?id=${id}`)
     }
 
-    const handleDeleteBid = (id) => {
-        deleteBid(id);
-    };
+    const handleDeleteBid = async (id) => {
+        try {
+          const response = await fetch(`${API_URL}subastas/${id}`, {
+            method: "DELETE",
+          });
+          if (!response.ok) {
+            throw new Error("Error al eliminar la subasta");
+          }
+          deleteBid(id); // Eliminar del contexto local
+          alert("Subasta eliminada");
+        } catch (error) {
+          console.error("Error:", error);
+          alert("Hubo un problema al eliminar la subasta");
+        }
+      };
 
     const timeLeft = (fechaCierre) => {
         const now = new Date();

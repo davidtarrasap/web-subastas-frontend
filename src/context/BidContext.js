@@ -1,9 +1,8 @@
 "use client";
 
 import { createContext, useState, useContext } from "react";
-const BidsContext = createContext();
 
-// export const useBids = () => useContext(BidsContext);
+const BidsContext = createContext();
 
 export const BidsProvider = ({ children }) => {
   const [bids, setBids] = useState([]);
@@ -17,7 +16,7 @@ export const BidsProvider = ({ children }) => {
   };
 
   return (
-    <BidsContext.Provider value={{ bids, addBid, deleteBid }}>
+    <BidsContext.Provider value={{ bids, addBid, deleteBid, setBids }}>
       {children}
     </BidsContext.Provider>
   );
