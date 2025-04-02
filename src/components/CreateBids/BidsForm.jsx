@@ -11,7 +11,6 @@ import TextField from '@mui/material/TextField';
 import { useBids } from "@/context/BidContext"
 import { useApiManager } from "@/hooks/useApiManager"; 
 import { API_URL } from "@/hooks/useApiManager"; 
-import { userAgent } from "next/server";
 
 export default function BidsForm() {
   const router = useRouter();
@@ -22,17 +21,38 @@ export default function BidsForm() {
 
   const bidId = searchParams.get("id");
 
+  const [categories, setCategories] = useState([]);
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const data = await get("subastas/categories/");
+        console.log("Categorías obtenidas:", data);
+        setCategories(data.results);
+      } catch (error) {
+        console.error("Error al obtener las categorías:", error);
+        setCategories([]); // en caso de que categories no devuelva un array con las categorías
+      }
+    };
+    fetchCategories();
+  }, [get]);
+
   // si estamos actualizando una subasta, mostramos los datos anteriores
   useEffect(() => {
     if (bidId) {
       const fetchBid = async () => {
         try {
-          const bid = await get(`subastas/${bidId}`);
+          const bid = await get(`subastas/${bidId}/`);
           if (formRef.current) {
-            formRef.current.nombre.value = bid.nombre;
-            formRef.current.descripcion.value = bid.descripcion;
-            formRef.current.precioInicial.value = bid.precioInicial;
-            formRef.current.fechaCierre.value = bid.fechaCierre.split("T")[0]; // Ajustar formato de fecha
+            formRef.current.title.value = bid.title;
+            formRef.current.description.value = bid.description;
+            formRef.current.price.value = bid.price;
+            formRef.current.closing_date.value = bid.closing_date.split("T")[0];
+            formRef.current.stock.value = bid.stock;
+            formRef.current.brand.value = bid.brand;
+            formRef.current.thumbnail.value = bid.thumbnail || "";
+            formRef.current.rating.value = bid.rating || "";
+            formRef.current.status.value = bid.status || "open";
+            formRef.current.category.value = bid.category || "";
           }
         } catch (error) {
           console.error("Error al obtener la subasta:", error);
@@ -52,19 +72,20 @@ export default function BidsForm() {
     e.preventDefault();
 
     const formData = new FormData();
-    formData.append("nombre", e.target.nombre.value,);
-    formData.append("descripcion", e.target.descripcion.value,);
-    formData.append("precioInicial", e.target.precioInicial.value,);
-    formData.append("fechaCierre", e.target.fechaCierre.value,);
-    formData.append("imagen", e.target.imagen.value,);
-
-    if (e.target.imagen.files[0]) {
-      formData.append("imagen", e.target.imagen.files[0]);
-    }
+    formData.append("title", e.target.title.value,);
+    formData.append("description", e.target.description.value,);
+    formData.append("price", e.target.price.value,);
+    formData.append("closing_date", e.target.closing_date.value,);
+    formData.append("stock", e.target.stock.value,);
+    formData.append("brand", e.target.brand.value,);
+    formData.append("thumbnail", e.target.thumbnail.value || "");
+    formData.append("rating", e.target.rating.value || "0.00");
+    formData.append("status", e.target.status.value || "open");
+    formData.append("category", e.target.category.value,);
 
     // Hacemos el fetch al backend para crear la subasta
     try {
-      const url = bidId ? `${API_URL}subastas/${bidId}` : `${API_URL}subastas`;
+      const url = bidId ? `${API_URL}subastas/${bidId}/` : `${API_URL}subastas/`;
       const method = bidId ? "PUT" : "POST";
       const response = await fetch(url, {
         method,
@@ -72,7 +93,9 @@ export default function BidsForm() {
       });
 
       if (!response.ok) {
-        throw new Error("Error al crear la subasta");
+        const errorData = await response.json(); // Parse the error response
+        console.log("Error details from backend:", errorData);
+        throw new Error(`Error al crear la subasta: ${response.status} - ${JSON.stringify(errorData)}`);
       }
 
       const newBid = await response.json();
@@ -92,54 +115,102 @@ export default function BidsForm() {
         Limpiar
       </button>
 
-      <label htmlFor="title">Nombre/Título</label>
+      <label htmlFor="title">Título</label>
       <TextField
-        id="nombre"
-        name="nombre"
-        label="Nombre"
+        id="title"
+        name="title"
+        label="Title"
         size="small"
         required
       />
 
       <label htmlFor="description">Descripción</label>
       <TextField
-        id="descripcion"
-        name="descripcion"
-        label="Descripción"
+        id="description"
+        name="description"
+        label="Description"
         size="small"
         multiline
         rows={3}
         required
       />
 
-      <label htmlFor="precioInicial">Precio Inicial</label>
+      <label htmlFor="price">Precio Inicial</label>
       <TextField
-        id="precioInicial"
-        name="precioInicial"
+        id="price"
+        name="price"
         label="Precio Inicial"
         size="small"
+        type = "number"
+        step = "0.001"
         required
       />
 
-      <label htmlFor="fechaCierre">Fecha límite de la subasta</label>
+      <label htmlFor="closing_date">Fecha límite de la subasta</label>
       <TextField
-        id="fechaCierre"
-        name="fechaCierre"
+        id="closing_date"
+        name="closing_date"
         type="date"
         size="small"
         required
       />
 
-      <label htmlFor="imagen" >
-        Subir Imágenes
-      </label>
-      <input
-      id="imagen"
-      name="imagen"
-      type="file"
-      multiple
-      required
-      /> <br />
+      <label htmlFor="stock">Stock</label>
+      <TextField
+        id="stock"
+        name="stock"
+        label="Stock"
+        size="small"
+        type = "number"
+        required
+      />
+
+      <label htmlFor="brand">Brand</label>
+      <TextField
+        id="brand"
+        name="brand"
+        label="brand"
+        size="small"
+        required
+      />
+
+      <label htmlFor="thumbnail">URL imagen</label>
+      <TextField
+        id="thumbnail"
+        name="thumbnail"
+        label="thumbnail"
+        size="small"
+        required
+      />
+
+      <label htmlFor="rating">Calificación (0-5)</label>
+      <TextField
+        id="rating"
+        name="rating"
+        label="rating"
+        type="number"
+        size="small"
+        min = "0"
+        max = "5"
+        required
+      />
+
+      <label htmlFor="status">Estado</label>
+      <TextField
+        id="status"
+        name="status"
+        label="status"
+        size="small"
+        required
+      />
+
+      <label htmlFor="category">Categoría</label>
+      <select name="category" required>
+        <option value="">Selecciona una categoría</option>
+        {Array.isArray(categories) && categories.map((category) => (
+          <option key={category.id} value={category.id}>{category.name}</option>
+        ))}
+      </select>
 
       <button type="submit" className={styles.button}>{bidId ? "Updata Bid" : "Create Bid"}</button>
     </form>

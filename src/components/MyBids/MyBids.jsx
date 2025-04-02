@@ -2,7 +2,9 @@
 import React, { useEffect } from 'react';
 import { useRouter } from "next/navigation";
 import styles from "./styles.module.css"
+import { useBids } from "@/context/BidContext"
 import { useApiManager } from '@/hooks/useApiManager';
+import { API_URL } from "@/hooks/useApiManager";
 
 const MyBids = () => {
     const router = useRouter();
@@ -13,12 +15,9 @@ const MyBids = () => {
     useEffect(() => {
         const fetchBids = async () => {
             try {
-                const data = await get("subastas");
-                // if (!response.ok) {
-                //     throw new Error("Error al obtener las subastas");
-                // }
-                // const data = await response.json();
-                setBids(data);
+                const data = await get("subastas/");
+                console.log("Subastas obtenidas:", data.results);
+                setBids(data.results);
             } catch (error) {
                 console.error("Error al obtener las subastas:", error);
             }
@@ -72,14 +71,14 @@ const MyBids = () => {
                 {bids.length > 0 ? (
                 bids.map((bid) => (
                     <div key={bid.id} className={styles.bidItem}>
-                    {bid.imagen && (<img src={bid.imagen} alt={bid.nombre} className={styles.bidImage} />)}
+                    {bid.thumbnail && (<img src={bid.thumbnail} alt={bid.title} className={styles.bidImage} />)}
                     <div className={styles.bidDetails}>
-                        <h3>{bid.nombre}</h3>
-                        <p>{bid.descripcion}</p>
-                        <p><strong>Precio inicial:</strong> {bid.precioInicial} EUR</p>
+                        <h3>{bid.title}</h3>
+                        <p>{bid.description}</p>
+                        <p><strong>Precio inicial:</strong> {bid.price} EUR</p>
                     </div>
                     <div className={styles.bidActions}>
-                        <p><strong>Tiempo restante:</strong> {timeLeft(bid.fechaCierre)}</p>
+                        <p><strong>Tiempo restante:</strong> {timeLeft(bid.closing_date)}</p>
                         <button onClick={() => handleDeleteBid(bid.id)} className={styles.button}> Delete Bid </button>
                         <button onClick={() => handleUpdateBid(bid.id)} className={styles.button}> Update Bid </button>
                     </div>
