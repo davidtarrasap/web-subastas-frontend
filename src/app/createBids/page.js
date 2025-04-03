@@ -3,6 +3,7 @@ import Link from "next/link";
 import BidsForm from "@/components/CreateBids/BidsForm";
 import styles from "@/components/CreateBids/styles.module.css";
 import HeaderSimple from "@/components/Header/HeaderLR";
+import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
 
 export default function BidsFormPage() {
   return (
@@ -15,7 +16,7 @@ export default function BidsFormPage() {
           <BidsForm />
         </section>
         <section className={styles.rightColumn}>
-          <h1>Añada imagenes del producto</h1>
+          <VideoBackground />{" "}
         </section>
       </section>
     </>
