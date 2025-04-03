@@ -25,7 +25,7 @@ export default function BidsForm() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const data = await get("subastas/categories/");
+        const data = await get("subastas/categorias/");
         console.log("Categorías obtenidas:", data);
         setCategories(data.results);
       } catch (error) {
@@ -89,7 +89,10 @@ export default function BidsForm() {
       const method = bidId ? "PUT" : "POST";
       const response = await fetch(url, {
         method,
-        body: formData,
+        body: JSON.stringify(body),
+        headers: {
+          "Content-Type": "application/json",
+        },
       });
 
       if (!response.ok) {
