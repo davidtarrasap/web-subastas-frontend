@@ -38,15 +38,6 @@ const subastas_recientes = [
   },
 ];
 
-// const categorias = [
-//   { nombre: "Juguetes", imagen: "/juguete.png" },
-//   { nombre: "Moda", imagen: "/moda.png" },
-//   { nombre: "Casa", imagen: "/casa.png" },
-//   { nombre: "Deportes", imagen: "/deportes.png" },
-//   { nombre: "Coleccionismo", imagen: "/coleccionismo.png" },
-//   { nombre: "Electrodomesticos", imagen: "/electrodomesticos.png" },
-// ];
-
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const { get } = useApiManager();
