@@ -8,7 +8,7 @@ import * as React from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 
-import { useBids } from "@/context/BidContext"
+import { useAuction } from "@/context/AuctionContext"
 import { useApiManager } from "@/hooks/useApiManager"; 
 import { API_URL } from "@/hooks/useApiManager"; 
 
@@ -16,10 +16,10 @@ export default function AuctionsForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const formRef = useRef(null);
-  const { addBid } = useBids();
+  const { addAuction } = useAuction();
   const { get } = useApiManager();
 
-  const bidId = searchParams.get("id");
+  const auctionId = searchParams.get("id");
 
   const [token, setToken] = useState(null);
   useEffect(() => {
@@ -48,29 +48,29 @@ export default function AuctionsForm() {
 
   // si estamos actualizando una subasta, mostramos los datos anteriores
   useEffect(() => {
-    if (bidId && token) {
-      const fetchBid = async () => {
+    if (auctionId && token) {
+      const fetchAuction = async () => {
         try {
-          const bid = await get(`subastas/${bidId}/`);
+          const auction = await get(`subastas/${auctionId}/`);
           if (formRef.current) {
-            formRef.current.title.value = bid.title;
-            formRef.current.description.value = bid.description;
-            formRef.current.price.value = bid.price;
-            formRef.current.closing_date.value = bid.closing_date.split("T")[0];
-            formRef.current.stock.value = bid.stock;
-            formRef.current.brand.value = bid.brand;
-            formRef.current.thumbnail.value = bid.thumbnail || "";
-            formRef.current.rating.value = bid.rating || "";
-            formRef.current.status.value = bid.status || "open";
-            formRef.current.category.value = bid.category || "";
+            formRef.current.title.value = auction.title;
+            formRef.current.description.value = auction.description;
+            formRef.current.price.value = auction.price;
+            formRef.current.closing_date.value = auction.closing_date.split("T")[0];
+            formRef.current.stock.value = auction.stock;
+            formRef.current.brand.value = auction.brand;
+            formRef.current.thumbnail.value = auction.thumbnail || "";
+            formRef.current.rating.value = auction.rating || "";
+            formRef.current.status.value = auction.status || "open";
+            formRef.current.category.value = auction.category || "";
           }
         } catch (error) {
           console.error("Error al obtener la subasta:", error);
         }
       };
-      fetchBid();
+      fetchAuction();
     }
-  }, [bidId, get, token]);
+  }, [auctionId, get, token]);
   
   const handleReset = () => {
     if (formRef.current) {
@@ -103,8 +103,8 @@ export default function AuctionsForm() {
 
     // Hacemos el fetch al backend para crear la subasta
     try {
-      const url = bidId ? `${API_URL}subastas/${bidId}/` : `${API_URL}subastas/`;
-      const method = bidId ? "PUT" : "POST";
+      const url = auctionId ? `${API_URL}subastas/${auctionId}/` : `${API_URL}subastas/`;
+      const method = auctionId ? "PUT" : "POST";
       const response = await fetch(url, {
         method,
         body: JSON.stringify(body),
@@ -120,8 +120,8 @@ export default function AuctionsForm() {
         throw new Error(`Error al crear la subasta: ${response.status} - ${JSON.stringify(errorData)}`);
       }
 
-      const newBid = await response.json();
-      addBid(newBid);
+      const newAuction = await response.json();
+      addAuction(newAuction);
 
       alert("¡Subasta creada!");
       router.push("/myAuctions")
@@ -236,7 +236,7 @@ export default function AuctionsForm() {
         ))}
       </select>
 
-      <button type="submit" className={styles.button}>{bidId ? "Update Bid" : "Create Bid"}</button>
+      <button type="submit" className={styles.button}>{auctionId ? "Update Bid" : "Create Bid"}</button>
     </form>
   );
 }

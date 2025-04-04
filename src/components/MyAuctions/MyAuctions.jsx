@@ -2,13 +2,13 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from "next/navigation";
 import styles from "./styles.module.css"
-import { useBids } from "@/context/BidContext"
+import { useAuction } from "@/context/AuctionContext"
 import { useApiManager } from '@/hooks/useApiManager';
 import { API_URL } from "@/hooks/useApiManager";
 
 const MyAuctions = () => {
     const router = useRouter();
-    const { bids, setBids, deleteBid } = useBids();
+    const { auctions, setAuction, deleteAuction } = useAuction(); // bids, setBids, deleteBid
     const { get } = useApiManager();
     const [token, setToken] = useState(null);
     useEffect(() => {
@@ -22,19 +22,19 @@ const MyAuctions = () => {
     // Obtener las subastas del backend al montar el componente
     useEffect(() => {
         if (token) {
-            const fetchBids = async () => {
+            const fetchAuctions = async () => {
                 try {
                     const data = await get("subastas/");
                     console.log("Subastas obtenidas:", data.results);
-                    setBids(data.results);
+                    setAuction(data.results);
                 } catch (error) {
                     console.error("Error al obtener las subastas:", error);
                 }
             };
-            fetchBids();
+            fetchAuctions();
         }
         
-    }, [get, setBids, token]);
+    }, [get, setAuction, token]);
 
     const handleCreateBid = () => {
         if (!token) {
@@ -80,7 +80,7 @@ const MyAuctions = () => {
           if (!response.ok) {
             throw new Error("Error al eliminar la subasta");
           }
-          deleteBid(id); // Eliminar del contexto local
+          deleteAuction(id); // Eliminar del contexto local
           alert("Subasta eliminada");
         } catch (error) {
           console.error("Error:", error);
@@ -93,7 +93,7 @@ const MyAuctions = () => {
         const endDate = new Date(fechaCierre);
         const diff = endDate - now;
 
-        if (diff <= 0) return "Bid closed";
+        if (diff <= 0) return "Auction closed";
 
         const diffDays = Math.floor(diff / (1000 * 60 * 60 * 24));
         const diffHours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -106,28 +106,28 @@ const MyAuctions = () => {
 
     return (
         <div>
-            <h2>My Bids</h2>
+            <h2>My Auctions</h2>
             <button onClick={handleCreateAuction} className={styles.button}>Crear Subasta</button>
             <div className={styles.BidList}>
-                {bids.length > 0 ? (
-                bids.map((bid) => (
-                    <div key={bid.id} className={styles.bidItem}>
-                    {bid.thumbnail && (<img src={bid.thumbnail} alt={bid.title} className={styles.bidImage} />)}
+                {auctions.length > 0 ? (
+                auctions.map((auction) => (
+                    <div key={auction.id} className={styles.bidItem}>
+                    {auction.thumbnail && (<img src={auction.thumbnail} alt={auction.title} className={styles.bidImage} />)}
                     <div className={styles.bidDetails}>
-                        <h3>{bid.title}</h3>
-                        <p>{bid.description}</p>
-                        <p><strong>Precio inicial:</strong> {bid.price} EUR</p>
+                        <h3>{auction.title}</h3>
+                        <p>{auction.description}</p>
+                        <p><strong>Precio inicial:</strong> {auction.price} EUR</p>
                     </div>
                     <div className={styles.bidActions}>
-                        <p><strong>Tiempo restante:</strong> {timeLeft(bid.closing_date)}</p>
-                        <button onClick={() => handleDeleteAuction(bid.id)} className={styles.button}> Delete Auction </button>
-                        <button onClick={() => handleUpdateAuction(bid.id)} className={styles.button}> Update Auction </button>
+                        <p><strong>Tiempo restante:</strong> {timeLeft(auction.closing_date)}</p>
+                        <button onClick={() => handleDeleteAuction(auction.id)} className={styles.button}> Delete Auction </button>
+                        <button onClick={() => handleUpdateAuction(auction.id)} className={styles.button}> Update Auction </button>
                         <button onClick={() => handleCreateBid(bid.id)} className={styles.button}> Make Bid </button>
                     </div>
                     </div>
                 ))
                     ) : (
-                <p>No bids created.</p>
+                <p>No Auctions created.</p>
                 )}
             </div>
         </div>
