@@ -34,16 +34,24 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
     // setSearchQuery(searchQuery ? searchQuery.trim() : "");
   };
 
+  // Manejar tecla Enter
+  const handleKeyPress = (e) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
+
   return (
     <div className={styles.searchContainer}>
       <div className={styles.searchBar}>
         <FaSearch className={styles.icon} />
         <input
           type="text"
-          placeholder="Buscar..."
+          placeholder="Buscar subastas..."
           className={styles.searchInput}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
+          onKeyDown={handleKeyPress}
         />
         <select className={styles.categorySelect}>
           <option value="all">Todas las categorías</option>

@@ -38,9 +38,9 @@ export default function BidDetails({auction}) {
         //     </div>
         // </div>
         <div className={styles.container}>
-        <Typography variant="h4">{auction.nombre}</Typography>
-        <Typography variant="body1">{auction.descripcion}</Typography>
-        <Typography variant="h6">Last offer: {currentPrice}$</Typography>
+        <Typography variant="h4">{auction.title}</Typography>
+        <Typography variant="body1">{auction.description}</Typography>
+        <Typography variant="h6">Last offer: {price}$</Typography>
 
         <div className={styles.bidButtons}>
             <button variant="contained" color = "primary" onClick={placeBid}>Pujar + 10$</button>

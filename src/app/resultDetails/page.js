@@ -20,7 +20,9 @@ export default function ResultDetails() {
     );
   }
 
-  const auction = subastasData.find((bid) => bid.id.toString() === auctionId);
+  const auction = subastasData.find(
+    (auction) => auction.id.toString() === auctionId
+  );
 
   if (!auction) {
     return (
@@ -34,7 +36,6 @@ export default function ResultDetails() {
   return (
     <>
       <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-
       <BidDetails auction={auction} />
     </>
   );

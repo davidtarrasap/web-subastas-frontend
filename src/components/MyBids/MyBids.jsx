@@ -24,7 +24,7 @@ const MyBids = () => {
         if (token) {
             const fetchBids = async () => {
                 try {
-                    const data = await get("subastas/${id}/pujas");
+                    const data = await get(`subastas/${id}/pujas`);
                     console.log("Subastas obtenidas:", data.results);
                     setBid(data.results);
                 } catch (error) {

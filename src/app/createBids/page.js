@@ -11,7 +11,7 @@ export default function BidsFormPage() {
       <HeaderSimple />
       <section className={styles.mainLogin}>
         <section className={styles.leftColumn}>
-          <h1>Crea tu Subasta</h1>
+          <h1>Crea tu Puja</h1>
           <br />
           <BidsForm />
         </section>
