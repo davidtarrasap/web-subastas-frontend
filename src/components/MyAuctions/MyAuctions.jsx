@@ -3,12 +3,14 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from "next/navigation";
 import styles from "./styles.module.css"
 import { useAuction } from "@/context/AuctionContext"
+import { useBid } from "@/context/bidContext"
 import { useApiManager } from '@/hooks/useApiManager';
 import { API_URL } from "@/hooks/useApiManager";
 
 const MyAuctions = () => {
     const router = useRouter();
-    const { auctions, setAuction, deleteAuction } = useAuction(); // bids, setBids, deleteBid
+    const { auctions, setAuction, deleteAuction } = useAuction(); 
+    // const { bids, setBids} = useBid();
     const { get } = useApiManager();
     const [token, setToken] = useState(null);
     useEffect(() => {
@@ -36,13 +38,13 @@ const MyAuctions = () => {
         
     }, [get, setAuction, token]);
 
-    const handleCreateBid = () => {
+    const handleCreateBid = (auctionId) => {
         if (!token) {
             alert("Debes iniciar sesión para crear una subasta.");
             router.push("/login");
             return;
         }
-        router.push("/createBids")
+        router.push(`/createBids?id=${auctionId}`)
     }
 
     const handleCreateAuction = () => {
@@ -86,7 +88,7 @@ const MyAuctions = () => {
           console.error("Error:", error);
           alert("Hubo un problema al eliminar la subasta");
         }
-      };
+    };
 
     const timeLeft = (fechaCierre) => {
         const now = new Date();
@@ -122,7 +124,7 @@ const MyAuctions = () => {
                         <p><strong>Tiempo restante:</strong> {timeLeft(auction.closing_date)}</p>
                         <button onClick={() => handleDeleteAuction(auction.id)} className={styles.button}> Delete Auction </button>
                         <button onClick={() => handleUpdateAuction(auction.id)} className={styles.button}> Update Auction </button>
-                        <button onClick={() => handleCreateBid(bid.id)} className={styles.button}> Make Bid </button>
+                        <button onClick={() => handleCreateBid(auction.id)} className={styles.button}> Make Bid </button>
                     </div>
                     </div>
                 ))

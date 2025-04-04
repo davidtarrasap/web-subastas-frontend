@@ -5,7 +5,7 @@ import { createContext, useState, useContext } from "react";
 const AuctionsContext = createContext();
 
 export const AuctionsProvider = ({ children }) => {
-  const [auction, setAuction] = useState([]);
+  const [auctions, setAuction] = useState([]);
 
   const addAuction = (newAuction) => {
     setAuction((prevAuctions) => [...prevAuctions, newAuction]);
@@ -19,7 +19,7 @@ export const AuctionsProvider = ({ children }) => {
 
   return (
     <AuctionsContext.Provider
-      value={{ auction, addAuction, deleteAuction, setAuction }}
+      value={{ auctions, addAuction, deleteAuction, setAuction }}
     >
       {children}
     </AuctionsContext.Provider>

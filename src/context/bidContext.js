@@ -5,7 +5,7 @@ import { createContext, useState, useContext } from "react";
 const BidsContext = createContext();
 
 export const BidsProvider = ({ children }) => {
-  const [bid, setBid] = useState([]);
+  const [bids, setBid] = useState([]);
 
   const addBid = (newBid) => {
     setBids((prevBids) => [...prevBids, newBid]);
@@ -16,7 +16,7 @@ export const BidsProvider = ({ children }) => {
   };
 
   return (
-    <BidsContext.Provider value={{ bid, addBid, deleteBid, setBid }}>
+    <BidsContext.Provider value={{ bids, addBid, deleteBid, setBid }}>
       {children}
     </BidsContext.Provider>
   );
