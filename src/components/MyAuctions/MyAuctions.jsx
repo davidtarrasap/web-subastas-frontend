@@ -6,7 +6,7 @@ import { useBids } from "@/context/BidContext"
 import { useApiManager } from '@/hooks/useApiManager';
 import { API_URL } from "@/hooks/useApiManager";
 
-const MyBids = () => {
+const MyAuctions = () => {
     const router = useRouter();
     const { bids, setBids, deleteBid } = useBids();
     const { get } = useApiManager();
@@ -36,7 +36,7 @@ const MyBids = () => {
         
     }, [get, setBids, token]);
 
-    const handleCreateAuction = () => {
+    const handleCreateBid = () => {
         if (!token) {
             alert("Debes iniciar sesión para crear una subasta.");
             router.push("/login");
@@ -45,16 +45,25 @@ const MyBids = () => {
         router.push("/createBids")
     }
 
-    const handleUpdateBid = (id) => {
+    const handleCreateAuction = () => {
+        if (!token) {
+            alert("Debes iniciar sesión para crear una subasta.");
+            router.push("/login");
+            return;
+        }
+        router.push("/createAuctions")
+    }
+
+    const handleUpdateAuction = (id) => {
         if (!token) {
             alert("Debes iniciar sesión para modificar una subasta.");
             router.push("/login");
             return;
         }
-        router.push(`/createBids?id=${id}`)
+        router.push(`/createAuctions?id=${id}`)
     }
 
-    const handleDeleteBid = async (id) => {
+    const handleDeleteAuction = async (id) => {
         if (!token) {
             alert("Debes iniciar sesión para eliminar una subasta.");
             router.push("/login");
@@ -111,8 +120,9 @@ const MyBids = () => {
                     </div>
                     <div className={styles.bidActions}>
                         <p><strong>Tiempo restante:</strong> {timeLeft(bid.closing_date)}</p>
-                        <button onClick={() => handleDeleteBid(bid.id)} className={styles.button}> Delete Bid </button>
-                        <button onClick={() => handleUpdateBid(bid.id)} className={styles.button}> Update Bid </button>
+                        <button onClick={() => handleDeleteAuction(bid.id)} className={styles.button}> Delete Auction </button>
+                        <button onClick={() => handleUpdateAuction(bid.id)} className={styles.button}> Update Auction </button>
+                        <button onClick={() => handleCreateBid(bid.id)} className={styles.button}> Make Bid </button>
                     </div>
                     </div>
                 ))
@@ -124,4 +134,4 @@ const MyBids = () => {
     );
 };
 
-export default MyBids;
+export default MyAuctions;

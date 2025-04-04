@@ -1,11 +1,11 @@
 import HeaderSimple from "@/components/Header/HeaderLR";
-import MyBids from "@/components/MyBids/MyBids";
+import MyAuctions from "@/components/MyAuctions/MyAuctions";
 
 export default function UserBids() {
   return (
     <>
       <HeaderSimple />
-      <MyBids />
+      <MyAuctions />
     </>
   );
 }

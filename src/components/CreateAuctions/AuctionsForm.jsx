@@ -12,7 +12,7 @@ import { useBids } from "@/context/BidContext"
 import { useApiManager } from "@/hooks/useApiManager"; 
 import { API_URL } from "@/hooks/useApiManager"; 
 
-export default function BidsForm() {
+export default function AuctionsForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const formRef = useRef(null);
@@ -124,7 +124,7 @@ export default function BidsForm() {
       addBid(newBid);
 
       alert("¡Subasta creada!");
-      router.push("/myBids")
+      router.push("/myAuctions")
     } catch (error) {
       console.error("Error:", error);
       alert("Hubo un problema al crear la subasta");

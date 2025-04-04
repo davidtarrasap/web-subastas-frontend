@@ -56,7 +56,7 @@ export default function Header({ searchQuery, setSearchQuery }) {
             <Link href="/user"><FaUser className={styles.icon} /></Link>
           )}
           <Link href="#"><FaShoppingCart className={styles.icon} /></Link>
-          <Link href="/myBids"><FaGavel className={styles.icon} /></Link>
+          <Link href="/myAuctions"><FaGavel className={styles.icon} /></Link>
           <Link href="#"><FaBell className={styles.icon} /></Link>
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function Header({ searchQuery, setSearchQuery }) {
           </div>
         </div>
         <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-        <Link href="/myBids">
+        <Link href="/myAuctions">
         <button type="button" className={styles.button} >My Bids</button>
         </Link>
       </div>
