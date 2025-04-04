@@ -8,11 +8,11 @@ export const AuctionsProvider = ({ children }) => {
   const [auction, setAuction] = useState([]);
 
   const addAuction = (newAuction) => {
-    setBids((prevAuctions) => [...prevAuctions, newAuction]);
+    setAuction((prevAuctions) => [...prevAuctions, newAuction]);
   };
 
   const deleteAuction = (id) => {
-    setBids((prevAuctions) =>
+    setAuction((prevAuctions) =>
       prevAuctions.filter((auction) => auction.id !== id)
     );
   };
@@ -27,5 +27,5 @@ export const AuctionsProvider = ({ children }) => {
 };
 
 export function useAuction() {
-  return useContext(BidsContext);
+  return useContext(AuctionsContext);
 }
