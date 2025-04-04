@@ -2,10 +2,28 @@
 import { FaSearch } from "react-icons/fa";
 import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
+import { useApiManager } from "@/hooks/useApiManager";
+import { API_URL } from "@/hooks/useApiManager";
+import { useState, useEffect } from "react";
 
 export default function SearchBar({ searchQuery, setSearchQuery }) {
 
   const router = useRouter();
+  const { get } = useApiManager();
+  const [categories, setCategories] = useState([]);
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const data = await get("subastas/categorias/");
+        console.log("Categorías obtenidas:", data);
+        setCategories(data.results);
+      } catch (error) {
+        console.error("Error al obtener las categorías:", error);
+        setCategories([]); // en caso de que categories no devuelva un array con las categorías
+      }
+    };
+    fetchCategories();
+  }, [get]);
 
   const handleSearch = () => {
     const trimQuery = searchQuery.trim();
@@ -29,15 +47,15 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
         />
         <select className={styles.categorySelect}>
           <option value="all">Todas las categorías</option>
-          <option value="toys">Juguetes</option>
-          <option value="fashion">Moda</option>
-          <option value="home">Casa</option>
-          <option value="sports">Deportes</option>
-          <option value="collection">Coleccionismo</option>
-          <option value="electronics">Electrodomésticos</option>
+          {categories.map((category, index) => (
+            <option key={index} value={category.name.toLowerCase()}>
+              {category.name}
+            </option>
+          ))}
         </select>
       </div>
       <button type="button" className={styles.button} onClick={handleSearch}>Search</button>
     </div>
   );
 }
+

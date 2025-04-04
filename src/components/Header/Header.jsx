@@ -6,9 +6,26 @@ import Image from "next/image";
 import { FaUser, FaShoppingCart, FaGavel, FaBell } from "react-icons/fa"; // Iconos de usuario, carrito, subastas y notificaciones
 import SearchBar from "@/components/Header/partials/SearchBar/SearchBar"; // Importar el SearchBar
 import { useState, useEffect } from "react";
+import { useApiManager } from "@/hooks/useApiManager";
+import { API_URL } from "@/hooks/useApiManager";
 
 export default function Header({ searchQuery, setSearchQuery }) {
   const [token, setToken] = useState(null);
+  const { get } = useApiManager();
+  const [categories, setCategories] = useState([]);
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const data = await get("subastas/categorias/");
+        console.log("Categorías obtenidas:", data);
+        setCategories(data.results);
+      } catch (error) {
+        console.error("Error al obtener las categorías:", error);
+        setCategories([]); // en caso de que categories no devuelva un array con las categorías
+      }
+    };
+    fetchCategories();
+  }, [get]);
   useEffect(() => {
     if (typeof window !== "undefined") {
       const sessionToken = sessionStorage.getItem("accessToken");
@@ -63,13 +80,13 @@ export default function Header({ searchQuery, setSearchQuery }) {
 
       {/* Menú de categorías */}
       <nav className={styles.menuCategories}>
-        <Link href="#">Juguetes</Link>
-        <Link href="#">Moda</Link>
-        <Link href="#">Casa</Link>
-        <Link href="#">Deportes</Link>
-        <Link href="#">Coleccionismo</Link>
-        <Link href="#">Electrodomésticos</Link>
+        {categories.map((category, index) => (
+          <Link key={index} href={`/categorias/${category.name.toLowerCase()}`}>
+            {category.name}
+          </Link>
+        ))}
       </nav>
     </header>
   );
 }
+

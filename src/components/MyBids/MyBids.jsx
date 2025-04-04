@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from "next/navigation";
 import styles from "./styles.module.css"
 import { useBids } from "@/context/BidContext"
@@ -10,33 +10,63 @@ const MyBids = () => {
     const router = useRouter();
     const { bids, setBids, deleteBid } = useBids();
     const { get } = useApiManager();
+    const [token, setToken] = useState(null);
+    useEffect(() => {
+    const sessionToken = sessionStorage.getItem("accessToken");
+    setToken(sessionToken);
+    if (!sessionToken) {
+        router.push("/login");
+    }
+    }, [router]);
 
     // Obtener las subastas del backend al montar el componente
     useEffect(() => {
-        const fetchBids = async () => {
-            try {
-                const data = await get("subastas/");
-                console.log("Subastas obtenidas:", data.results);
-                setBids(data.results);
-            } catch (error) {
-                console.error("Error al obtener las subastas:", error);
-            }
-        };
-        fetchBids();
-    }, [get, setBids]);
+        if (token) {
+            const fetchBids = async () => {
+                try {
+                    const data = await get("subastas/");
+                    console.log("Subastas obtenidas:", data.results);
+                    setBids(data.results);
+                } catch (error) {
+                    console.error("Error al obtener las subastas:", error);
+                }
+            };
+            fetchBids();
+        }
+        
+    }, [get, setBids, token]);
 
     const handleCreateAuction = () => {
+        if (!token) {
+            alert("Debes iniciar sesión para crear una subasta.");
+            router.push("/login");
+            return;
+        }
         router.push("/createBids")
     }
 
     const handleUpdateBid = (id) => {
+        if (!token) {
+            alert("Debes iniciar sesión para modificar una subasta.");
+            router.push("/login");
+            return;
+        }
         router.push(`/createBids?id=${id}`)
     }
 
     const handleDeleteBid = async (id) => {
+        if (!token) {
+            alert("Debes iniciar sesión para eliminar una subasta.");
+            router.push("/login");
+            return;
+        }
         try {
           const response = await fetch(`${API_URL}subastas/${id}`, {
             method: "DELETE",
+            headers: {
+                // "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            }
           });
           if (!response.ok) {
             throw new Error("Error al eliminar la subasta");
@@ -62,6 +92,8 @@ const MyBids = () => {
 
         return `${diffDays}d ${diffHours}h ${diffMinutes}m`;
     };
+
+    if (!token) return null;
 
     return (
         <div>

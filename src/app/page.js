@@ -4,7 +4,9 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
 import Header from "@/components/Header/Header";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useApiManager } from "@/hooks/useApiManager";
+import { API_URL } from "@/hooks/useApiManager";
 
 const subastas = [
   {
@@ -36,17 +38,33 @@ const subastas_recientes = [
   },
 ];
 
-const categorias = [
-  { nombre: "Juguetes", imagen: "/juguete.png" },
-  { nombre: "Moda", imagen: "/moda.png" },
-  { nombre: "Casa", imagen: "/casa.png" },
-  { nombre: "Deportes", imagen: "/deportes.png" },
-  { nombre: "Coleccionismo", imagen: "/coleccionismo.png" },
-  { nombre: "Electrodomesticos", imagen: "/electrodomesticos.png" },
-];
+// const categorias = [
+//   { nombre: "Juguetes", imagen: "/juguete.png" },
+//   { nombre: "Moda", imagen: "/moda.png" },
+//   { nombre: "Casa", imagen: "/casa.png" },
+//   { nombre: "Deportes", imagen: "/deportes.png" },
+//   { nombre: "Coleccionismo", imagen: "/coleccionismo.png" },
+//   { nombre: "Electrodomesticos", imagen: "/electrodomesticos.png" },
+// ];
 
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
+  const { get } = useApiManager();
+  const [categories, setCategories] = useState([]);
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const data = await get("subastas/categorias/");
+        console.log("Categorías obtenidas:", data);
+        setCategories(data.results);
+      } catch (error) {
+        console.error("Error al obtener las categorías:", error);
+        setCategories([]); // en caso de que categories no devuelva un array con las categorías
+      }
+    };
+    fetchCategories();
+  }, [get]);
+
   return (
     <>
       <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
@@ -106,16 +124,16 @@ export default function HomePage() {
         </div>
 
         <nav className={styles.menuCategories}>
-          {categorias.map((categoria, index) => (
+          {categories.map((categorie, index) => (
             <div key={index} className={styles.categoryItem}>
               <Image
-                src={categoria.imagen}
-                alt={categoria.nombre}
+                src={`/categorias/${categorie.name.toLowerCase()}.png`}
+                alt={categorie.name}
                 width={120}
                 height={120}
                 className={styles.roundImage}
               />
-              <p className={styles.categoryName}>{categoria.nombre}</p>
+              <p className={styles.categoryName}>{categorie.nombre}</p>
             </div>
           ))}
         </nav>

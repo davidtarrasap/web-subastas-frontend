@@ -21,7 +21,17 @@ export default function BidsForm() {
 
   const bidId = searchParams.get("id");
 
+  const [token, setToken] = useState(null);
+  useEffect(() => {
+    const sessionToken = sessionStorage.getItem("accessToken");
+    setToken(sessionToken);
+    if (!sessionToken) {
+      router.push("/login");
+    }
+  }, [router]);
+
   const [categories, setCategories] = useState([]);
+
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -38,7 +48,7 @@ export default function BidsForm() {
 
   // si estamos actualizando una subasta, mostramos los datos anteriores
   useEffect(() => {
-    if (bidId) {
+    if (bidId && token) {
       const fetchBid = async () => {
         try {
           const bid = await get(`subastas/${bidId}/`);
@@ -60,7 +70,7 @@ export default function BidsForm() {
       };
       fetchBid();
     }
-  }, [bidId, get]);
+  }, [bidId, get, token]);
   
   const handleReset = () => {
     if (formRef.current) {
@@ -71,17 +81,25 @@ export default function BidsForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const formData = new FormData();
-    formData.append("title", e.target.title.value,);
-    formData.append("description", e.target.description.value,);
-    formData.append("price", e.target.price.value,);
-    formData.append("closing_date", e.target.closing_date.value,);
-    formData.append("stock", e.target.stock.value,);
-    formData.append("brand", e.target.brand.value,);
-    formData.append("thumbnail", e.target.thumbnail.value || "");
-    formData.append("rating", e.target.rating.value || "0.00");
-    formData.append("status", e.target.status.value || "open");
-    formData.append("category", e.target.category.value,);
+    if (!token) {
+      alert("Debes iniciar sesión para crear una subasta.");
+      router.push("/login");
+      return;
+    }
+
+    const formData = new FormData(e.target);
+    const body = {
+      title: formData.get("title"),
+      description: formData.get("description"),
+      price: formData.get("price"),
+      closing_date: formData.get("closing_date"),
+      stock: formData.get("stock"),
+      brand: formData.get("brand"),
+      thumbnail: formData.get("thumbnail"),
+      rating: formData.get("rating"),
+      status: formData.get("status"),
+      category: formData.get("category"),
+    };
 
     // Hacemos el fetch al backend para crear la subasta
     try {
@@ -92,6 +110,7 @@ export default function BidsForm() {
         body: JSON.stringify(body),
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`,
         },
       });
 
@@ -111,6 +130,8 @@ export default function BidsForm() {
       alert("Hubo un problema al crear la subasta");
     }
   };
+
+  if (!token) return null;
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} className={styles.form}>
@@ -215,7 +236,7 @@ export default function BidsForm() {
         ))}
       </select>
 
-      <button type="submit" className={styles.button}>{bidId ? "Updata Bid" : "Create Bid"}</button>
+      <button type="submit" className={styles.button}>{bidId ? "Update Bid" : "Create Bid"}</button>
     </form>
   );
 }
