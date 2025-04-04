@@ -127,7 +127,7 @@ export default function HomePage() {
           {categories.map((categorie, index) => (
             <div key={index} className={styles.categoryItem}>
               <Image
-                src={`/categorias/${categorie.name.toLowerCase()}.png`}
+                src={`/${categorie.name.toLowerCase()}.png`}
                 alt={categorie.name}
                 width={120}
                 height={120}
