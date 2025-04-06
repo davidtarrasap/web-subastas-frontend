@@ -64,7 +64,7 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
   return (
     <div className={styles.searchContainer}>
       <div className={styles.searchBar}>
-        <FaSearch className={styles.icon} />
+        <FaSearch className={styles.icon} onClick={handleSearch}/>
         <input
           type="text"
           placeholder="Buscar subastas..."
