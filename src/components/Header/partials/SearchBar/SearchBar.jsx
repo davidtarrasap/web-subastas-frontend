@@ -11,6 +11,11 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
   const router = useRouter();
   const { get } = useApiManager();
   const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+
+
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -28,10 +33,25 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
   const handleSearch = () => {
     const trimQuery = searchQuery.trim();
     setSearchQuery(trimQuery);
+
+    const params = new URLSearchParams();
     if (trimQuery) {
-      router.push(`/search?query=${encodeURIComponent(trimQuery)}`);
+      params.append("texto", trimQuery);
     }
-    // setSearchQuery(searchQuery ? searchQuery.trim() : "");
+    if (selectedCategory !== "all") {
+      params.append("category", selectedCategory);
+    }
+    if (minPrice) {
+      params.append("precioMin", minPrice);
+    }
+    if (maxPrice) {
+      params.append("precioMax", maxPrice);
+    }
+
+    if (params.toString()) {
+      router.push(`/search?${params.toString()}`);
+    }
+
   };
 
   // Manejar tecla Enter
@@ -53,7 +73,7 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
           onChange={(e) => setSearchQuery(e.target.value)}
           onKeyDown={handleKeyPress}
         />
-        <select className={styles.categorySelect}>
+        <select className={styles.categorySelect} value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
           <option value="all">Todas las categorías</option>
           {categories.map((category, index) => (
             <option key={index} value={category.name.toLowerCase()}>
@@ -61,6 +81,24 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
             </option>
           ))}
         </select>
+        <div className={styles.priceFilters}>
+          <input
+            type="number"
+            placeholder="Precio mínimo"
+            className={styles.priceInput}
+            value={minPrice}
+            onChange={(e) => setMinPrice(e.target.value)}
+            onKeyDown={handleKeyPress}
+          />
+          <input
+            type="number"
+            placeholder="Precio máximo"
+            className={styles.priceInput}
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(e.target.value)}
+            onKeyDown={handleKeyPress}
+          />
+        </div>
       </div>
       <button type="button" className={styles.button} onClick={handleSearch}>Search</button>
     </div>

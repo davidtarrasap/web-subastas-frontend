@@ -150,7 +150,7 @@ const MyAuctions = () => {
                 )}
             </div>
             <div className={styles.pagination}>
-                <button onClick={handlePrevPage} disabled={currentPage === 1} className={styles.button}>Anterior Page</button>
+                <button onClick={handlePrevPage} disabled={currentPage === 1} className={styles.button}>Previous Page</button>
                 <span>Page {currentPage} of {totalPages}</span>
                 <button onClick={handleNextPage} disabled={currentPage === totalPages} className={styles.button}>Next Page</button>
             </div>
