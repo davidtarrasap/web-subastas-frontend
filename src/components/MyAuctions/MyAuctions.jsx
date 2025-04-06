@@ -30,7 +30,7 @@ const MyAuctions = () => {
         if (token) {
             const fetchAuctions = async () => {
                 try {
-                    const data = await get("subastas/");
+                    const data = await get(`subastas/?page=${currentPage}&limit=${auctionsPerPage}`);
                     console.log("Subastas obtenidas:", data.results);
                     setAuction(data.results);
                     setTotalPages(Math.ceil(data.count / auctionsPerPage))
