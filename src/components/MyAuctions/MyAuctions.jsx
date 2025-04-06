@@ -124,7 +124,7 @@ const MyAuctions = () => {
     if (!token) return null;
 
     return (
-        <div>
+        <div className={styles.div_space}>
             <h2>My Auctions</h2>
             <button onClick={handleCreateAuction} className={styles.button}>Crear Subasta</button>
             <div className={styles.BidList}>

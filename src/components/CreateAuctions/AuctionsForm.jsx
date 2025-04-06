@@ -12,6 +12,9 @@ import { useAuction } from "@/context/AuctionContext"
 import { useApiManager } from "@/hooks/useApiManager"; 
 import { API_URL } from "@/hooks/useApiManager"; 
 
+import { FormControl, InputLabel, Select, MenuItem } from '@mui/material';
+
+
 export default function AuctionsForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -224,21 +227,41 @@ export default function AuctionsForm() {
       />
 
       <label htmlFor="status">Estado</label>
-      <TextField
-        id="status"
-        name="status"
-        label="status"
-        size="small"
-        required
-      />
+      <FormControl size="small" required>
+        <InputLabel id="status-label">Estado</InputLabel>
+        <Select
+          labelId="status-label"
+          id="status"
+          name="status"
+          label="Estado"
+          defaultValue="open"
+        >
+          <MenuItem value="open">Open</MenuItem>
+          <MenuItem value="close">Close</MenuItem>
+        </Select>
+      </FormControl>
+
 
       <label htmlFor="category">Categoría</label>
-      <select name="category" required>
-        <option value="">Selecciona una categoría</option>
-        {Array.isArray(categories) && categories.map((category) => (
-          <option key={category.id} value={category.id}>{category.name}</option>
-        ))}
-      </select>
+      <FormControl size="small" required>
+        <InputLabel id="category-label">Categoría</InputLabel>
+        <Select
+          labelId="category-label"
+          id="category"
+          name="category"
+          label="Categoría"
+          defaultValue=""
+        >
+          <MenuItem value="">
+            <em>Selecciona una categoría</em>
+          </MenuItem>
+          {Array.isArray(categories) && categories.map((category) => (
+            <MenuItem key={category.id} value={category.id}>
+              {category.name}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
 
       <button type="submit" className={styles.button}>{auctionId ? "Update Bid" : "Create Bid"}</button>
     </form>

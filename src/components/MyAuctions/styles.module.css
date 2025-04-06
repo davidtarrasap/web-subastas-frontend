@@ -1,3 +1,7 @@
+.div_space {
+    padding: 1%;
+}
+
 .BidList {
     display: flex;
     flex-direction: column;
