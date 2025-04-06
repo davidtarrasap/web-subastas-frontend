@@ -57,6 +57,7 @@ export default function AuctionsForm() {
           const auction = await get(`subastas/${auctionId}/`);
           if (formRef.current) {
             formRef.current.title.value = auction.title;
+            //formRef.current.title.dispatchEvent(new Event('input', { bubbles: true }));
             formRef.current.description.value = auction.description;
             formRef.current.price.value = auction.price;
             formRef.current.closing_date.value = auction.closing_date.split("T")[0];
@@ -153,6 +154,7 @@ export default function AuctionsForm() {
         label="Title"
         size="small"
         required
+        InputLabelProps={{ shrink: auctionId ? true : undefined }}
       />
 
       <label htmlFor="description">Descripción</label>
@@ -164,6 +166,7 @@ export default function AuctionsForm() {
         multiline
         rows={3}
         required
+        InputLabelProps={{ shrink: auctionId ? true : undefined }}
       />
 
       <label htmlFor="price">Precio Inicial</label>
@@ -175,6 +178,7 @@ export default function AuctionsForm() {
         type = "number"
         step = "0.001"
         required
+        InputLabelProps={{ shrink: auctionId ? true : undefined }}
       />
 
       <label htmlFor="closing_date">Fecha límite de la subasta</label>
@@ -194,6 +198,7 @@ export default function AuctionsForm() {
         size="small"
         type = "number"
         required
+        InputLabelProps={{ shrink: auctionId ? true : undefined }}
       />
 
       <label htmlFor="brand">Brand</label>
@@ -203,6 +208,7 @@ export default function AuctionsForm() {
         label="brand"
         size="small"
         required
+        InputLabelProps={{ shrink: auctionId ? true : undefined }}
       />
 
       <label htmlFor="thumbnail">URL imagen</label>
@@ -212,6 +218,7 @@ export default function AuctionsForm() {
         label="thumbnail"
         size="small"
         required
+        InputLabelProps={{ shrink: auctionId ? true : undefined }}
       />
 
       <label htmlFor="rating">Calificación (0-5)</label>
@@ -224,6 +231,7 @@ export default function AuctionsForm() {
         min = "0"
         max = "5"
         required
+        InputLabelProps={{ shrink: auctionId ? true : undefined }}
       />
 
       <label htmlFor="status">Estado</label>

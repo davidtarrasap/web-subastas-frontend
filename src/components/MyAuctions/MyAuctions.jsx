@@ -89,7 +89,7 @@ const MyAuctions = () => {
             return;
         }
         try {
-          const response = await fetch(`${API_URL}subastas/${id}`, {
+          const response = await fetch(`${API_URL}subastas/${id}/`, {
             method: "DELETE",
             headers: {
                 // "Content-Type": "application/json",
