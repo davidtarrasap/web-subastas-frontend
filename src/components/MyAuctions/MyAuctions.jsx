@@ -136,6 +136,8 @@ const MyAuctions = () => {
                                 <h3>{auction.title}</h3>
                                 <p>{auction.description}</p>
                                 <p><strong>Precio inicial:</strong> {auction.price} EUR</p>
+                                <p><strong>Última puja:</strong> {auction.highest_bid} EUR</p>
+
                             </div>
                             <div className={styles.bidActions}>
                                 <p><strong>Tiempo restante:</strong> {timeLeft(auction.closing_date)}</p>

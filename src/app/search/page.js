@@ -93,7 +93,7 @@ export default function SearchPage() {
                   <Typography variant="h6">{auction.title}</Typography>
                   <Typography variant="body2">{auction.description}</Typography>
                   <Typography variant="body1">
-                    Last offer: ${auction.price}
+                    Highets Last offer: ${auction.highest_bid}
                   </Typography>
                   <Typography variant="body2">
                     Time left: {timeLeft(auction.closing_date)}

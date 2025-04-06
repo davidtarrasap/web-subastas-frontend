@@ -73,7 +73,7 @@ export default function BidsForm() {
     // Hacemos el fetch al backend para crear la subasta
     try {
       const url = bidId ? `${API_URL}subastas/${auctionId}/pujas/${bidId}/` : `${API_URL}subastas/${auctionId}/pujas/`;
-      const method = auctionId ? "PUT" : "POST";
+      const method = bidId ? "PUT" : "POST";
       const response = await fetch(url, {
         method,
         body: JSON.stringify(body),
@@ -85,6 +85,7 @@ export default function BidsForm() {
 
       if (!response.ok) {
         const errorData = await response.json(); // Parse the error response
+        alert(`Error: ${JSON.stringify(errorData)}`); // Show the error message to the user
         console.log("Error details from backend:", errorData);
         throw new Error(`Error al crear la puja: ${response.status} - ${JSON.stringify(errorData)}`);
       }
