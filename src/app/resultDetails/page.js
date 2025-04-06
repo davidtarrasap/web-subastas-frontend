@@ -1,15 +1,31 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import subastasData from "@/data/subastas.json";
-import BidDetails from "@/components/DetailsBid/DetailsBid";
+import AuctionDetails from "@/components/DetailsAuction/DetailsAuction";
 import Header from "@/components/Header/Header"; // Importa tu Header
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useApiManager } from "@/hooks/useApiManager";
 
 export default function ResultDetails() {
   const searchParams = useSearchParams();
   const auctionId = searchParams.get("id");
+  const { get } = useApiManager();
   const [searchQuery, setSearchQuery] = useState("");
+  const [auction, setAuction] = useState(null);
+
+  useEffect(() => {
+    if (auctionId) {
+      const fetchAuction = async () => {
+        try {
+          const data = await get(`subastas/${auctionId}`);
+          setAuction(data.results);
+        } catch (error) {
+          console.error("Error al obtener la subasta:", error);
+        }
+      };
+      fetchAuction();
+    }
+  }, [auctionId, get]);
 
   if (!auctionId) {
     return (
@@ -19,10 +35,6 @@ export default function ResultDetails() {
       </>
     );
   }
-
-  const auction = subastasData.find(
-    (auction) => auction.id.toString() === auctionId
-  );
 
   if (!auction) {
     return (
@@ -36,7 +48,7 @@ export default function ResultDetails() {
   return (
     <>
       <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
-      <BidDetails auction={auction} />
+      <AuctionDetails auction={auction} />
     </>
   );
 }
