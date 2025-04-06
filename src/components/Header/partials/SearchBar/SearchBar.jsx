@@ -73,14 +73,6 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
           onChange={(e) => setSearchQuery(e.target.value)}
           onKeyDown={handleKeyPress}
         />
-        <select className={styles.categorySelect} value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
-          <option value="all">Todas las categorías</option>
-          {categories.map((category, index) => (
-            <option key={index} value={category.name.toLowerCase()}>
-              {category.name}
-            </option>
-          ))}
-        </select>
         <div className={styles.priceFilters}>
           <input
             type="number"
@@ -99,6 +91,14 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
             onKeyDown={handleKeyPress}
           />
         </div>
+        <select className={styles.categorySelect} value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
+          <option value="all">Todas las categorías</option>
+          {categories.map((category, index) => (
+            <option key={index} value={category.name.toLowerCase()}>
+              {category.name}
+            </option>
+          ))}
+        </select>
       </div>
       <button type="button" className={styles.button} onClick={handleSearch}>Search</button>
     </div>

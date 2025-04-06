@@ -28,10 +28,12 @@ export default function SearchPage() {
   useEffect(() => {
     const fetchAuctions = async () => {
       try {
-        const query = searchParams.toString();
+        //const query = searchParams.toString();
+        const queryString = searchParams.toString();
         const data = await get(
-          `subastas/?page=${currentPage}&limit=${auctionsPerPage}`
+          `subastas/?${queryString}&page=${currentPage}&limit=${auctionsPerPage}`
         );
+
         setFilteredAuctions(data.results);
         setTotalPages(Math.ceil(data.count / auctionsPerPage));
         setHasSearched(true);
