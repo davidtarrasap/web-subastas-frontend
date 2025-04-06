@@ -11,6 +11,14 @@ export const AuctionsProvider = ({ children }) => {
     setAuction((prevAuctions) => [...prevAuctions, newAuction]);
   };
 
+  const updateAuction = (updatedAuction) => {
+    setAuction((prevAuctions) =>
+      prevAuctions.map((auction) =>
+        auction.id === updatedAuction.id ? updatedAuction : auction
+      )
+    );
+  };
+
   const deleteAuction = (id) => {
     setAuction((prevAuctions) =>
       prevAuctions.filter((auction) => auction.id !== id)
@@ -19,7 +27,7 @@ export const AuctionsProvider = ({ children }) => {
 
   return (
     <AuctionsContext.Provider
-      value={{ auctions, addAuction, deleteAuction, setAuction }}
+      value={{ auctions, addAuction, updateAuction, deleteAuction, setAuction }}
     >
       {children}
     </AuctionsContext.Provider>

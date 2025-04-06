@@ -13,6 +13,10 @@ const MyAuctions = () => {
     // const { bids, setBids} = useBid();
     const { get } = useApiManager();
     const [token, setToken] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const auctionsPerPage = 5;
+
     useEffect(() => {
     const sessionToken = sessionStorage.getItem("accessToken");
     setToken(sessionToken);
@@ -29,6 +33,7 @@ const MyAuctions = () => {
                     const data = await get("subastas/");
                     console.log("Subastas obtenidas:", data.results);
                     setAuction(data.results);
+                    setTotalPages(Math.ceil(data.count / auctionsPerPage))
                 } catch (error) {
                     console.error("Error al obtener las subastas:", error);
                 }
@@ -36,7 +41,19 @@ const MyAuctions = () => {
             fetchAuctions();
         }
         
-    }, [get, setAuction, token]);
+    }, [get, setAuction, token, currentPage]);
+
+    const handleNextPage = () => {
+        if (currentPage < totalPages) {
+            setCurrentPage(currentPage + 1);
+        }
+    }
+
+    const handlePrevPage = () => {
+        if (currentPage > 1) {
+            setCurrentPage(currentPage - 1);
+        }
+    }
 
     const handleCreateBid = (auctionId) => {
         if (!token) {
@@ -112,25 +129,30 @@ const MyAuctions = () => {
             <button onClick={handleCreateAuction} className={styles.button}>Crear Subasta</button>
             <div className={styles.BidList}>
                 {auctions.length > 0 ? (
-                auctions.map((auction) => (
-                    <div key={auction.id} className={styles.bidItem}>
-                    {auction.thumbnail && (<img src={auction.thumbnail} alt={auction.title} className={styles.bidImage} />)}
-                    <div className={styles.bidDetails}>
-                        <h3>{auction.title}</h3>
-                        <p>{auction.description}</p>
-                        <p><strong>Precio inicial:</strong> {auction.price} EUR</p>
-                    </div>
-                    <div className={styles.bidActions}>
-                        <p><strong>Tiempo restante:</strong> {timeLeft(auction.closing_date)}</p>
-                        <button onClick={() => handleDeleteAuction(auction.id)} className={styles.button}> Delete Auction </button>
-                        <button onClick={() => handleUpdateAuction(auction.id)} className={styles.button}> Update Auction </button>
-                        <button onClick={() => handleCreateBid(auction.id)} className={styles.button}> Make Bid </button>
-                    </div>
-                    </div>
+                    auctions.map((auction) => (
+                        <div key={auction.id} className={styles.bidItem}>
+                            {auction.thumbnail && (<img src={auction.thumbnail} alt={auction.title} className={styles.bidImage} />)}
+                            <div className={styles.bidDetails}>
+                                <h3>{auction.title}</h3>
+                                <p>{auction.description}</p>
+                                <p><strong>Precio inicial:</strong> {auction.price} EUR</p>
+                            </div>
+                            <div className={styles.bidActions}>
+                                <p><strong>Tiempo restante:</strong> {timeLeft(auction.closing_date)}</p>
+                                <button onClick={() => handleDeleteAuction(auction.id)} className={styles.button}> Delete Auction </button>
+                                <button onClick={() => handleUpdateAuction(auction.id)} className={styles.button}> Update Auction </button>
+                                <button onClick={() => handleCreateBid(auction.id)} className={styles.button}> Make Bid </button>
+                            </div>
+                        </div>
                 ))
                     ) : (
                 <p>No Auctions created.</p>
                 )}
+            </div>
+            <div className={styles.pagination}>
+                <button onClick={handlePrevPage} disabled={currentPage === 1} className={styles.button}>Anterior Page</button>
+                <span>Page {currentPage} of {totalPages}</span>
+                <button onClick={handlePrevPage} disabled={currentPage === totalPages} className={styles.button}>Next Page</button>
             </div>
         </div>
     );

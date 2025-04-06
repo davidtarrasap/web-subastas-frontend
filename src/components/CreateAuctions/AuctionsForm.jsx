@@ -16,7 +16,7 @@ export default function AuctionsForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const formRef = useRef(null);
-  const { addAuction } = useAuction();
+  const { addAuction, updateAuction } = useAuction();
   const { get } = useApiManager();
 
   const auctionId = searchParams.get("id");
@@ -121,7 +121,11 @@ export default function AuctionsForm() {
       }
 
       const newAuction = await response.json();
-      addAuction(newAuction);
+      if (auctionId) {
+        updateAuction(newAuction);
+      } else {
+        addAuction(newAuction);
+      }
 
       alert("¡Subasta creada!");
       router.push("/myAuctions")

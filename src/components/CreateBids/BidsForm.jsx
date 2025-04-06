@@ -19,6 +19,7 @@ export default function BidsForm() {
   const { addBid } = useBid();
   const { get } = useApiManager();
   const auctionId = searchParams.get("id");
+  const bidId = searchParams.get("bidId");
   const [token, setToken] = useState(null);
 
   useEffect(() => {
@@ -31,10 +32,10 @@ export default function BidsForm() {
 
   // si estamos actualizando una subasta, mostramos los datos anteriores
   useEffect(() => {
-    if (auctionId && token) {
+    if (auctionId && bidId && token) {
       const fetchAuction = async () => {
         try {
-          const bid = await get(`subastas/${auctionId}/pujas`);
+          const bid = await get(`subastas/${auctionId}/pujas/${bidId}/`);
           if (formRef.current) {
             formRef.current.bid_price.value = bid.bid_price || "";
             formRef.current.bidder.value = bid.bidder || "";
@@ -71,7 +72,7 @@ export default function BidsForm() {
 
     // Hacemos el fetch al backend para crear la subasta
     try {
-      const url = auctionId ? `${API_URL}subastas/${auctionId}/pujas` : `${API_URL}pujas/`;
+      const url = bidId ? `${API_URL}subastas/${auctionId}/pujas/${bidId}/` : `${API_URL}subastas/${auctionId}/pujas/`;
       const method = auctionId ? "PUT" : "POST";
       const response = await fetch(url, {
         method,

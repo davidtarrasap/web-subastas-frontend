@@ -24,7 +24,7 @@ const MyBids = () => {
         if (token) {
             const fetchBids = async () => {
                 try {
-                    const data = await get(`subastas/${id}/pujas`);
+                    const data = await get(`subastas/${id}/pujas/`);
                     console.log("Subastas obtenidas:", data.results);
                     setBid(data.results);
                 } catch (error) {
@@ -61,7 +61,7 @@ const MyBids = () => {
             return;
         }
         try {
-          const response = await fetch(`${API_URL}subastas/${id}/pujas`, {
+          const response = await fetch(`${API_URL}subastas/${id}/pujas/`, {
             method: "DELETE",
             headers: {
                 // "Content-Type": "application/json",
@@ -97,8 +97,8 @@ const MyBids = () => {
                     </div>
                     <div className={styles.bidActions}>
                         <p><strong>Tiempo restante:</strong> {timeLeft(bid.closing_date)}</p>
-                        <button onClick={() => handleDeleteBid(bid.id)} className={styles.button}> Delete Auction </button>
-                        <button onClick={() => handleUpdateBid(bid.id)} className={styles.button}> Update Auction </button>
+                        <button onClick={() => handleDeleteBid(bid.id)} className={styles.button}> Delete Bid </button>
+                        <button onClick={() => handleUpdateBid(bid.id)} className={styles.button}> Update Bid </button>
                     </div>
                     </div>
                 ))
