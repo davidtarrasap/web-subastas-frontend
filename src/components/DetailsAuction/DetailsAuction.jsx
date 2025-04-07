@@ -1,6 +1,6 @@
 "use client"
 import React from "react"
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import styles from "@/app/resultDetails/page.module.css";
 import { useState } from "react";
 import { Typography } from "@mui/material";

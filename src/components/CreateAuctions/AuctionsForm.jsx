@@ -120,6 +120,7 @@ export default function AuctionsForm() {
 
       if (!response.ok) {
         const errorData = await response.json(); // Parse the error response
+        alert(`Error: ${JSON.stringify(errorData)}`);
         console.log("Error details from backend:", errorData);
         throw new Error(`Error al crear la subasta: ${response.status} - ${JSON.stringify(errorData)}`);
       }
