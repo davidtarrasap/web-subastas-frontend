@@ -1,17 +1,20 @@
 "use client"
 import React from "react"
 import { useRouter } from "next/navigation";
-import styles from "@/app/resultDetails/page.module.css";
+//import styles from "@/app/resultDetails/page.module.css";
 import { useState } from "react";
-import { Typography } from "@mui/material";
+//import { Typography } from "@mui/material";
+import styles from "./styles.module.css";
+import { Button, Typography } from "@mui/material";
+
 
 export default function AuctionDetails({auction}) {
     const router = useRouter();
     const [currentPrice, setCurrentPrice] = useState(auction.price)
 
     const handlePlaceBid = () => {
-        router.push(`/createBid?id=${auction.id}`);
-    };
+        router.push(`/createBids?id=${auction.id}`);
+    };    
 
     const timeLeft = (fechaCierre) => {
         const now = new Date();
@@ -27,24 +30,36 @@ export default function AuctionDetails({auction}) {
         return `${diffDays}d ${diffHours}h ${diffMinutes}m`;
     };
 
-    return(
-        <div className={styles.container}>
-        <Typography variant="h4">{auction.title}</Typography>
-        <Typography variant="body1">{auction.description}</Typography>
-        <Typography variant="h6">Last offer: {auction.price}$</Typography>
-        <Typography variant="body2" className={styles.timeLeft}>
-            Time Left: {timeLeft(auction.closing_date)}
-        </Typography>
-        {auction.thumbnail && (
-            <img src={auction.thumbnail} alt={auction.title} className={styles.mainImage} />
-        )}
 
-        <div className={styles.bidButtons}>
-            <button variant="contained" color = "primary" onClick={handlePlaceBid} disabled={timeLeft(auction.closing_date) === "Auction closed"}>Pujar</button>
-        </div> 
+
+    return (
+        <div className={styles.container}>
+            <div className={styles.infoSection}>
+                <Typography variant="h4">{auction.title}</Typography>
+                <Typography variant="body1" className={styles.description}>
+                {auction.description}
+                </Typography>
+                <Typography variant="h6">
+                Última puja: {auction.highest_bid ? auction.highest_bid : auction.price}$
+                </Typography>
+                <Typography variant="body2" className={styles.timeLeft}>
+                Time Left: {timeLeft(auction.closing_date)}
+                </Typography>
+                <Button
+                variant="contained"
+                color="primary"
+                onClick={handlePlaceBid}
+                disabled={timeLeft(auction.closing_date) === "Auction closed"}
+                className={styles.bidButton}
+                >
+                Pujar
+                </Button>
+            </div>
+            <div className={styles.imageSection}>
+                {auction.thumbnail && (
+                <img src={auction.thumbnail} alt={auction.title} className={styles.mainImage} />
+                )}
+            </div>
         </div>
     );
 }
-
-
-   
