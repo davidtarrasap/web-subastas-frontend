@@ -25,7 +25,7 @@ const MyBids = () => {
             const fetchBids = async () => {
                 try {
                     const data = await get(`subastas/${id}/pujas/`);
-                    console.log("Subastas obtenidas:", data.results);
+                    console.log("Pujas obtenidas:", data.results);
                     setBid(data.results);
                 } catch (error) {
                     console.error("Error al obtener las pujas:", error);
