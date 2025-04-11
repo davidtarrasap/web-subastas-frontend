@@ -21,21 +21,19 @@ const login = async (user, pass) => {
         }),
         headers: {
           "Content-Type": "application/json",
-          // Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
         },
       }
     );
+
+    const data = await response.json();
     
     if (!response.ok) {
-      // throw new Error("Error en la autenticación");
-      const errorMessage = await response.json(); 
+      const errorMessage = data.detail || data.non_field_erros?.[0] || "Error en la autenticación";
       throw new Error(errorMessage);
-      // throw new Error(errorMessage || "Error en la autenticación");
     }
 
-    const tokenData = await response.json();
-    localStorage.setItem("accessToken", tokenData.access);
-    localStorage.setItem("refreshToken", tokenData.refresh);
+    localStorage.setItem("accessToken", data.access);
+    localStorage.setItem("refreshToken", data.refresh);
     return tokenData;
   } catch (error) {
     console.error("Error en la autenticación:", error.message);
@@ -62,6 +60,11 @@ export default function FormLogin() {
       const data = new FormData(e.currentTarget);
       const user = data.get("user");
       const passwd = data.get("passwd");
+
+      if (!user || !passwd) {
+        setError("Por favor, completa todos los campos");
+        return;
+      }
 
       const result = await login(user, passwd);
 
