@@ -18,7 +18,7 @@ const MyAuctions = () => {
     const auctionsPerPage = 5;
 
     useEffect(() => {
-    const sessionToken = sessionStorage.getItem("accessToken");
+    const sessionToken = localStorage.getItem("accessToken");
     setToken(sessionToken);
     if (!sessionToken) {
         router.push("/login");
@@ -30,15 +30,14 @@ const MyAuctions = () => {
         if (token) {
             const fetchAuctions = async () => {
                 try {
-                    const data = await get(`subastas/?page=${currentPage}&limit=${auctionsPerPage}`);
+                    const data = await get(`api/subastas/?page=${currentPage}&limit=${auctionsPerPage}`);
                     const auctionsArray = data.results ? data.results : data;
                     console.log("Subastas obtenidas:", auctionsArray);
                     setAuction(auctionsArray);
-                    // Si no existe data.count, puedes calcular totalPages basándote en auctionsArray.length
                     if (data.count) {
                     setTotalPages(Math.ceil(data.count / auctionsPerPage));
                     } else {
-                    setTotalPages(1); // O ajusta según la lógica que necesites
+                    setTotalPages(1); 
                     }
                 } catch (error) {
                     console.error("Error al obtener las subastas:", error);
@@ -95,16 +94,7 @@ const MyAuctions = () => {
             return;
         }
         try {
-          const response = await fetch(`${API_URL}subastas/${id}/`, {
-            method: "DELETE",
-            headers: {
-                // "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
-            }
-          });
-          if (!response.ok) {
-            throw new Error("Error al eliminar la subasta");
-          }
+          await del(`api/subastas/${id}`)
           deleteAuction(id); // Eliminar del contexto local
           alert("Subasta eliminada");
         } catch (error) {

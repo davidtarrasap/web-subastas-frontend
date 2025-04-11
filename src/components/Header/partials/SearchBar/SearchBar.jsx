@@ -20,10 +20,36 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const data = await get("subastas/categorias/");
-        const categoriesArray = data.results ? data.results : data;
-        console.log("Categorías obtenidas:", categoriesArray);
-        setCategories(categoriesArray);
+        const categoriesResponse = await fetch(
+          "http://127.0.0.1:8000/api/subastas/categorias/",
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+      
+        if (!categoriesResponse.ok) {
+          throw new Error(`HTTP error! status: ${categoriesResponse.status}`);
+        }
+        const categoriesData = await categoriesResponse.json();
+        console.log("Categorías obtenidas:", categoriesData);
+      
+        // Validate categories data
+        if (categoriesData && Array.isArray(categoriesData.results)) {
+          setCategories(categoriesData.results);
+        } else {
+          console.warn(
+            "Categories data is not in expected format:",
+            categoriesData
+          );
+          setCategories([]);
+        }
+        // const data = await get("api/subastas/categorias/");
+        // const categoriesArray = data.results ? data.results : data;
+        // console.log("Categorías obtenidas:", categoriesArray);
+        // setCategories(categoriesArray);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]);
@@ -31,6 +57,7 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
     };
     fetchCategories();
   }, [get]);
+
   
   // useEffect(() => {
   //   const fetchCategories = async () => {

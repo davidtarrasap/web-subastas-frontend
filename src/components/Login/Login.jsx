@@ -28,13 +28,13 @@ const login = async (user, pass) => {
     const data = await response.json();
     
     if (!response.ok) {
-      const errorMessage = data.detail || data.non_field_erros?.[0] || "Error en la autenticación";
+      const errorMessage = data.detail || data.non_field_errors?.[0] || "Error en la autenticación";
       throw new Error(errorMessage);
     }
 
     localStorage.setItem("accessToken", data.access);
     localStorage.setItem("refreshToken", data.refresh);
-    return tokenData;
+    return data;
   } catch (error) {
     console.error("Error en la autenticación:", error.message);
     throw error;
@@ -44,13 +44,6 @@ const login = async (user, pass) => {
 export default function FormLogin() {
   const router = useRouter();
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    const token = localStorage.getItem("accessToken");
-    if (token) {
-      router.push("/user"); // Si el usuario ya está autenticado, redirigirlo
-    }
-  }, [router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -70,6 +63,8 @@ export default function FormLogin() {
 
       if (result) {
         console.log("Inicio de sesión exitoso");
+        // localStorage.setItem("accessToken", data.access);
+        // localStorage.setItem("refreshToken", data.refresh);
         router.push("/user");
       } 
     } catch (error) {

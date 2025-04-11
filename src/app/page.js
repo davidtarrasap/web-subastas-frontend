@@ -8,49 +8,72 @@ import { useEffect, useState } from "react";
 import { useApiManager } from "@/hooks/useApiManager";
 import { API_URL } from "@/hooks/useApiManager";
 
-const subastas = [
-  {
-    id: 1,
-    titulo: "Sofá Relaxo",
-    precio: "1.000,00 EUR",
-    imagen: "/productos/sofa.jpg",
-  },
-  {
-    id: 2,
-    titulo: "Botas para niño",
-    precio: "20,00 EUR",
-    imagen: "/productos/botas.jpg",
-  },
-];
-
-const subastas_recientes = [
-  {
-    id: 1,
-    titulo: "Sofá Relaxo",
-    precio: "1.000,00 EUR",
-    imagen: "/productos/sofa.jpg",
-  },
-  {
-    id: 2,
-    titulo: "Botas para niño",
-    precio: "20,00 EUR",
-    imagen: "/productos/botas.jpg",
-  },
-];
-
 export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const { get } = useApiManager();
+  const [auctions, setAuctions] = useState([]);
   const [categories, setCategories] = useState([]);
+
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const data = await get("subastas/categorias/");
-        console.log("Categorías obtenidas:", data);
-        setCategories(data.results);
+        const categoriesResponse = await fetch(
+          "http://127.0.0.1:8000/api/subastas/categorias/",
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (!categoriesResponse.ok) {
+          throw new Error(`HTTP error! status: ${categoriesResponse.status}`);
+        }
+        const categoriesData = await categoriesResponse.json();
+        console.log("Categorías obtenidas:", categoriesData);
+
+        // Validate categories data
+        if (categoriesData && Array.isArray(categoriesData.results)) {
+          setCategories(categoriesData.results);
+        } else {
+          console.warn(
+            "Categories data is not in expected format:",
+            categoriesData
+          );
+          setCategories([]);
+        }
+
+        const token = localStorage.getItem("accessToken");
+        const auctionsResponse = await fetch(
+          "http://127.0.0.1:8000/api/subastas",
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+          }
+        );
+        if (!auctionsResponse.ok) {
+          throw new Error(`HTTP error! status: ${auctionsResponse.status}`);
+        }
+        const auctionsData = await auctionsResponse.json();
+        console.log("Subastas obtenidas:", auctionsData);
+
+        if (auctionsData && Array.isArray(auctionsData.results)) {
+          setAuctions(auctionsData.results);
+        } else {
+          console.warn(
+            "Auctions data is not in expected format:",
+            auctionsData
+          );
+          setAuctions([]);
+        }
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]); // en caso de que categories no devuelva un array con las categorías
+        setAuctions([]); // en caso de que no haya subastas
       }
     };
     fetchCategories();
@@ -60,98 +83,51 @@ export default function HomePage() {
     <>
       <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
       <main className={styles.mainHomePage}>
-        <div className={styles.gridTop}>
-          <section className={styles.featuredAuctions}>
-            <h2>My Auctions</h2>
-            <div className={styles.articlesContainer}>
-              {subastas_recientes.map((subasta) => (
-                <Link
-                  key={subasta.id}
-                  href={`/productos/${subasta.id}`}
-                  className={styles.articleCard}
-                >
-                  <div className={styles.imageContainer}>
-                    <Image
-                      src={subasta.imagen}
-                      alt={subasta.titulo}
-                      width={200}
-                      height={200}
-                    />
-                  </div>
-                  <p className={styles.articleTitle}>{subasta.titulo}</p>
-                  <p className={styles.articlePrice}>
-                    Última oferta: {subasta.precio}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          <section className={styles.featuredAuctions}>
-            <h2>My Bids</h2>
-            <div className={styles.articlesContainer}>
-              {subastas.map((subasta) => (
-                <Link
-                  key={subasta.id}
-                  href={`/productos/${subasta.id}`}
-                  className={styles.articleCard}
-                >
-                  <div className={styles.imageContainer}>
-                    <Image
-                      src={subasta.imagen}
-                      alt={subasta.titulo}
-                      width={200}
-                      height={200}
-                    />
-                  </div>
-                  <p className={styles.articleTitle}>{subasta.titulo}</p>
-                  <p className={styles.articlePrice}>
-                    Última oferta: {subasta.precio}
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        </div>
-
         <nav className={styles.menuCategories}>
-          {categories.map((categorie, index) => (
-            <div key={index} className={styles.categoryItem}>
-              <Image
-                src={`/${categorie.name.toLowerCase()}.png`}
-                alt={categorie.name}
-                width={120}
-                height={120}
-                className={styles.roundImage}
-              />
-              <p className={styles.categoryName}>{categorie.nombre}</p>
-            </div>
-          ))}
+          {categories.length > 0 ? (
+            categories.map((categorie, index) => (
+              <div key={index} className={styles.categoryItem}>
+                <Image
+                  src={`/${categorie.name.toLowerCase()}.png`}
+                  alt={categorie.name}
+                  width={120}
+                  height={120}
+                  className={styles.roundImage}
+                />
+                <p className={styles.categoryName}>{categorie.name}</p>
+              </div>
+            ))
+          ) : (
+            <p>No hay categorias disponibles</p>
+          )}
         </nav>
-
         <section className={styles.featuredAuctions}>
           <h2>All Auctions</h2>
           <div className={styles.articlesContainer}>
-            {subastas.map((subasta) => (
-              <Link
-                key={subasta.id}
-                href={`/productos/${subasta.id}`}
-                className={styles.articleCard}
-              >
-                <div className={styles.imageContainer}>
-                  <Image
-                    src={subasta.imagen}
-                    alt={subasta.titulo}
-                    width={200}
-                    height={200}
-                  />
-                </div>
-                <p className={styles.articleTitle}>{subasta.titulo}</p>
-                <p className={styles.articlePrice}>
-                  Última oferta: {subasta.precio}
-                </p>
-              </Link>
-            ))}
+            {auctions.length > 0 ? (
+              auctions.map((auction) => (
+                <Link
+                  key={auction.id}
+                  href={`/productos/${auction.id}`}
+                  className={styles.articleCard}
+                >
+                  <div className={styles.imageContainer}>
+                    <Image
+                      src={auction.imagen}
+                      alt={auction.title}
+                      width={200}
+                      height={200}
+                    />
+                  </div>
+                  <p className={styles.articleTitle}>{auction.title}</p>
+                  <p className={styles.articlePrice}>
+                    Última oferta: {auction.price}
+                  </p>
+                </Link>
+              ))
+            ) : (
+              <p>No hay subastas disponibles.</p>
+            )}
           </div>
         </section>
 

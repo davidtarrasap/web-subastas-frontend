@@ -1,39 +1,60 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import HeaderSimple from "@/components/Header/HeaderLR";
 import UserDetails from "@/components/DetailsUser/UserDetails";
 
 const UserPage = () => {
   const [userData, setUserData] = useState(null);
   const [error, setError] = useState(null);
+  const router = useRouter();
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
-    if (!token) {
-      setError("No se encontró token. Inicia sesión.");
-      return;
-    }
-    fetch("http://127.0.0.1:8000/api/users/profile/", {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    })
-      .then((response) => {
+    const fetchUserData = async () => {
+      const token = localStorage.getItem("accessToken");
+      if (!token) {
+        setError("No se encontró el token, por favor inicie sesión.");
+        router.push("/login");
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          "http://127.0.0.1:8000/api/users/profile/",
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
         if (!response.ok) {
-          throw new Error("Error al obtener los datos del usuario.");
+          if (response.status === 401) {
+            localStorage.removeItem("accessToken");
+            localStorage.removeItem("refreshToken");
+            setError("Token expirado, por favor inicie sesión nuevamente.");
+            router.push("/login");
+            return;
+          }
+          const errorData = await response.json();
+          throw new Error(
+            errorData.detail || "Error al obtener los datos del usuario."
+          );
         }
-        return response.json();
-      })
-      .then((data) => {
+
+        const data = await response.json();
         setUserData(data);
-      })
-      .catch((err) => {
-        console.error("Error:", err.message);
-        setError(err.message);
-      });
-  }, []);
+      } catch (error) {
+        console.error("Error:", error.message);
+        setError(error.message);
+      }
+    };
+
+    fetchUserData();
+  }, [router]);
 
   return (
     <>

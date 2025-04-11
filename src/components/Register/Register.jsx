@@ -1,6 +1,7 @@
 "use client";
 // usar FormData y subscribirme al evento submit
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "@/components/Register/styles.module.css";
 import TextField from '@mui/material/TextField';
 
@@ -14,9 +15,10 @@ const citiesPerRegion = {
   LaRioja: ["logroño", "calahorra", "lardero", "haro"],
 };
 
-export default function RegisterForm({ onSubmit }) {
+export default function RegisterForm() {
   const [cities, setCities] = useState([]);
   const [region, setRegion] = useState("");
+  const router = useRouter();
   
   useEffect(() => {
     setCities(citiesPerRegion[region] || []);
@@ -32,7 +34,7 @@ export default function RegisterForm({ onSubmit }) {
     return passwordRegex.test(password);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
     const data = Object.fromEntries(formData); // fromEntries: Returns an object created by key-value entries for properties and methods
@@ -52,11 +54,45 @@ export default function RegisterForm({ onSubmit }) {
       return;
     }
 
-    alert("Usuario registrado correctamente!");
+    const userData = {
+      username: data.name,
+      email: data.email,
+      birth_date: data.dateOfBirth,
+      locality: data.region,
+      municipality: data.city,
+      password: data.password,
+    };
+  
+    try {
+      const response = await fetch ("http://127.0.0.1:8000/api/users/register/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(userData),
+      });
 
-    onSubmit();
+      const contentType = response.headers.get("content-type");
+      if (!contentType || !contentType.includes("application/json")) {
+        const text = await response.text();
+        console.error("Respuesta no JSON:", text);
+        throw new Error("La respuesta del servidor no es JSON");
+      }
 
-    //router.push("/login"); // redirige al usuario a inicio sesión
+      const responseData = await response.json();
+
+      if (response.ok) {
+        alert("Usuario registrado correctamente!");
+        router.push("/login");
+      } else {
+        alert(
+          `Error al registrar el usuario: ${responseData.detail || responseData.message || "Error desconocido"}`
+        );
+      }
+    } catch (error) {
+      console.error("Error en la solicitud:", error);
+      alert("Hubo un problema al enviar la solicitud de registro del usuario");
+    }
   };
 
   return (
@@ -70,7 +106,7 @@ export default function RegisterForm({ onSubmit }) {
           size="small"
           required
         />
-        <label htmlFor="surname">Apellidos</label>
+        {/* <label htmlFor="surname">Apellidos</label>
         <TextField
           id="surname"
           name="surname"
@@ -78,12 +114,12 @@ export default function RegisterForm({ onSubmit }) {
           placeholder="Introduce tus apellidos"
           size="small"
           required
-        />
+        /> */}
 
-        <label htmlFor="dataOfBirth">Fecha de nacimiento</label>
+        <label htmlFor="dateOfBirth">Fecha de nacimiento</label>
         <TextField
-          id="dataOfBirth"
-          name="dataOfBirth"
+          id="dateOfBirth"
+          name="dateOfBirth"
           type="date"
           size="small"
           required
@@ -115,7 +151,7 @@ export default function RegisterForm({ onSubmit }) {
           ))}
         </select>
 
-        <label htmlFor="street">Calle</label>
+        {/* <label htmlFor="street">Calle</label>
         <TextField
           id="street"
           name="street"
@@ -133,7 +169,7 @@ export default function RegisterForm({ onSubmit }) {
           placeholder="Introduce tu código postal"
           size="small"
           required
-        />
+        /> */}
 
         <label htmlFor="email">Correo</label>
         <TextField

@@ -12,7 +12,7 @@ const MyBids = () => {
     const { get } = useApiManager();
     const [token, setToken] = useState(null);
     useEffect(() => {
-    const sessionToken = sessionStorage.getItem("accessToken");
+    const sessionToken = localStorage.getItem("accessToken");
     setToken(sessionToken);
     if (!sessionToken) {
         router.push("/login");
@@ -24,7 +24,7 @@ const MyBids = () => {
         if (token) {
             const fetchBids = async () => {
                 try {
-                    const data = await get(`subastas/${id}/pujas/`);
+                    const data = await get(`api/subastas/${id}/pujas/`);
                     console.log("Pujas obtenidas:", data.results);
                     setBid(data.results);
                 } catch (error) {
@@ -61,16 +61,7 @@ const MyBids = () => {
             return;
         }
         try {
-          const response = await fetch(`${API_URL}subastas/${id}/pujas/`, {
-            method: "DELETE",
-            headers: {
-                // "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
-            }
-          });
-          if (!response.ok) {
-            throw new Error("Error al eliminar la puja");
-          }
+          await del(`api/subastas/${id}/pujas`)
           deleteBid(id); // Eliminar del contexto local
           alert("Puja eliminada");
         } catch (error) {
