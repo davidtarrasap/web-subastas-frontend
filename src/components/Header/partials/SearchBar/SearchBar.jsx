@@ -21,8 +21,9 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
     const fetchCategories = async () => {
       try {
         const data = await get("subastas/categorias/");
-        console.log("Categorías obtenidas:", data);
-        setCategories(data.results);
+        const categoriesArray = data.results ? data.results : data;
+        console.log("Categorías obtenidas:", categoriesArray);
+        setCategories(categoriesArray);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]);

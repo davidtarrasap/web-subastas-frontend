@@ -31,9 +31,15 @@ const MyAuctions = () => {
             const fetchAuctions = async () => {
                 try {
                     const data = await get(`subastas/?page=${currentPage}&limit=${auctionsPerPage}`);
-                    console.log("Subastas obtenidas:", data.results);
-                    setAuction(data.results);
-                    setTotalPages(Math.ceil(data.count / auctionsPerPage))
+                    const auctionsArray = data.results ? data.results : data;
+                    console.log("Subastas obtenidas:", auctionsArray);
+                    setAuction(auctionsArray);
+                    // Si no existe data.count, puedes calcular totalPages basándote en auctionsArray.length
+                    if (data.count) {
+                    setTotalPages(Math.ceil(data.count / auctionsPerPage));
+                    } else {
+                    setTotalPages(1); // O ajusta según la lógica que necesites
+                    }
                 } catch (error) {
                     console.error("Error al obtener las subastas:", error);
                 }
