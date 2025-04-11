@@ -74,6 +74,9 @@ export default function Header({ searchQuery, setSearchQuery }) {
         </div>
         <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
         <Link href="/myAuctions">
+        <button type="button" className={styles.button} >My Auctions</button>
+        </Link>
+        <Link href="/myAuctions">
         <button type="button" className={styles.button} >My Bids</button>
         </Link>
       </div>

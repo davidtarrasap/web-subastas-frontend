@@ -62,7 +62,7 @@ export default function HomePage() {
       <main className={styles.mainHomePage}>
         <div className={styles.gridTop}>
           <section className={styles.featuredAuctions}>
-            <h2>Artículos vistos recientemente</h2>
+            <h2>My Auctions</h2>
             <div className={styles.articlesContainer}>
               {subastas_recientes.map((subasta) => (
                 <Link
@@ -88,7 +88,7 @@ export default function HomePage() {
           </section>
 
           <section className={styles.featuredAuctions}>
-            <h2>Estoy pujando por</h2>
+            <h2>My Bids</h2>
             <div className={styles.articlesContainer}>
               {subastas.map((subasta) => (
                 <Link
@@ -128,6 +128,32 @@ export default function HomePage() {
             </div>
           ))}
         </nav>
+
+        <section className={styles.featuredAuctions}>
+          <h2>All Auctions</h2>
+          <div className={styles.articlesContainer}>
+            {subastas.map((subasta) => (
+              <Link
+                key={subasta.id}
+                href={`/productos/${subasta.id}`}
+                className={styles.articleCard}
+              >
+                <div className={styles.imageContainer}>
+                  <Image
+                    src={subasta.imagen}
+                    alt={subasta.titulo}
+                    width={200}
+                    height={200}
+                  />
+                </div>
+                <p className={styles.articleTitle}>{subasta.titulo}</p>
+                <p className={styles.articlePrice}>
+                  Última oferta: {subasta.precio}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <section className={styles.decorativeImage}>
           <Image
