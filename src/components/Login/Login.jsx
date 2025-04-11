@@ -34,8 +34,8 @@ const login = async (user, pass) => {
     }
 
     const tokenData = await response.json();
-    sessionStorage.setItem("accessToken", tokenData.access);
-    sessionStorage.setItem("refreshToken", tokenData.refresh);
+    localStorage.setItem("accessToken", tokenData.access);
+    localStorage.setItem("refreshToken", tokenData.refresh);
     return tokenData;
   } catch (error) {
     console.error("Error en la autenticación:", error.message);
@@ -48,7 +48,7 @@ export default function FormLogin() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const token = sessionStorage.getItem("accessToken");
+    const token = localStorage.getItem("accessToken");
     if (token) {
       router.push("/user"); // Si el usuario ya está autenticado, redirigirlo
     }
