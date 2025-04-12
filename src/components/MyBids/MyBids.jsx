@@ -8,7 +8,7 @@ import { API_URL } from "@/hooks/useApiManager";
 
 const MyBids = () => {
     const router = useRouter();
-    const { bids, setBid, deleteBid } = useBid(); // bids, setBids, deleteBid
+    const { bids, setBids, deleteBid } = useBid(); 
     const { get } = useApiManager();
 
     const [token, setToken] = useState(null);
@@ -23,20 +23,24 @@ const MyBids = () => {
     // Obtener las subastas del backend al montar el componente
     useEffect(() => {
         const fetchBids = async () => {
+            if (!token) return;
             try {
                 const auctions = await get(`api/subastas/`);
-                const auctionsList = auctions.results;
+                const auctionsList = Array.isArray(auctions.results) ? auctions.results : [];
     
                 const userBids = [];
                 for (const auction of auctionsList) {
                     try {
                         const bidResponse = await get(`api/subastas/${auction.id}/pujas/`);
-                        const auctionsBids = bidResponse.results;
+                        const auctionsBids = Array.isArray(bidResponse.results) ? bidResponse.results : [];
+                        // filtramos por las pujas del usuario
+                        const userBids = auctionsBids.filter(bid => bid.user_id === localStorage.getItem("userId"));
+                        userBids.push(...userBids);
                     } catch (error) {
                         console.error(`Error fetching bids for auction ${auction.id}:`, error);
                     }
                 }
-                setBid(userBids);
+                setBids(userBids);
                 console.log("Pujas obtenidas:", userBids);
     
             } catch (error) {
@@ -47,7 +51,7 @@ const MyBids = () => {
             }
         };
         fetchBids();
-    }, [get, setBid, router]);
+    }, [get, setBids, router, token]);
 
     const handleCreateBid = () => {
         if (!token) {
