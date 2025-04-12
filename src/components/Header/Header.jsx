@@ -18,7 +18,10 @@ export default function Header({ searchQuery, setSearchQuery }) {
       try {
         const data = await get("api/subastas/categorias/");
         console.log("Categorías obtenidas:", data);
-        setCategories(data.results);
+        setCategories(
+          Array.isArray(data.results) ? data.results : []
+        );
+        // setCategories(data.results);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]); // en caso de que categories no devuelva un array con las categorías
@@ -76,7 +79,7 @@ export default function Header({ searchQuery, setSearchQuery }) {
         <Link href="/myAuctions">
         <button type="button" className={styles.button} >My Auctions</button>
         </Link>
-        <Link href="/myAuctions">
+        <Link href="/myBids">
         <button type="button" className={styles.button} >My Bids</button>
         </Link>
       </div>

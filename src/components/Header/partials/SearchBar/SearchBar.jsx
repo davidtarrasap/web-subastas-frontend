@@ -22,7 +22,10 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
       try {
         const categoriesData = await get("api/subastas/categorias/");
         console.log("Categorías obtenidas:", categoriesData.results);
-        setCategories(categoriesData.results);
+        setCategories(
+          Array.isArray(categoriesData.results) ? categoriesData.results : []
+        );
+        // setCategories(categoriesData.results);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]);
