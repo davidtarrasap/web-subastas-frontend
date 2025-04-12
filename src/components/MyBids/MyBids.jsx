@@ -10,6 +10,7 @@ const MyBids = () => {
     const router = useRouter();
     const { bids, setBid, deleteBid } = useBid(); // bids, setBids, deleteBid
     const { get } = useApiManager();
+
     const [token, setToken] = useState(null);
     useEffect(() => {
     const sessionToken = localStorage.getItem("accessToken");
@@ -21,20 +22,32 @@ const MyBids = () => {
 
     // Obtener las subastas del backend al montar el componente
     useEffect(() => {
-        if (token) {
-            const fetchBids = async () => {
-                try {
-                    const data = await get(`api/subastas/${id}/pujas/`);
-                    console.log("Pujas obtenidas:", data.results);
-                    setBid(data.results);
-                } catch (error) {
-                    console.error("Error al obtener las pujas:", error);
+        const fetchBids = async () => {
+            try {
+                const auctions = await get(`api/subastas/`);
+                const auctionsList = auctions.results;
+    
+                const userBids = [];
+                for (const auction of auctionsList) {
+                    try {
+                        const bidResponse = await get(`api/subastas/${auction.id}/pujas/`);
+                        const auctionsBids = bidResponse.results;
+                    } catch (error) {
+                        console.error(`Error fetching bids for auction ${auction.id}:`, error);
+                    }
                 }
-            };
-            fetchBids();
-        }
-        
-    }, [get, setBid, token]);
+                setBid(userBids);
+                console.log("Pujas obtenidas:", userBids);
+    
+            } catch (error) {
+                console.error("Error al obtener las subastas:", error);
+                if (error.message.includes("401")) {
+                    router.push("/login");
+                }
+            }
+        };
+        fetchBids();
+    }, [get, setBid, router]);
 
     const handleCreateBid = () => {
         if (!token) {
