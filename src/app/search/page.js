@@ -31,7 +31,7 @@ export default function SearchPage() {
         //const query = searchParams.toString();
         const queryString = searchParams.toString();
         const data = await get(
-          `subastas/?${queryString}&page=${currentPage}&limit=${auctionsPerPage}`
+          `api/subastas/?${queryString}&page=${currentPage}&limit=${auctionsPerPage}`
         );
 
         setFilteredAuctions(data.results);

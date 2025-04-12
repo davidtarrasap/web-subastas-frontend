@@ -17,59 +17,13 @@ export default function HomePage() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const categoriesResponse = await fetch(
-          "http://127.0.0.1:8000/api/subastas/categorias/",
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
+        const categoriesData = await get("api/subastas/categorias/");
+        console.log("Categorías obtenidas:", categoriesData.results);
+        setCategories(categoriesData.results);
 
-        if (!categoriesResponse.ok) {
-          throw new Error(`HTTP error! status: ${categoriesResponse.status}`);
-        }
-        const categoriesData = await categoriesResponse.json();
-        console.log("Categorías obtenidas:", categoriesData);
-
-        // Validate categories data
-        if (categoriesData && Array.isArray(categoriesData.results)) {
-          setCategories(categoriesData.results);
-        } else {
-          console.warn(
-            "Categories data is not in expected format:",
-            categoriesData
-          );
-          setCategories([]);
-        }
-
-        const token = localStorage.getItem("accessToken");
-        const auctionsResponse = await fetch(
-          "http://127.0.0.1:8000/api/subastas",
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-              ...(token ? { Authorization: `Bearer ${token}` } : {}),
-            },
-          }
-        );
-        if (!auctionsResponse.ok) {
-          throw new Error(`HTTP error! status: ${auctionsResponse.status}`);
-        }
-        const auctionsData = await auctionsResponse.json();
-        console.log("Subastas obtenidas:", auctionsData);
-
-        if (auctionsData && Array.isArray(auctionsData.results)) {
-          setAuctions(auctionsData.results);
-        } else {
-          console.warn(
-            "Auctions data is not in expected format:",
-            auctionsData
-          );
-          setAuctions([]);
-        }
+        const auctionsData = await get("api/subastas/");
+        console.log("Subastas obtenidas:", auctionsData.results);
+        setAuctions(auctionsData.results);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]); // en caso de que categories no devuelva un array con las categorías
@@ -113,7 +67,7 @@ export default function HomePage() {
                 >
                   <div className={styles.imageContainer}>
                     <Image
-                      src={auction.imagen}
+                      src={`/${auction.title.toLowerCase()}.png`}
                       alt={auction.title}
                       width={200}
                       height={200}
