@@ -26,7 +26,7 @@ export default function AuctionsForm() {
 
   const [token, setToken] = useState(null);
   useEffect(() => {
-    const sessionToken = sessionStorage.getItem("accessToken");
+    const sessionToken = localStorage.getItem("accessToken");
     setToken(sessionToken);
     if (!sessionToken) {
       router.push("/login");
@@ -38,7 +38,7 @@ export default function AuctionsForm() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const data = await get("subastas/categorias/");
+        const data = await get("api/subastas/categorias/");
         console.log("Categorías obtenidas:", data);
         setCategories(data.results);
       } catch (error) {
@@ -54,7 +54,7 @@ export default function AuctionsForm() {
     if (auctionId && token) {
       const fetchAuction = async () => {
         try {
-          const auction = await get(`subastas/${auctionId}/`);
+          const auction = await get(`api/subastas/${auctionId}/`);
           if (formRef.current) {
             formRef.current.title.value = auction.title;
             //formRef.current.title.dispatchEvent(new Event('input', { bubbles: true }));
@@ -107,7 +107,7 @@ export default function AuctionsForm() {
 
     // Hacemos el fetch al backend para crear la subasta
     try {
-      const url = auctionId ? `${API_URL}subastas/${auctionId}/` : `${API_URL}subastas/`;
+      const url = auctionId ? `${API_URL}/api/subastas/${auctionId}/` : `${API_URL}/api/subastas/`;
       const method = auctionId ? "PUT" : "POST";
       const response = await fetch(url, {
         method,
