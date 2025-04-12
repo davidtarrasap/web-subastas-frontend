@@ -20,17 +20,26 @@ export default function HomePage() {
         const categoriesData = await get("api/subastas/categorias/");
         console.log("Categorías obtenidas:", categoriesData.results);
         setCategories(categoriesData.results);
+      } catch (error) {
+        console.error("Error al obtener las categorías:", error);
+        setCategories([]); // en caso de que categories no devuelva un array con las categorías
+      }
+    };
+    fetchCategories();
+  }, [get]);
 
+  useEffect(() => {
+    const fetchAuctions = async () => {
+      try {
         const auctionsData = await get("api/subastas/");
         console.log("Subastas obtenidas:", auctionsData.results);
         setAuctions(auctionsData.results);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
-        setCategories([]); // en caso de que categories no devuelva un array con las categorías
         setAuctions([]); // en caso de que no haya subastas
       }
     };
-    fetchCategories();
+    fetchAuctions();
   }, [get]);
 
   return (

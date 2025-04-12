@@ -16,7 +16,7 @@ export default function Header({ searchQuery, setSearchQuery }) {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const data = await get("subastas/categorias/");
+        const data = await get("api/subastas/categorias/");
         console.log("Categorías obtenidas:", data);
         setCategories(data.results);
       } catch (error) {
