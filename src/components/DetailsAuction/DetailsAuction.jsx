@@ -14,7 +14,11 @@ export default function AuctionDetails({auction}) {
 
     const handlePlaceBid = () => {
         router.push(`/createBids?id=${auction.id}`);
-    };    
+    };  
+    
+    const handleViewBids = () => {
+        router.push(`/auctionBids?id=${auction.id}`);
+    }
 
     const timeLeft = (fechaCierre) => {
         const now = new Date();
@@ -29,8 +33,6 @@ export default function AuctionDetails({auction}) {
 
         return `${diffDays}d ${diffHours}h ${diffMinutes}m`;
     };
-
-
 
     return (
         <div className={styles.container}>
@@ -53,6 +55,15 @@ export default function AuctionDetails({auction}) {
                 className={styles.bidButton}
                 >
                 Pujar
+                </Button>
+                <Button
+                variant="contained"
+                color="primary"
+                onClick={handleViewBids}
+                disabled={timeLeft(auction.closing_date) === "Auction closed"}
+                className={styles.bidButton}
+                >
+                Ver Pujas
                 </Button>
             </div>
             <div className={styles.imageSection}>

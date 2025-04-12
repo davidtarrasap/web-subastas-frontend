@@ -26,7 +26,7 @@ const ChangePasswordPage = () => {
       <section className={styles.mainLogin}>
         <section className={styles.leftColumn}>
           <form onSubmit={handlePasswordChange} className={styles.form}>
-            <h2 className={styles.userName}>Cambiar Contraseña</h2>
+            <h2 className={styles.input}>Cambiar Contraseña</h2>
             <label className={styles.label}>
               Contraseña Actual:
               <input
