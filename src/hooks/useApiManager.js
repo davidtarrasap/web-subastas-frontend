@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 
-export const API_URL = "https://backend-app-aesthetic-3.onrender.com";
+export const API_URL = "https://backend-app-aesthetic-3.onrender.com/";
 
 const getHeaderWithAuth = () => {
   const token = localStorage.getItem("accessToken");
