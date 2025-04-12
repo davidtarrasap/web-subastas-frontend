@@ -20,18 +20,18 @@ export default function AuctionsForm() {
   const searchParams = useSearchParams();
   const formRef = useRef(null);
   const { addAuction, updateAuction } = useAuction();
-  const { get } = useApiManager();
+  const { get, post, put, del } = useApiManager();
 
   const auctionId = searchParams.get("id");
 
-  const [token, setToken] = useState(null);
-  useEffect(() => {
-    const sessionToken = localStorage.getItem("accessToken");
-    setToken(sessionToken);
-    if (!sessionToken) {
-      router.push("/login");
-    }
-  }, [router]);
+  // const [token, setToken] = useState(null);
+  // useEffect(() => {
+  //   const sessionToken = localStorage.getItem("accessToken");
+  //   setToken(sessionToken);
+  //   if (!sessionToken) {
+  //     router.push("/login");
+  //   }
+  // }, [router]);
 
   const [categories, setCategories] = useState([]);
 
@@ -51,13 +51,13 @@ export default function AuctionsForm() {
 
   // si estamos actualizando una subasta, mostramos los datos anteriores
   useEffect(() => {
-    if (auctionId && token) {
+    // if (auctionId && token) 
+    if (auctionId) {
       const fetchAuction = async () => {
         try {
           const auction = await get(`api/subastas/${auctionId}/`);
           if (formRef.current) {
             formRef.current.title.value = auction.title;
-            //formRef.current.title.dispatchEvent(new Event('input', { bubbles: true }));
             formRef.current.description.value = auction.description;
             formRef.current.price.value = auction.price;
             formRef.current.closing_date.value = auction.closing_date.split("T")[0];
@@ -67,6 +67,7 @@ export default function AuctionsForm() {
             formRef.current.rating.value = auction.rating || "";
             formRef.current.status.value = auction.status || "open";
             formRef.current.category.value = auction.category || "";
+            formRef.current.auctioneer.value = auction.auctioneer;
           }
         } catch (error) {
           console.error("Error al obtener la subasta:", error);
@@ -74,7 +75,8 @@ export default function AuctionsForm() {
       };
       fetchAuction();
     }
-  }, [auctionId, get, token]);
+  }, [auctionId, get]);
+  // [auctionId, get, token]);
   
   const handleReset = () => {
     if (formRef.current) {
@@ -85,11 +87,11 @@ export default function AuctionsForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!token) {
-      alert("Debes iniciar sesión para crear una subasta.");
-      router.push("/login");
-      return;
-    }
+    // if (!token) {
+    //   alert("Debes iniciar sesión para crear una subasta.");
+    //   router.push("/login");
+    //   return;
+    // }
 
     const formData = new FormData(e.target);
     const body = {
@@ -103,32 +105,17 @@ export default function AuctionsForm() {
       rating: formData.get("rating"),
       status: formData.get("status"),
       category: formData.get("category"),
+      auctioneer: formData.get("auctioneer"),
     };
 
     // Hacemos el fetch al backend para crear la subasta
     try {
-      const url = auctionId ? `${API_URL}/api/subastas/${auctionId}/` : `${API_URL}/api/subastas/`;
-      const method = auctionId ? "PUT" : "POST";
-      const response = await fetch(url, {
-        method,
-        body: JSON.stringify(body),
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
-        },
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json(); // Parse the error response
-        alert(`Error: ${JSON.stringify(errorData)}`);
-        console.log("Error details from backend:", errorData);
-        throw new Error(`Error al crear la subasta: ${response.status} - ${JSON.stringify(errorData)}`);
-      }
-
-      const newAuction = await response.json();
+      let newAuction;
       if (auctionId) {
+        newAuction = await put(`api/subastas/${auctionId}/`, body);
         updateAuction(newAuction);
       } else {
+        newAuction = await post("api/subastas/", body);
         addAuction(newAuction);
       }
 
@@ -140,7 +127,7 @@ export default function AuctionsForm() {
     }
   };
 
-  if (!token) return null;
+  // if (!token) return null;
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} className={styles.form}>
@@ -271,6 +258,16 @@ export default function AuctionsForm() {
           ))}
         </Select>
       </FormControl>
+
+      <label htmlFor="auctioneer">Auctioneer</label>
+      <TextField
+        id="auctioneer"
+        name="auctioneer"
+        label="auctioneer"
+        size="small"
+        required
+        InputLabelProps={{ shrink: auctionId ? true : undefined }}
+      />
 
       <button type="submit" className={styles.button}>{auctionId ? "Update Bid" : "Create Bid"}</button>
     </form>

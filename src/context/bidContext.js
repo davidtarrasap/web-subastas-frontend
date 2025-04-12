@@ -11,12 +11,20 @@ export const BidsProvider = ({ children }) => {
     setBids((prevBids) => [...prevBids, newBid]);
   };
 
+  const updateBid = (updatedBid) => {
+    setBids((prevBids) =>
+      prevBids.map((bid) => (bid.id === updatedBid.id ? updatedBid : bid))
+    );
+  };
+
   const deleteBid = (id) => {
     setBids((prevBids) => prevBids.filter((bid) => bid.id !== id));
   };
 
   return (
-    <BidsContext.Provider value={{ bids, addBid, deleteBid, setBids }}>
+    <BidsContext.Provider
+      value={{ bids, addBid, updateBid, deleteBid, setBids }}
+    >
       {children}
     </BidsContext.Provider>
   );

@@ -16,22 +16,23 @@ export default function BidsForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const formRef = useRef(null);
-  const { addBid } = useBid();
-  const { get } = useApiManager();
+  const { addBid, updateBid } = useBid();
+  const { get, post, put, del } = useApiManager();
   const auctionId = searchParams.get("id");
   const bidId = searchParams.get("bidId");
-  const [token, setToken] = useState(null);
+  // const [token, setToken] = useState(null);
+
+  // useEffect(() => {
+  //   const sessionToken = localStorage.getItem("accessToken");
+  //   setToken(sessionToken);
+  //   if (!sessionToken) {
+  //     router.push("/login");
+  //   }
+  // }, [router]);
 
   useEffect(() => {
-    const sessionToken = localStorage.getItem("accessToken");
-    setToken(sessionToken);
-    if (!sessionToken) {
-      router.push("/login");
-    }
-  }, [router]);
-
-  useEffect(() => {
-    if (auctionId && bidId && token) {
+    // if (auctionId && bidId && token) 
+    if (auctionId && bidId) {
       const fetchAuction = async () => {
         try {
           const bid = await get(`subastas/${auctionId}/pujas/${bidId}/`);
@@ -45,7 +46,8 @@ export default function BidsForm() {
       };
       fetchAuction();
     }
-  }, [auctionId, get, token]);
+  }, [auctionId, bidId, get]);
+  // [auctionId, get, token]);
   
   const handleReset = () => {
     if (formRef.current) {
@@ -56,11 +58,11 @@ export default function BidsForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!token) {
-      alert("Debes iniciar sesión para crear una puja.");
-      router.push("/login");
-      return;
-    }
+    // if (!token) {
+    //   alert("Debes iniciar sesión para crear una puja.");
+    //   router.push("/login");
+    //   return;
+    // }
 
     const formData = new FormData(e.target);
     const body = {
@@ -69,29 +71,15 @@ export default function BidsForm() {
         auction: auctionId
     };
 
-    // Hacemos el fetch al backend para crear la subasta
     try {
-      const url = bidId ? `${API_URL}/api/subastas/${auctionId}/pujas/${bidId}/` : `${API_URL}/api/subastas/${auctionId}/pujas/`;
-      const method = bidId ? "PUT" : "POST";
-      const response = await fetch(url, {
-        method,
-        body: JSON.stringify(body),
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
-        },
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json(); // Parse the error response
-        alert(`Error: ${JSON.stringify(errorData)}`); // Show the error message to the user
-        console.log("Error details from backend:", errorData);
-        throw new Error(`Error al crear la puja: ${response.status} - ${JSON.stringify(errorData)}`);
+      let newBid;
+      if (bidId) {
+        newBid = await put(`api/subastas/${auctionId}/pujas/${bidId}/`, body);
+        updateBid(newBid);
+      } else {
+        newBid = await post(`api/subastas/${auctionId}/pujas/`, body);
+        addBid(newBid);
       }
-
-      const newBid = await response.json();
-      addBid(newBid);
-
       alert("¡Puja creada!");
       router.push("/myAuctions")
     } catch (error) {
@@ -100,7 +88,7 @@ export default function BidsForm() {
     }
   };
 
-  if (!token) return null;
+  // if (!token) return null;
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} className={styles.form}>
@@ -108,7 +96,7 @@ export default function BidsForm() {
         Limpiar
       </button>
 
-      <label htmlFor="bidder">Título</label>
+      <label htmlFor="bidder">Pujante</label>
       <TextField
         id="bidder"
         name="bidder"
@@ -117,7 +105,7 @@ export default function BidsForm() {
         required
       />
 
-      <label htmlFor="bid_price">Precio Inicial</label>
+      <label htmlFor="bid_price">Precio Puja</label>
       <TextField
         id="bid_price"
         name="bid_price"
