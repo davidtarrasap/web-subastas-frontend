@@ -59,9 +59,11 @@ const UserPage = () => {
               mail={userData.email}
               address={`${userData.locality}, ${userData.municipality}`}
             />
-            <button onClick={handleChangePassword} className={styles.button}>
-              Change password
-            </button>
+            <div className={styles.detailsContainer}>
+              <button onClick={handleChangePassword} className={styles.button}>
+                Change password
+              </button>
+            </div>
           </div>
         ) : (
           !error && <p>Cargando información del usuario...</p>
