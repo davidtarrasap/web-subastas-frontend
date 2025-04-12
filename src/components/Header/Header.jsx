@@ -18,10 +18,10 @@ export default function Header({ searchQuery, setSearchQuery }) {
       try {
         const data = await get("api/subastas/categorias/");
         console.log("Categorías obtenidas:", data);
-        setCategories(
-          Array.isArray(data.results) ? data.results : []
-        );
-        // setCategories(data.results);
+        // setCategories(
+        //   Array.isArray(data.results) ? data.results : []
+        // );
+        setCategories(data.results);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]); // en caso de que categories no devuelva un array con las categorías

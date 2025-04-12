@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 
-export const API_URL = "http://localhost:8000/";
+// export const API_URL = "http://localhost:8000/";
+export const API_URL = "https://backend-app-aesthetic-3.onrender.com/";
 
 const getHeaderWithAuth = () => {
   const token = localStorage.getItem("accessToken");
@@ -28,6 +29,9 @@ export const useApiManager = () => {
       method: "GET",
       headers: getHeaderWithAuth(),
     });
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
     const data = await response.json();
     return data;
   }, []);
