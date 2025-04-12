@@ -2,9 +2,21 @@ import { useCallback } from "react";
 
 export const API_URL = "http://localhost:8000/";
 
-export const useApiManager = () => {
-  const getAuthToken = () => localStorage.getItem("accessToken");
+const getHeaderWithAuth = () => {
+  const token = localStorage.getItem("accessToken");
 
+  let headers = {
+    "Content-Type": "application/json",
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  return headers;
+};
+
+export const useApiManager = () => {
   const get = useCallback(async (subdomain, params) => {
     const url = new URL(`${API_URL}${subdomain}`);
     if (params) {
@@ -12,7 +24,10 @@ export const useApiManager = () => {
         url.searchParams.append(key, params[key]);
       });
     }
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      method: "GET",
+      headers: getHeaderWithAuth(),
+    });
     const data = await response.json();
     return data;
   }, []);
