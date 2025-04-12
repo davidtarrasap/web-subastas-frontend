@@ -4,11 +4,15 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import HeaderSimple from "@/components/Header/HeaderLR";
 import UserDetails from "@/components/DetailsUser/UserDetails";
+import { useApiManager } from "@/hooks/useApiManager";
+import { API_URL } from "@/hooks/useApiManager";
+import styles from "./page.module.css";
 
 const UserPage = () => {
   const [userData, setUserData] = useState(null);
   const [error, setError] = useState(null);
   const router = useRouter();
+  const { get } = useApiManager();
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -20,33 +24,8 @@ const UserPage = () => {
       }
 
       try {
-        const response = await fetch(
-          "http://127.0.0.1:8000/api/users/profile/",
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
-        if (!response.ok) {
-          if (response.status === 401) {
-            localStorage.removeItem("accessToken");
-            localStorage.removeItem("refreshToken");
-            setError("Token expirado, por favor inicie sesión nuevamente.");
-            router.push("/login");
-            return;
-          }
-          const errorData = await response.json();
-          throw new Error(
-            errorData.detail || "Error al obtener los datos del usuario."
-          );
-        }
-
-        const data = await response.json();
-        setUserData(data);
+        const response = await get(`api/users/profile/`);
+        setUserData(response);
       } catch (error) {
         console.error("Error:", error.message);
         setError(error.message);
@@ -54,7 +33,17 @@ const UserPage = () => {
     };
 
     fetchUserData();
-  }, [router]);
+  }, [router, get]);
+
+  const handleLogout = () => {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+    router.push("/login");
+  };
+
+  const handleChangePassword = () => {
+    router.push("/changePassword"); // change-password
+  };
 
   return (
     <>
@@ -62,13 +51,18 @@ const UserPage = () => {
       <div>
         {error && <p style={{ color: "red" }}>Error: {error}</p>}
         {userData ? (
-          <UserDetails
-            name={`${userData.first_name || ""} ${
-              userData.last_name || ""
-            }`.trim()}
-            mail={userData.email}
-            address={`${userData.locality}, ${userData.municipality}`}
-          />
+          <div>
+            <UserDetails
+              name={`${userData.first_name || ""} ${
+                userData.last_name || ""
+              }`.trim()}
+              mail={userData.email}
+              address={`${userData.locality}, ${userData.municipality}`}
+            />
+            <button onClick={handleChangePassword} className={styles.button}>
+              Change password
+            </button>
+          </div>
         ) : (
           !error && <p>Cargando información del usuario...</p>
         )}
