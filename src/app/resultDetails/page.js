@@ -17,7 +17,7 @@ export default function ResultDetails() {
     if (auctionId) {
       const fetchAuction = async () => {
         try {
-          const data = await get(`subastas/${auctionId}/`);
+          const data = await get(`api/subastas/${auctionId}/`);
           setAuction(data); // .results si es necesario
         } catch (error) {
           console.error("Error al obtener la subasta:", error);
