@@ -31,8 +31,8 @@ export default function Header({ searchQuery, setSearchQuery }) {
   }, [get]);
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const sessionToken = sessionStorage.getItem("accessToken");
-      setToken(sessionToken);
+      const storedToken  = localStorage.getItem("accessToken");
+      setToken(storedToken );
     }
   }, []);
 

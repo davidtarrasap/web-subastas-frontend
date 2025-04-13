@@ -125,8 +125,8 @@ const MyAuctions = () => {
             <button onClick={handleCreateAuction} className={styles.button}>Crear Subasta</button>
             <div className={styles.BidList}>
                 {auctions.length > 0 ? (
-                    auctions.map((auction) => (
-                        <div key={auction.id} className={styles.bidItem}>
+                    auctions.map((auction, index) => (
+                        <div key={auction.id ? auction.id : `auction-${index}`} className={styles.bidItem}>
                             {auction.thumbnail && (<img src={auction.thumbnail} alt={auction.title} className={styles.bidImage} />)}
                             <div className={styles.bidDetails}>
                                 <h3>{auction.title}</h3>

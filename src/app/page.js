@@ -52,24 +52,6 @@ export default function HomePage() {
     <>
       <Header searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
       <main className={styles.mainHomePage}>
-        <nav className={styles.menuCategories}>
-          {categories.length > 0 ? (
-            categories.map((categorie, index) => (
-              <div key={index} className={styles.categoryItem}>
-                <Image
-                  src={`/${categorie.name.toLowerCase()}.png`}
-                  alt={categorie.name}
-                  width={120}
-                  height={120}
-                  className={styles.roundImage}
-                />
-                <p className={styles.categoryName}>{categorie.name}</p>
-              </div>
-            ))
-          ) : (
-            <p>No hay categorias disponibles</p>
-          )}
-        </nav>
         <section className={styles.featuredAuctions}>
           <h2>All Auctions</h2>
           <div className={styles.articlesContainer}>
@@ -99,6 +81,25 @@ export default function HomePage() {
             )}
           </div>
         </section>
+
+        <nav className={styles.menuCategories}>
+          {categories.length > 0 ? (
+            categories.map((categorie, index) => (
+              <div key={index} className={styles.categoryItem}>
+                <Image
+                  src={`/${categorie.name.toLowerCase()}.png`}
+                  alt={categorie.name}
+                  width={120}
+                  height={120}
+                  className={styles.roundImage}
+                />
+                <p className={styles.categoryName}>{categorie.name}</p>
+              </div>
+            ))
+          ) : (
+            <p>No hay categorias disponibles</p>
+          )}
+        </nav>
 
         <section className={styles.decorativeImage}>
           <Image
