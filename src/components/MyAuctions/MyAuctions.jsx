@@ -11,7 +11,7 @@ const MyAuctions = () => {
     const router = useRouter();
     const { auctions, setAuction, deleteAuction } = useAuction(); 
     // const { bids, setBids} = useBid();
-    const { get } = useApiManager();
+    const { get, post, put, del } = useApiManager();
     const [token, setToken] = useState(null);
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
@@ -30,7 +30,7 @@ const MyAuctions = () => {
         if (token) {
             const fetchAuctions = async () => {
                 try {
-                    const data = await get(`api/subastas/?page=${currentPage}&limit=${auctionsPerPage}`);
+                    const data = await get(`api/subastas/?page=${currentPage}&limit=${auctionsPerPage}/`);
                     const auctionsArray = data.results ? data.results : data;
                     console.log("Subastas obtenidas:", auctionsArray);
                     setAuction(auctionsArray);
@@ -94,7 +94,7 @@ const MyAuctions = () => {
             return;
         }
         try {
-          await del(`api/subastas/${id}`)
+          await del(`api/subastas/${id}/`)
           deleteAuction(id); // Eliminar del contexto local
           alert("Subasta eliminada");
         } catch (error) {

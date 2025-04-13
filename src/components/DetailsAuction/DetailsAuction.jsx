@@ -10,7 +10,6 @@ import { Button, Typography } from "@mui/material";
 
 export default function AuctionDetails({auction}) {
     const router = useRouter();
-    const [currentPrice, setCurrentPrice] = useState(auction.price)
 
     const handlePlaceBid = () => {
         router.push(`/createBids?id=${auction.id}`);
