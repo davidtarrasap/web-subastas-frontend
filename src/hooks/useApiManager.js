@@ -12,10 +12,11 @@ const getHeaderWithAuth = (subdomain) => {
 
   const publicEndpoints = ["api/subastas/", "api/subastas/categorias/"];
 
-  if (
-    token &&
-    !publicEndpoints.some((endpoint) => subdomain.startsWith(endpoint))
-  ) {
+  const isPublic =
+    (publicEndpoints.includes(subdomain) && subdomain === "api/subastas/") ||
+    subdomain === "api/subastas/categorias/";
+
+  if (token && !isPublic) {
     headers.Authorization = `Bearer ${token}`;
   }
 
