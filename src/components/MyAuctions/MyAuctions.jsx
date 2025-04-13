@@ -58,25 +58,7 @@ const MyAuctions = () => {
             setCurrentPage(currentPage - 1);
         }
     }
-
-    const handleCreateBid = (auctionId) => {
-        if (!token) {
-            alert("Debes iniciar sesión para crear una subasta.");
-            router.push("/login");
-            return;
-        }
-        try {
-            const decoded = jwtDecode(token);
-            const userId = decoded.user_id;
-            router.push(`/createBids?auctionId=${auctionId}&userId=${userId}`)
-        } catch (error) {
-            console.error("Error al decodificar el token:", error);
-            alert("Error con el token. Por favor, vuelve a iniciar sesión.");
-            router.push("/login");
-        }
-        // router.push(`/createBids?auctionId=${auctionId}&usedId=${userId}`)
-    }
-
+    
     const handleCreateAuction = () => {
         if (!token) {
             alert("Debes iniciar sesión para crear una subasta.");
@@ -92,7 +74,6 @@ const MyAuctions = () => {
             alert("Error con el token. Por favor, vuelve a iniciar sesión.");
             router.push("/login");
         }
-        // router.push("/createAuctions")
     }
 
     const handleUpdateAuction = (id) => {
@@ -156,7 +137,6 @@ const MyAuctions = () => {
                                 <p><strong>Tiempo restante:</strong> {timeLeft(auction.closing_date)}</p>
                                 <button onClick={() => handleDeleteAuction(auction.id)} className={styles.button}> Delete Auction </button>
                                 <button onClick={() => handleUpdateAuction(auction.id)} className={styles.button}> Update Auction </button>
-                                <button onClick={() => handleCreateBid(auction.id)} className={styles.button}> Make Bid </button>
                             </div>
                         </div>
                 ))
