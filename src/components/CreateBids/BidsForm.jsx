@@ -74,10 +74,10 @@ export default function BidsForm() {
     try {
       let newBid;
       if (bidId) {
-        newBid = await put(`api/subastas/${auctionId}/pujas/${bidId}/`, body);
+        newBid = await put(`api/subastas/${auctionId}/pujas/${bidId}/`);
         updateBid(newBid);
       } else {
-        newBid = await post(`api/subastas/${auctionId}/pujas/`, body);
+        newBid = await post(`api/subastas/${auctionId}/pujas/`);
         addBid(newBid);
       }
       alert("¡Puja creada!");

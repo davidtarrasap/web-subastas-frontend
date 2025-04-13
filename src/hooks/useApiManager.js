@@ -49,6 +49,7 @@ export const useApiManager = () => {
   const put = useCallback(async (subdomain, body) => {
     const response = await fetch(`${API_URL}${subdomain}`, {
       method: "PUT",
+      body: JSON.stringify(body),
       headers: getHeaderWithAuth(),
     });
     const data = await response.json();
@@ -58,7 +59,7 @@ export const useApiManager = () => {
   const del = useCallback(async (subdomain, body) => {
     const response = await fetch(`${API_URL}${subdomain}`, {
       method: "DELETE",
-      body: JSON.stringify(body),
+      // body: JSON.stringify(body),
       headers: getHeaderWithAuth(),
     });
     const data = await response.json();
