@@ -9,6 +9,7 @@ import { Button, Typography } from "@mui/material";
 
 
 export default function AuctionDetails({auction}) {
+    console.log(auction)
     const router = useRouter();
 
     const handlePlaceBid = () => {

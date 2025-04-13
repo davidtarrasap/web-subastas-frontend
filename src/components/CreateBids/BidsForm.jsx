@@ -20,12 +20,12 @@ export default function BidsForm() {
   const { get, post, put, del } = useApiManager();
   const auctionId = searchParams.get("id");
 
-  useEffect(() => {
-    if (!auctionId) {
-      alert("No se proporcionó un ID de subasta válido.");
-      router.push("/myAuctions");
-    }
-  }, [auctionId, router]);
+  // useEffect(() => {
+  //   if (!auctionId) {
+  //     alert("No se proporcionó un ID de subasta válido.");
+  //     router.push("/myAuctions");
+  //   }
+  // }, [auctionId, router]);
   
   const handleReset = () => {
     if (formRef.current) {
@@ -36,10 +36,10 @@ export default function BidsForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!auctionId) {
-      alert("ID de subasta no válido.");
-      return;
-    }
+    // if (!auctionId) {
+    //   alert("ID de subasta no válido.");
+    //   return;
+    // }
 
     const formData = new FormData(e.target);
     const body = {
@@ -58,7 +58,7 @@ export default function BidsForm() {
     }
   };
 
-  if (!auctionId) return null;
+  // if (!auctionId) return null;
   return (
     <form ref={formRef} onSubmit={handleSubmit} className={styles.form}>
       <button type="button" onClick={handleReset} className={styles.button}>

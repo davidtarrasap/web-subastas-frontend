@@ -1,11 +1,14 @@
 import HeaderSimple from "@/components/Header/HeaderLR";
 import AuctionBids from "@/components/AuctionBids/AuctionBids";
+import { useSearchParams } from "next/navigation";
 
 export default function UserBids() {
+  const searchParams = useSearchParams();
+  const auctionId = searchParams.get("id");
   return (
     <>
       <HeaderSimple />
-      <AuctionBids />
+      <AuctionBids auctionId={auctionId} />
     </>
   );
 }
