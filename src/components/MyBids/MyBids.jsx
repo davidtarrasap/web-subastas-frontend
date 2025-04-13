@@ -78,7 +78,7 @@ const MyBids = () => {
             return;
         }
         try {
-          await del(`api/subastas/${id}/pujas`)
+          await del(`api/subastas/${id}/pujas/`)
           deleteBid(id); // Eliminar del contexto local
           alert("Puja eliminada");
         } catch (error) {
