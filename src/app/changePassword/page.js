@@ -31,7 +31,9 @@ const ChangePasswordPage = () => {
     setLoading(true);
 
     if (newPassword !== confirmPassword) {
-      setErrorMsg("Las contraseñas no coinciden.");
+      setErrorMsg(
+        "Las contraseñas nuevas no coinciden. Por favor, revisa el campo 'Nueva contraseña' y 'Confirmar contraseña'."
+      );
       setLoading(false);
       return;
     }
@@ -53,23 +55,28 @@ const ChangePasswordPage = () => {
       );
 
       if (!response.ok) {
-        // Intentamos leer la respuesta como texto para poder depurar
         const errorText = await response.text();
         console.error("Error en la respuesta:", errorText);
         throw new Error(`Error en la petición: ${response.status}`);
       }
 
       const data = await response.json();
-      // Asumimos que el endpoint en cambio de contraseña retorna una propiedad "detail"
-      if (data.detail) {
+
+      if (data.success) {
         alert("Contraseña cambiada exitosamente.");
         router.push("/login");
       } else {
         setErrorMsg("Error: " + (data.message || "Respuesta desconocida."));
       }
     } catch (error) {
-      console.error("Error al cambiar la contraseña:", error);
-      setErrorMsg("Error al cambiar la contraseña: " + error.message);
+      console.error(
+        "Error al cambiar la contraseña (su nueva contraseña no cumple con los requisitos, pruebe a poner diferentes caracteres mayusculas o a aumentar la longitud a más de 8 caracteres):",
+        error
+      );
+      setErrorMsg(
+        "Error al cambiar la contraseña (su nueva contraseña no cumple con los requisitos, pruebe a poner diferentes caracteres mayusculas o a aumentar la longitud a más de 8 caracteres): " +
+          error.message
+      );
     } finally {
       setLoading(false);
     }
