@@ -18,11 +18,10 @@ export default function HomePage() {
     const fetchCategories = async () => {
       try {
         const categoriesData = await get("api/subastas/categorias/");
-        console.log("Categorías obtenidas:", categoriesData.results);
-        // setCategories(
-        //   Array.isArray(categoriesData.results) ? categoriesData.results : []
-        // );
-        setCategories(categoriesData.results);
+        const categoriesList = Array.isArray(categoriesData.results)
+          ? categoriesData.results
+          : [];
+        setCategories(categoriesList);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]); // en caso de que categories no devuelva un array con las categorías
@@ -35,11 +34,10 @@ export default function HomePage() {
     const fetchAuctions = async () => {
       try {
         const auctionsData = await get("api/subastas/");
-        console.log("Subastas obtenidas:", auctionsData.results);
-        // setCategories(
-        //   Array.isArray(auctionsData.results) ? auctionsData.results : []
-        // );
-        setAuctions(auctionsData.results);
+        const auctionsList = Array.isArray(auctionsData.results)
+          ? auctionsData.results
+          : [];
+        setAuctions(auctionsList);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setAuctions([]); // en caso de que no haya subastas
