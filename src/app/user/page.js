@@ -59,13 +59,14 @@ const UserPage = () => {
         {userData ? (
           <div>
             <UserDetails
-              name={`${userData.first_name || ""} ${
-                userData.last_name || ""
-              }`.trim()}
+              name={userData.username}
               mail={userData.email}
               address={`${userData.locality}, ${userData.municipality}`}
+              birth_date={userData.birth_date}
+              municipality={userData.municipality}
+              locality={userData.locality}
             />
-            <div className={styles.detailsContainer}>
+            <div className={styles.buttonsContainer}>
               <button onClick={handleChangePassword} className={styles.button}>
                 Change password
               </button>
