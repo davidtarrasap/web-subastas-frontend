@@ -10,7 +10,6 @@ import { API_URL } from "@/hooks/useApiManager";
 const MyAuctions = () => {
     const router = useRouter();
     const { auctions, setAuction, deleteAuction } = useAuction(); 
-    // const { bids, setBids} = useBid();
     const { get, post, put, del } = useApiManager();
     const [token, setToken] = useState(null);
     const [currentPage, setCurrentPage] = useState(1);
@@ -31,14 +30,11 @@ const MyAuctions = () => {
             const fetchAuctions = async () => {
                 try {
                     const data = await get(`api/subastas/?page=${currentPage}&limit=${auctionsPerPage}/`);
-                    const auctionsArray = data.results ? data.results : data;
-                    console.log("Subastas obtenidas:", auctionsArray);
+                    const auctionsArray = Array.isArray(data.results) ? data.results : [];
                     setAuction(auctionsArray);
-                    if (data.count) {
-                    setTotalPages(Math.ceil(data.count / auctionsPerPage));
-                    } else {
-                    setTotalPages(1); 
-                    }
+                    setTotalPages(
+                        data.count ? Math.ceil(data.count / auctionsPerPage) : 1
+                      );
                 } catch (error) {
                     console.error("Error al obtener las subastas:", error);
                 }
@@ -66,7 +62,7 @@ const MyAuctions = () => {
             router.push("/login");
             return;
         }
-        router.push(`/createBids?id=${auctionId}`)
+        router.push(`/createBids?auctionId=${auctionId}`)
     }
 
     const handleCreateAuction = () => {

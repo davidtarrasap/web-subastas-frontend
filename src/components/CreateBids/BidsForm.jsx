@@ -18,24 +18,15 @@ export default function BidsForm() {
   const formRef = useRef(null);
   const { addBid, updateBid } = useBid();
   const { get, post, put, del } = useApiManager();
-  const auctionId = searchParams.get("id");
-  const bidId = searchParams.get("bidId");
-  // const [token, setToken] = useState(null);
-
-  // useEffect(() => {
-  //   const sessionToken = localStorage.getItem("accessToken");
-  //   setToken(sessionToken);
-  //   if (!sessionToken) {
-  //     router.push("/login");
-  //   }
-  // }, [router]);
+  const auctionId = searchParams.get("auctionId");
+  const bidId = searchParams.get("id");
 
   useEffect(() => {
     // if (auctionId && bidId && token) 
     if (auctionId && bidId) {
       const fetchAuction = async () => {
         try {
-          const bid = await get(`subastas/${auctionId}/pujas/${bidId}/`);
+          const bid = await get(`api/subastas/${auctionId}/pujas/${bidId}/`);
           if (formRef.current) {
             formRef.current.bid_price.value = bid.bid_price || "";
             formRef.current.bidder.value = bid.bidder || "";
@@ -58,12 +49,6 @@ export default function BidsForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // if (!token) {
-    //   alert("Debes iniciar sesión para crear una puja.");
-    //   router.push("/login");
-    //   return;
-    // }
-
     const formData = new FormData(e.target);
     const body = {
         bid_price: parseFloat(formData.get("bid_price")),
@@ -74,10 +59,10 @@ export default function BidsForm() {
     try {
       let newBid;
       if (bidId) {
-        newBid = await put(`api/subastas/${auctionId}/pujas/${bidId}/`);
+        newBid = await put(`api/subastas/${auctionId}/pujas/${bidId}/`, body);
         updateBid(newBid);
       } else {
-        newBid = await post(`api/subastas/${auctionId}/pujas/`);
+        newBid = await post(`api/subastas/${auctionId}/pujas/`, body);
         addBid(newBid);
       }
       alert("¡Puja creada!");

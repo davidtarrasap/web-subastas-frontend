@@ -21,26 +21,14 @@ export default function AuctionsForm() {
   const formRef = useRef(null);
   const { addAuction, updateAuction } = useAuction();
   const { get, post, put, del } = useApiManager();
-
   const auctionId = searchParams.get("id");
-
-  // const [token, setToken] = useState(null);
-  // useEffect(() => {
-  //   const sessionToken = localStorage.getItem("accessToken");
-  //   setToken(sessionToken);
-  //   if (!sessionToken) {
-  //     router.push("/login");
-  //   }
-  // }, [router]);
-
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
     const fetchCategories = async () => {
       try {
         const data = await get("api/subastas/categorias/");
-        console.log("Categorías obtenidas:", data);
-        setCategories(data.results);
+        setCategories(Array.isArray(data.results) ? data.results : []);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]); // en caso de que categories no devuelva un array con las categorías
@@ -76,7 +64,6 @@ export default function AuctionsForm() {
       fetchAuction();
     }
   }, [auctionId, get]);
-  // [auctionId, get, token]);
   
   const handleReset = () => {
     if (formRef.current) {
@@ -86,12 +73,6 @@ export default function AuctionsForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // if (!token) {
-    //   alert("Debes iniciar sesión para crear una subasta.");
-    //   router.push("/login");
-    //   return;
-    // }
 
     const formData = new FormData(e.target);
     const body = {
@@ -114,12 +95,12 @@ export default function AuctionsForm() {
       if (auctionId) {
         newAuction = await put(`api/subastas/${auctionId}/`, body);
         updateAuction(newAuction);
+        alert("¡Subasta actualizada correctamente!");
       } else {
         newAuction = await post("api/subastas/", body);
         addAuction(newAuction);
+        alert("¡Subasta creada correctamente!");
       }
-
-      alert("¡Subasta creada!");
       router.push("/myAuctions")
     } catch (error) {
       console.error("Error:", error);
