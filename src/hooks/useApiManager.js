@@ -3,7 +3,7 @@ import { useCallback } from "react";
 // export const API_URL = "http://localhost:8000/";
 export const API_URL = "https://backend-app-aesthetic-3.onrender.com/";
 
-const getHeaderWithAuth = (subdomain) => {
+const getHeaderWithAuth = (subdomain, method) => {
   const token = localStorage.getItem("accessToken");
 
   let headers = {
@@ -12,11 +12,9 @@ const getHeaderWithAuth = (subdomain) => {
 
   const publicEndpoints = ["api/subastas/", "api/subastas/categorias/"];
 
-  const isPublic =
-    (publicEndpoints.includes(subdomain) && subdomain === "api/subastas/") ||
-    subdomain === "api/subastas/categorias/";
+  const isPublicGet = method === "GET" && publicEndpoints.includes(subdomain);
 
-  if (token && !isPublic) {
+  if (token && !isPublicGet) {
     headers.Authorization = `Bearer ${token}`;
   }
 
@@ -33,7 +31,7 @@ export const useApiManager = () => {
     }
     const response = await fetch(url, {
       method: "GET",
-      headers: getHeaderWithAuth(subdomain),
+      headers: getHeaderWithAuth(subdomain, "GET"),
     });
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
@@ -57,7 +55,7 @@ export const useApiManager = () => {
     const response = await fetch(`${API_URL}${subdomain}`, {
       method: "POST",
       body: JSON.stringify(body),
-      headers: getHeaderWithAuth(subdomain),
+      headers: getHeaderWithAuth(subdomain, "POST"),
     });
     const data = await response.json();
     return data;
@@ -67,7 +65,7 @@ export const useApiManager = () => {
     const response = await fetch(`${API_URL}${subdomain}`, {
       method: "PUT",
       body: JSON.stringify(body),
-      headers: getHeaderWithAuth(subdomain),
+      headers: getHeaderWithAuth(subdomain, "PUT"),
     });
     const data = await response.json();
     return data;
@@ -77,7 +75,7 @@ export const useApiManager = () => {
     const response = await fetch(`${API_URL}${subdomain}`, {
       method: "DELETE",
       // body: JSON.stringify(body),
-      headers: getHeaderWithAuth(subdomain),
+      headers: getHeaderWithAuth(subdomain, "DELETE"),
     });
     const data = await response.json();
     return data;

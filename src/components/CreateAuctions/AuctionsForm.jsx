@@ -22,7 +22,6 @@ export default function AuctionsForm() {
   const { addAuction, updateAuction } = useAuction();
   const { get, post, put, del } = useApiManager();
   const auctionId = searchParams.get("id");
-  const userId = searchParams.get("userId");
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
@@ -56,7 +55,6 @@ export default function AuctionsForm() {
             formRef.current.rating.value = auction.rating || "";
             formRef.current.status.value = auction.status || "open";
             formRef.current.category.value = auction.category || "";
-            formRef.current.auctioneer.value = auction.auctioneer;
           }
         } catch (error) {
           console.error("Error al obtener la subasta:", error);
@@ -87,7 +85,6 @@ export default function AuctionsForm() {
       rating: formData.get("rating"),
       status: formData.get("status"),
       category: formData.get("category"),
-      auctioneer: userId,
     };
 
     // Hacemos el fetch al backend para crear la subasta
@@ -240,16 +237,6 @@ export default function AuctionsForm() {
           ))}
         </Select>
       </FormControl>
-
-      <label htmlFor="auctioneer">Auctioneer</label>
-      <TextField
-        id="auctioneer"
-        name="auctioneer"
-        label="auctioneer"
-        size="small"
-        required
-        InputLabelProps={{ shrink: auctionId ? true : undefined }}
-      />
 
       <button type="submit" className={styles.button}>{auctionId ? "Update Bid" : "Create Bid"}</button>
     </form>
