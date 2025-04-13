@@ -5,6 +5,7 @@ import BidsForm from "@/components/CreateBids/BidsForm";
 import styles from "@/components/CreateBids/styles.module.css";
 import HeaderSimple from "@/components/Header/HeaderLR";
 import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
+// import { Suspense } from "react";
 
 export default function BidsFormPage() {
   // const searchParams = useSearchParams();
@@ -17,6 +18,7 @@ export default function BidsFormPage() {
           <h1>Crea tu Puja</h1>
           <br />
           <BidsForm />
+          {/* <BidsForm /> */}
           {/* <BidsForm auctionId={auctionId} /> */}
         </section>
         <section className={styles.rightColumn}>
