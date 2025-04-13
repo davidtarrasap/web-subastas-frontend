@@ -12,7 +12,7 @@ const UserPage = () => {
   const [userData, setUserData] = useState(null);
   const [error, setError] = useState(null);
   const router = useRouter();
-  const { get } = useApiManager();
+  const { get, post } = useApiManager();
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -35,10 +35,16 @@ const UserPage = () => {
     fetchUserData();
   }, [router, get]);
 
-  const handleLogout = () => {
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
-    router.push("/login");
+  const handleLogout = async () => {
+    try {
+      await post(`api/users/log-out/`);
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      router.push("/login");
+    } catch (error) {
+      console.error("Error:", error.message);
+      setError(error.message);
+    }
   };
 
   const handleChangePassword = () => {
@@ -62,6 +68,9 @@ const UserPage = () => {
             <div className={styles.detailsContainer}>
               <button onClick={handleChangePassword} className={styles.button}>
                 Change password
+              </button>
+              <button onClick={handleLogout} className={styles.button}>
+                Log Out
               </button>
             </div>
           </div>

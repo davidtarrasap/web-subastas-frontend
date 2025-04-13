@@ -86,6 +86,20 @@ const MyBids = () => {
           alert("Hubo un problema al eliminar la puja");
         }
     };
+
+    const timeLeft = (fechaCierre) => {
+        const now = new Date();
+        const endDate = new Date(fechaCierre);
+        const diff = endDate - now;
+
+        if (diff <= 0) return "Auction closed";
+
+        const diffDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const diffHours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const diffMinutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+        return `${diffDays}d ${diffHours}h ${diffMinutes}m`;
+    };
     
     if (!token) return null;
 

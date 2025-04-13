@@ -1,15 +1,20 @@
 "use client";
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
 import HeaderSimple from "@/components/Header/HeaderLR";
 import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
+import { useApiManager } from "@/hooks/useApiManager";
+import { API_URL } from "@/hooks/useApiManager";
 
 const ChangePasswordPage = () => {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const router = useRouter();
+  const { post } = useApiManager();
 
-  const handlePasswordChange = (e) => {
+  const handlePasswordChange = async (e) => {
     e.preventDefault();
 
     if (newPassword !== confirmPassword) {
@@ -17,7 +22,21 @@ const ChangePasswordPage = () => {
       return;
     }
 
-    alert("Contraseña cambiada exitosamente.");
+    try {
+      const response = await post(`api/users/change-password/`, {
+        old_password: currentPassword,
+        new_password: newPassword,
+      });
+      if (response.success) {
+        alert("Contraseña cambiada exitosamente.");
+        router.push("/login");
+      } else {
+        alert("Error al cambiar la contraseña: " + response.message);
+      }
+    } catch (error) {
+      console.error("Error:", error.message);
+      alert("Error al cambiar la contraseña: " + error.message);
+    }
   };
 
   return (
