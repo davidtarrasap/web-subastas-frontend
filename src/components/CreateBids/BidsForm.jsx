@@ -62,7 +62,7 @@ export default function BidsForm() {
       const newBid = await post(`api/subastas/${auctionId}/pujas/`, body);
       addBid(newBid);
       alert("¡Puja creada!");
-      router.push(`/myAuctions`);
+      router.push(`/myBids`);
     } catch (error) {
       console.error("Error:", error);
       alert("Hubo un problema al crear la puja");

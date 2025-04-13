@@ -124,7 +124,7 @@ const MyBids = () => {
                     </div>
                 ))
                     ) : (
-                <p>No Auctions created.</p>
+                <p style={{ color: 'red' }}>No bids created.</p>
                 )}
             </div>
         </div>
