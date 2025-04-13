@@ -1,11 +1,14 @@
 "use client";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import BidsForm from "@/components/CreateBids/BidsForm";
 import styles from "@/components/CreateBids/styles.module.css";
 import HeaderSimple from "@/components/Header/HeaderLR";
 import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
 
 export default function BidsFormPage() {
+  const searchParams = useSearchParams();
+  const auctionId = searchParams.get("id");
   return (
     <>
       <HeaderSimple />
@@ -13,7 +16,7 @@ export default function BidsFormPage() {
         <section className={styles.leftColumn}>
           <h1>Crea tu Puja</h1>
           <br />
-          <BidsForm />
+          <BidsForm auctionId={auctionId} />
         </section>
         <section className={styles.rightColumn}>
           <VideoBackground />{" "}

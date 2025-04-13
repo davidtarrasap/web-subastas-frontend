@@ -8,7 +8,7 @@ export const AuctionsProvider = ({ children }) => {
   const [auctions, setAuctions] = useState([]);
 
   const addAuction = (newAuction) => {
-    setAuction((prevAuctions) => {
+    setAuctions((prevAuctions) => {
       if (prevAuctions.some((auction) => auction.id === newAuction.id)) {
         return prevAuctions.map((auction) =>
           auction.id === newAuction.id ? newAuction : auction
@@ -19,7 +19,7 @@ export const AuctionsProvider = ({ children }) => {
   };
 
   const updateAuction = (updatedAuction) => {
-    setAuction((prevAuctions) =>
+    setAuctions((prevAuctions) =>
       prevAuctions.map((auction) =>
         auction.id === updatedAuction.id ? updatedAuction : auction
       )
@@ -27,13 +27,13 @@ export const AuctionsProvider = ({ children }) => {
   };
 
   const deleteAuction = (id) => {
-    setAuction((prevAuctions) =>
+    setAuctions((prevAuctions) =>
       prevAuctions.filter((auction) => auction.id !== id)
     );
   };
 
   const setAuction = (newAuctions) => {
-    setAuctions(newAuctions);
+    setAuctions(Array.isArray(newAuctions) ? newAuctions : []);
   };
 
   return (
