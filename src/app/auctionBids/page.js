@@ -1,6 +1,7 @@
 "use client";
 import HeaderSimple from "@/components/Header/HeaderLR";
 import AuctionBids from "@/components/AuctionBids/AuctionBids";
+// import { Suspense } from "react";
 // import { useSearchParams } from "next/navigation";
 
 export default function UserBids() {

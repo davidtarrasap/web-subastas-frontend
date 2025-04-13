@@ -5,11 +5,12 @@ import styles from "./styles.module.css";
 import { useApiManager } from "@/hooks/useApiManager";
 import { API_URL } from "@/hooks/useApiManager";
 import { useState, useEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter }  from "next/navigation";
+// import { useSearchParams, useRouter } from "next/navigation";
 
 
 export default function SearchBar({ searchQuery, setSearchQuery }) {
-  const searchParams = useSearchParams();
+  // const searchParams = useSearchParams();
   const router = useRouter();
   const { get } = useApiManager();
   const [categories, setCategories] = useState([]);
