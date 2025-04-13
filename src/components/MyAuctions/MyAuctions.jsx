@@ -6,6 +6,9 @@ import { useAuction } from "@/context/AuctionContext"
 import { useBid } from "@/context/bidContext"
 import { useApiManager } from '@/hooks/useApiManager';
 import { API_URL } from "@/hooks/useApiManager";
+import { jwtDecode } from "jwt-decode";
+
+
 
 const MyAuctions = () => {
     const router = useRouter();
@@ -62,7 +65,16 @@ const MyAuctions = () => {
             router.push("/login");
             return;
         }
-        router.push(`/createBids?auctionId=${auctionId}`)
+        try {
+            const decoded = jwtDecode(token);
+            const userId = decoded.user_id;
+            router.push(`/createBids?auctionId=${auctionId}&userId=${userId}`)
+        } catch (error) {
+            console.error("Error al decodificar el token:", error);
+            alert("Error con el token. Por favor, vuelve a iniciar sesión.");
+            router.push("/login");
+        }
+        // router.push(`/createBids?auctionId=${auctionId}&usedId=${userId}`)
     }
 
     const handleCreateAuction = () => {
@@ -71,7 +83,16 @@ const MyAuctions = () => {
             router.push("/login");
             return;
         }
-        router.push("/createAuctions")
+        try {
+            const decoded = jwtDecode(token);
+            const userId = decoded.user_id;
+            router.push(`/createAuctions?userId=${userId}`)
+        } catch (error) {
+            console.error("Error al decodificar el token:", error);
+            alert("Error con el token. Por favor, vuelve a iniciar sesión.");
+            router.push("/login");
+        }
+        // router.push("/createAuctions")
     }
 
     const handleUpdateAuction = (id) => {

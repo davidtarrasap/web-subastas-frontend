@@ -22,6 +22,7 @@ export default function AuctionsForm() {
   const { addAuction, updateAuction } = useAuction();
   const { get, post, put, del } = useApiManager();
   const auctionId = searchParams.get("id");
+  const userId = searchParams.get("userId");
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
@@ -86,7 +87,7 @@ export default function AuctionsForm() {
       rating: formData.get("rating"),
       status: formData.get("status"),
       category: formData.get("category"),
-      auctioneer: formData.get("auctioneer"),
+      auctioneer: userId,
     };
 
     // Hacemos el fetch al backend para crear la subasta
