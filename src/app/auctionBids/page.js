@@ -1,3 +1,4 @@
+"use client";
 import HeaderSimple from "@/components/Header/HeaderLR";
 import AuctionBids from "@/components/AuctionBids/AuctionBids";
 import { useSearchParams } from "next/navigation";
