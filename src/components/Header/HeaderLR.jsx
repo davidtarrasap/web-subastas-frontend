@@ -21,7 +21,7 @@ export default function Header() {
           <div className={styles.icons}>
             <Link href="/"><FaSearch className={styles.icon}/></Link>
             <Link href="#"><FaShoppingCart className={styles.icon} /></Link>
-            <Link href="#"><FaGavel className={styles.icon} /></Link>
+            <Link href="/myAuctions"><FaGavel className={styles.icon} /></Link>
             <Link href="#"><FaBell className={styles.icon} /></Link>
           </div>
         </div>
