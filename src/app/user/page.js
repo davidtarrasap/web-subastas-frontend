@@ -29,6 +29,14 @@ const UserPage = () => {
       } catch (error) {
         console.error("Error:", error.message);
         setError(error.message);
+        if (
+          error.message.includes("Sesión inválida") ||
+          error.message.includes("401")
+        ) {
+          localStorage.removeItem("accessToken");
+          localStorage.removeItem("refreshToken");
+          router.push("/login");
+        }
       }
     };
 

@@ -5,10 +5,17 @@ import { createContext, useState, useContext } from "react";
 const AuctionsContext = createContext();
 
 export const AuctionsProvider = ({ children }) => {
-  const [auctions, setAuction] = useState([]);
+  const [auctions, setAuctions] = useState([]);
 
   const addAuction = (newAuction) => {
-    setAuction((prevAuctions) => [...prevAuctions, newAuction]);
+    setAuction((prevAuctions) => {
+      if (prevAuctions.some((auction) => auction.id === newAuction.id)) {
+        return prevAuctions.map((auction) =>
+          auction.id === newAuction.id ? newAuction : auction
+        );
+      }
+      return [...prevAuctions, newAuction];
+    });
   };
 
   const updateAuction = (updatedAuction) => {
@@ -23,6 +30,10 @@ export const AuctionsProvider = ({ children }) => {
     setAuction((prevAuctions) =>
       prevAuctions.filter((auction) => auction.id !== id)
     );
+  };
+
+  const setAuction = (newAuctions) => {
+    setAuctions(newAuctions);
   };
 
   return (

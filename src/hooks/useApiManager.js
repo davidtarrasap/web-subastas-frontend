@@ -35,7 +35,18 @@ export const useApiManager = () => {
       headers: getHeaderWithAuth(subdomain),
     });
     if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
+      const errorData = await response.json().catch(() => ({}));
+      if (response.status === 401) {
+        // Token inválido, limpiar localStorage y lanzar error
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+        throw new Error("Sesión inválida, por favor inicia sesión nuevamente.");
+      }
+      throw new Error(
+        `HTTP error! Status: ${response.status}, Detail: ${
+          errorData.detail || "Unknown error"
+        }`
+      );
     }
     const data = await response.json();
     return data;

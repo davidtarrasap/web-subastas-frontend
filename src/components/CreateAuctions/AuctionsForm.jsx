@@ -28,7 +28,7 @@ export default function AuctionsForm() {
     const fetchCategories = async () => {
       try {
         const data = await get("api/subastas/categorias/");
-        setCategories(Array.isArray(data.results) ? data.results : []);
+        setCategories(Array.isArray(data.results) ? data.results : data);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]); // en caso de que categories no devuelva un array con las categorías
