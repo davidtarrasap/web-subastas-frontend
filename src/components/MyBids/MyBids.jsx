@@ -44,7 +44,7 @@ const MyBids = () => {
         }
         router.push(`/createBids?auctionId=${auctionId}&bidId=${bidId}`);
     }
-
+    
     const handleDeleteBid = async (bidId, auctionId) => {
         if (!token) {
             alert("Debes iniciar sesión para eliminar una puja.");
@@ -52,7 +52,7 @@ const MyBids = () => {
             return;
         }
         try {
-          await del(`api/subastas/${auctionId}/pujas/${bidId}/`)
+          await del(`api/subastas/${auctionId}/pujas/${bidId}/`);
           deleteBid(bidId); // Eliminar del contexto local
           alert("Puja eliminada");
         } catch (error) {
@@ -60,6 +60,7 @@ const MyBids = () => {
           alert("Hubo un problema al eliminar la puja");
         }
     };
+    
 
     const timeLeft = (fechaCierre) => {
         const now = new Date();
@@ -84,16 +85,20 @@ const MyBids = () => {
                 {bids.length > 0 ? (
                 bids.map((bid) => (
                     <div key={bid.id} className={styles.bidItem}>
-                    {/* {bid.thumbnail && (<img src={bid.thumbnail} alt={bid.title} className={styles.bidImage} />)} */}
-                    <div className={styles.bidDetails}>
-                        <h3>{bid.bidder}</h3>
-                        <p><strong>Precio inicial:</strong> {bid.bid_price} EUR</p>
-                    </div>
-                    <div className={styles.bidActions}>
-                        <p><strong>Tiempo restante:</strong> {timeLeft(bid.closing_date)}</p>
-                        <button onClick={() => handleDeleteBid(bid.id)} className={styles.button}> Delete Bid </button>
-                        <button onClick={() => handleUpdateBid(bid.id)} className={styles.button}> Update Bid </button>
-                    </div>
+                        <div className={styles.bidDetails}>
+                            <h3>{bid.auction_title}</h3>
+                            <p><strong>Puja:</strong> {bid.bid_price} EUR</p>
+                            <p><strong>Tiempo restante:</strong> {timeLeft(bid.auction_closing_date)}</p>
+                        </div>
+                        <div className={styles.bidActions}>
+                            {/* Aseguramos pasar el auction_id para formar la URL correctamente */}
+                            <button onClick={() => handleDeleteBid(bid.id, bid.auction_id)} className={styles.button}>
+                                Delete Bid
+                            </button>
+                            <button onClick={() => handleUpdateBid(bid.id, bid.auction_id)} className={styles.button}>
+                                Update Bid
+                            </button>
+                        </div>
                     </div>
                 ))
                     ) : (
