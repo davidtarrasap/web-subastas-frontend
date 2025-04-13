@@ -13,15 +13,15 @@ export default function Header({ searchQuery, setSearchQuery }) {
   const [token, setToken] = useState(null);
   const { get } = useApiManager();
   const [categories, setCategories] = useState([]);
+
   useEffect(() => {
     const fetchCategories = async () => {
       try {
         const data = await get("api/subastas/categorias/");
-        console.log("Categorías obtenidas:", data);
-        // setCategories(
-        //   Array.isArray(data.results) ? data.results : []
-        // );
-        setCategories(data.results);
+        const categoriesList = Array.isArray(data.results)
+          ? data.results
+          : [];
+        setCategories(categoriesList);
       } catch (error) {
         console.error("Error al obtener las categorías:", error);
         setCategories([]); // en caso de que categories no devuelva un array con las categorías
@@ -29,6 +29,7 @@ export default function Header({ searchQuery, setSearchQuery }) {
     };
     fetchCategories();
   }, [get]);
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       const storedToken  = localStorage.getItem("accessToken");

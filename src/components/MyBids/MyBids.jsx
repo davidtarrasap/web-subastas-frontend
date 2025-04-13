@@ -10,7 +10,6 @@ const MyBids = () => {
     const router = useRouter();
     const { bids, setBids, deleteBid } = useBid(); 
     const { get, post, put, del } = useApiManager();
-
     const [token, setToken] = useState(null);
     useEffect(() => {
     const sessionToken = localStorage.getItem("accessToken");
@@ -25,11 +24,35 @@ const MyBids = () => {
         const fetchBids = async () => {
             if (!token) return;
             try {
-                const response = await get(`api/subastas/mis-pujas/`);
-                const userBids = Array.isArray(response) ? response : [];
+                const auctionsResponse = await get(`api/subastas/`);
+                const auctions = Array.isArray(auctionsResponse.results) ? auctionsResponse.results : [];
+                // Obtener pujas para cada subasta
+                const bidsPromises = auctions.map(async (auction) => {
+                    try {
+                        const bidsResponse = await get(`api/subastas/${auction.id}/pujas/`);
+                        const auctionBids = Array.isArray(bidsResponse) ? bidsResponse : [];
+                        // Filtrar pujas donde el bidder es el usuario autenticado
+                        return auctionBids.filter((bid) => bid.bidder === username).map(
+                            (bid) => ({...bid,
+                                auction: {
+                                    id: auction.id,
+                                    title: auction.title,
+                                    closing_date: auction.closing_date,
+                                    status: auction.status,
+                                },
+                            }));
+                    } catch (err) {
+                    console.error(`Error al obtener pujas para subasta ${auction.id}:`, err);
+                    return [];
+                    }
+                });
+        
+                // Esperar todas las solicitudes de pujas
+                const bidsArrays = await Promise.all(bidsPromises);
+                // Aplanar el array de arrays y eliminar duplicados por id
+                const userBids = Array.from(new Map(bidsArrays.flat().map((bid) => [bid.id, bid])).values());
                 setBids(userBids);
-                console.log("Pujas obtenidas:", userBids);
-    
+                console.log("Pujas del usuario:", userBids);
             } catch (error) {
                 console.error("Error al obtener las subastas:", error);
                 if (error.message.includes("401")) {
@@ -46,8 +69,7 @@ const MyBids = () => {
             router.push("/login");
             return;
         }
-        router.push(`/createBids?id=${bidId}`)
-        // router.push(`/createBids?id=${bidId}&auctionId=${auctionId}`)
+        router.push(`/createBids?auctionId=${auctionId}&bidId=${bidId}`);
     }
 
     const handleDeleteBid = async (bidId, auctionId) => {
