@@ -74,11 +74,16 @@ export const useApiManager = () => {
   const del = useCallback(async (subdomain, body) => {
     const response = await fetch(`${API_URL}${subdomain}`, {
       method: "DELETE",
-      // body: JSON.stringify(body),
       headers: getHeaderWithAuth(subdomain, "DELETE"),
     });
-    const data = await response.json();
-    return data;
+    // Si el estado es 204, no hay contenido
+    if (response.status === 204) {
+      return {};
+    }
+    // Intentamos leer el texto de la respuesta
+    const text = await response.text();
+    // Si no hay texto, retornamos un objeto vacío
+    return text ? JSON.parse(text) : {};
   }, []);
 
   return { get, post, put, del };
