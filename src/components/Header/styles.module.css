@@ -31,6 +31,21 @@
     background-color: #1c3f60;
     color: white;
 }
+.mainHeader button{
+    background: #ffcc00;
+    color:#001a40;
+    border: none;
+    padding: 10px 15px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: transform 0.3s ease;
+    margin-left: 5px;
+}
+.mainHeader button:hover{
+    background: #ffae00;
+}
 .SimpleHeader {
     display: flex;
     align-items: center;

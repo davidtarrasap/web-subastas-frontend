@@ -12,7 +12,7 @@ import TextField from '@mui/material/TextField';
 const login = async (user, pass) => {
   try {
     const response = await fetch(
-      "https://das-p2-backend.onrender.com/api/users/login/",
+      "https://backend-app-aesthetic-3.onrender.com/api/token/",
       {
         method: "POST",
         body: JSON.stringify({
@@ -21,64 +21,62 @@ const login = async (user, pass) => {
         }),
         headers: {
           "Content-Type": "application/json",
-          // Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
         },
       }
     );
+
+    const data = await response.json();
     
     if (!response.ok) {
-      // throw new Error("Error en la autenticación");
-      const errorMessage = await response.text(); // Captura el mensaje de error del backend
-      throw new Error(errorMessage || "Error en la autenticación");
+      const errorMessage = data.detail || data.non_field_errors?.[0] || "Error en la autenticación";
+      throw new Error(errorMessage);
     }
 
-    const tokenData = await response.json();
-    sessionStorage.setItem("accessToken", tokenData.access);
-    sessionStorage.setItem("refreshToken", tokenData.refresh);
-
-    return tokenData;
+    localStorage.setItem("accessToken", data.access);
+    localStorage.setItem("refreshToken", data.refresh);
+    return data;
   } catch (error) {
     console.error("Error en la autenticación:", error.message);
-    return null;
+    throw error;
   }
 };
-
-
 
 export default function FormLogin() {
   const router = useRouter();
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const token = sessionStorage.getItem("accessToken");
-    if (token) {
-      router.push("/user"); // Si el usuario ya está autenticado, redirigirlo
-    }
-  }, []);
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
-    const data = new FormData(e.currentTarget);
-    const user = data.get("user");
-    const passwd = data.get("passwd");
+    try {
+      const data = new FormData(e.currentTarget);
+      const user = data.get("user");
+      const passwd = data.get("passwd");
 
-    const result = await login(user, passwd);
+      if (!user || !passwd) {
+        setError("Por favor, completa todos los campos");
+        return;
+      }
 
-    if (result) {
-      console.log("Inicio de sesión exitoso");
-      router.push("/user");
-    } else {
-      setError("Usuario o contraseña incorrectos");
-    }
+      const result = await login(user, passwd);
+
+      if (result) {
+        console.log("Inicio de sesión exitoso");
+        // localStorage.setItem("accessToken", data.access);
+        // localStorage.setItem("refreshToken", data.refresh);
+        router.push("/user");
+      } 
+    } catch (error) {
+        setError(error.message ||"Usuario o contraseña incorrectos");
+      }
   };
 
   return (
     <form onSubmit={handleSubmit} className={styles.form}>
 
       <label htmlFor="user">Usuario</label>
-      <TextField id="user" type="text"  name="user" label="Required" placeholder="Introduce tu usuario" required/>
+      <TextField id="user" type="text"  name="user" label="Usuario" placeholder="Introduce tu usuario" required/>
       
       <label htmlFor="passwd">Password</label>
       <TextField id="passwd" type="password"  name="passwd" label="Password" autoComplete="current-password" placeholder="Introduce tu contraseña" required/>
