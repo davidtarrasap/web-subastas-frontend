@@ -7,6 +7,7 @@ import styles from "./styles.module.css";
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
+import Link from "next/link";
 
 
 const login = async (user, pass) => {
@@ -82,6 +83,10 @@ export default function FormLogin() {
       <TextField id="passwd" type="password"  name="passwd" label="Password" autoComplete="current-password" placeholder="Introduce tu contraseña" required/>
 
       <button type="submit" className={styles.button}>LogIn</button>
+
+      <p>
+        No tienes cuenta? <Link href="/register">Regístrate</Link>
+      </p>
     </form>
   );
 }
