@@ -1,6 +1,6 @@
 "use client";
 import HeaderSimple from "@/components/Header/HeaderLR";
-import AuctionBids from "@/components/AuctionBids/AuctionBids";
+import AuctionBids from "@/app/auctionBids/partials/AuctionBids/AuctionBids";
 // import { Suspense } from "react";
 // import { useSearchParams } from "next/navigation";
 

@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import FormLogin from "@/components/Login/Login";
-import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
-import styles from "@/components/Login/styles.module.css";
+import FormLogin from "@/app/login/partials/Login/Login";
+import VideoBackground from "@/app/login/partials/Login/partials/VideoBackground/VideoBackGround";
+import styles from "@/app/login/partials/Login/styles.module.css";
 import HeaderSimple from "@/components/Header/HeaderLR";
 
 export default function LoginPage() {
@@ -13,6 +13,10 @@ export default function LoginPage() {
         <section className={styles.leftColumn}>
           <h1>Iniciar Sesión</h1>
           <FormLogin />
+
+          <p>
+            No tienes cuenta? <Link href="/register">Regístrate</Link>
+          </p>
         </section>
         <section className={styles.rightColumn}>
           <VideoBackground />{" "}

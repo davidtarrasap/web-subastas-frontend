@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { useApiManager } from "@/hooks/useApiManager";
 import HeaderSimple from "@/components/Header/HeaderLR";
-import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
+import VideoBackground from "@/app/login/partials/Login/partials/VideoBackground/VideoBackGround";
 
 const ChangePasswordPage = () => {
   const [currentPassword, setCurrentPassword] = useState("");

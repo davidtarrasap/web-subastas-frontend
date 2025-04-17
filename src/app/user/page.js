@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import HeaderSimple from "@/components/Header/HeaderLR";
-import UserDetails from "@/components/DetailsUser/UserDetails";
+import UserDetails from "@/app/user/partials/DetailsUser/UserDetails";
 import { useApiManager } from "@/hooks/useApiManager";
 import { API_URL } from "@/hooks/useApiManager";
 import styles from "./page.module.css";

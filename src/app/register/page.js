@@ -1,10 +1,10 @@
 "use client";
 // usar FormData y subscribirme al evento submit
 import { useRouter } from "next/navigation";
-import styles from "@/components/Register/styles.module.css";
+import styles from "@/app/register/partials/Register/styles.module.css";
 import HeaderSimple from "@/components/Header/HeaderLR";
-import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
-import RegisterForm from "@/components/Register/Register";
+import VideoBackground from "@/app/login/partials/Login/partials/VideoBackground/VideoBackGround";
+import RegisterForm from "@/app/register/partials/Register/Register";
 
 export default function FormRegister() {
   const router = useRouter(); // Hook que permite redirigir al usuario

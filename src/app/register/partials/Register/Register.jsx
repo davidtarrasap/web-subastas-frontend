@@ -2,7 +2,7 @@
 // usar FormData y subscribirme al evento submit
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import styles from "@/components/Register/styles.module.css";
+import styles from "@/app/register/partials/Register/styles.module.css";
 import TextField from '@mui/material/TextField';
 
 
