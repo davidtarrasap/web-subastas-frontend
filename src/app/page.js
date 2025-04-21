@@ -57,16 +57,17 @@ export default function HomePage() {
               auctions.map((auction) => (
                 <Link
                   key={auction.id}
-                  href={`/productos/${auction.id}`}
+                  href={`/resultDetails?id=${String(auction.id)}`}
                   className={styles.articleCard}
                 >
                   <div className={styles.imageContainer}>
-                    <Image
-                      src={`/${auction.title.toLowerCase()}.png`}
-                      alt={auction.title}
-                      width={200}
-                      height={200}
-                    />
+                    {auction.thumbnail && (
+                      <img
+                        src={auction.thumbnail}
+                        alt={auction.title}
+                        className={styles.bidImage}
+                      />
+                    )}
                   </div>
                   <p className={styles.articleTitle}>{auction.title}</p>
                   <p className={styles.articlePrice}>
