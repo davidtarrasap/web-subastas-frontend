@@ -238,7 +238,7 @@ export default function AuctionsForm() {
         </Select>
       </FormControl>
 
-      <button type="submit" className={styles.button}>{auctionId ? "Update Bid" : "Create Bid"}</button>
+      <button type="submit" className={styles.button}>{auctionId ? "Update Auction" : "Create Auction"}</button>
     </form>
   );
 }

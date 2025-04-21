@@ -32,7 +32,7 @@ const MyAuctions = () => {
         if (token) {
             const fetchAuctions = async () => {
                 try {
-                    const data = await get(`api/subastas/?page=${currentPage}&limit=${auctionsPerPage}/`);
+                    const data = await get(`subastas/users/?page=${currentPage}&page_size=${auctionsPerPage}`);
                     const auctionsArray = Array.isArray(data.results) ? data.results : [];
                     setAuction(auctionsArray);
                     setTotalPages(
