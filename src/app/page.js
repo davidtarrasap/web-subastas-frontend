@@ -84,8 +84,14 @@ export default function HomePage() {
         <nav className={styles.menuCategories}>
           {categories.length > 0 ? (
             categories.map((categorie, index) => (
-              <div key={index} className={styles.categoryItem}>
+              //<div key={index} className={styles.categoryItem}>
+              <Link
+                key={index}
+                href={`/search?category=${categorie.name.toLowerCase()}`}
+                className={styles.categoryItem}
+              >
                 <Image
+                  key={index}
                   src={`/${categorie.name.toLowerCase()}.png`}
                   alt={categorie.name}
                   width={120}
@@ -93,7 +99,8 @@ export default function HomePage() {
                   className={styles.roundImage}
                 />
                 <p className={styles.categoryName}>{categorie.name}</p>
-              </div>
+              </Link>
+              //</div>
             ))
           ) : (
             <p>No hay categorias disponibles</p>
