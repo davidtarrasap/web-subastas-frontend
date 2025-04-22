@@ -65,6 +65,15 @@ export default function AuctionDetails({auction}) {
                 >
                 Ver Pujas
                 </Button>
+
+                <Button
+                variant="contained"
+                color="primary"
+                className={styles.bidButton}
+                >
+                Poner Comentario    
+                </Button>
+
             </div>
             <div className={styles.imageSection}>
                 {auction.thumbnail && (
