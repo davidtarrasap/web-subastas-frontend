@@ -6,12 +6,14 @@ import styles from "./styles.module.css";
 import * as React from 'react';
 import TextField from '@mui/material/TextField';
 import { useApiManager } from "@/hooks/useApiManager"; 
+import { useComment } from "@/context/commentContext";
+
 
 export default function CommentForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const formRef = useRef(null);
-  const { addComment, updateComment } = useComment();
+  const {addComment, updateComment } = useComment();     
   const { get, post, put, del } = useApiManager();
   
   const auctionId = searchParams.get("auctionId") || searchParams.get("id");
@@ -23,7 +25,7 @@ export default function CommentForm() {
         try {
           const commentData = await get(`api/subastas/${auctionId}/comment/${commentId}/`);
           if (formRef.current && commentData) {
-            formRef.current.comment_text.value = commentData.comment_text;
+            formRef.current.text.value = commentData.text;
           }
         } catch (error) {
           console.error("Error al obtener la puja para edición:", error);
@@ -46,8 +48,8 @@ export default function CommentForm() {
     const body = {
       //comment_text: parseFloat(formData.get("comment_text")),
       title:   formData.get("title"),
-      comment: formData.get("comment"),
-      auction: auctionId, // Este campo lo usa el backend para asociar la puja a la subasta
+      text: formData.get("text"),
+      //auction: auctionId, // Este campo lo usa el backend para asociar la puja a la subasta
     };
 
     try {
@@ -85,10 +87,10 @@ export default function CommentForm() {
         InputLabelProps={{ shrink: auctionId ? true : undefined }}
       />
 
-      <label htmlFor="comment">Texto comentario</label>
+      <label htmlFor="text">Texto comentario</label>
       <TextField
-        id="comment"
-        name="comment"
+        id="text"
+        name="text"
         label="Texto comentario"
         size="big"
         multiline

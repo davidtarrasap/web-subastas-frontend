@@ -15,7 +15,7 @@ export default function CommentsFormPage() {
       <HeaderSimple />
       <section className={styles.mainLogin}>
         <section className={styles.leftColumn}>
-          <h1>Crea tu Puja</h1>
+          <h1>Pon tu comentario</h1>
           <br />
           <CommentForm />
           {/* <BidsForm /> */}

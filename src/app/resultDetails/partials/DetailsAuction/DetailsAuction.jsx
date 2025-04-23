@@ -6,11 +6,15 @@ import { useState } from "react";
 //import { Typography } from "@mui/material";
 import styles from "./styles.module.css";
 import { Button, Typography } from "@mui/material";
+import { useComment } from "@/context/commentContext";
+import { useApiManager } from "@/hooks/useApiManager";
+import CommentsList from "@/app/resultDetails/partials/CommentsList/CommentsList"; 
 
 
 export default function AuctionDetails({auction}) {
     console.log(auction)
     const router = useRouter();
+    //const {comments, addComment, updateComment, deleteComment } = useComment();
 
     const handlePlaceBid = () => {
         router.push(`/createBids?id=${auction.id}`);
@@ -18,6 +22,10 @@ export default function AuctionDetails({auction}) {
     
     const handleViewBids = () => {
         router.push(`/auctionBids?id=${auction.id}`);
+    }
+
+    const handlePlaceComment = () => {
+        router.push(`/createComment?id=${auction.id}`);
     }
 
     const timeLeft = (fechaCierre) => {
@@ -33,6 +41,8 @@ export default function AuctionDetails({auction}) {
 
         return `${diffDays}d ${diffHours}h ${diffMinutes}m`;
     };
+
+
 
     return (
         <div className={styles.container}>
@@ -70,9 +80,13 @@ export default function AuctionDetails({auction}) {
                 variant="contained"
                 color="primary"
                 className={styles.bidButton}
+                onClick={handlePlaceComment}
                 >
                 Poner Comentario    
                 </Button>
+
+                <Typography variant="h6">Comentarios:</Typography>
+                <CommentsList auctionId={auction.id} />
 
             </div>
             <div className={styles.imageSection}>
