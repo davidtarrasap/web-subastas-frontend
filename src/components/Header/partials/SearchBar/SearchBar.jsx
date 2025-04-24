@@ -121,7 +121,7 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
             value={status}
             onChange={(e) => setStatus(e.target.value)}
           >
-            <option value="">Todos</option>
+            <option value="">Estado</option>
             <option value="open">Activa</option>
             <option value="closed">Cerrada</option>
           </select>
