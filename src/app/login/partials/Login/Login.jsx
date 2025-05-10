@@ -13,7 +13,8 @@ import Link from "next/link";
 const login = async (user, pass) => {
   try {
     const response = await fetch(
-      "https://backend-app-aesthetic-4.onrender.com/api/token/",
+      // "https://backend-app-aesthetic-4.onrender.com/api/token/",
+      "http://localhost:8000/api/token/",
       {
         method: "POST",
         body: JSON.stringify({
@@ -32,7 +33,6 @@ const login = async (user, pass) => {
       const errorMessage = data.detail || data.non_field_errors?.[0] || "Error en la autenticación";
       throw new Error(errorMessage);
     }
-
     localStorage.setItem("accessToken", data.access);
     localStorage.setItem("refreshToken", data.refresh);
     return data;
@@ -64,8 +64,6 @@ export default function FormLogin() {
 
       if (result) {
         console.log("Inicio de sesión exitoso");
-        // localStorage.setItem("accessToken", data.access);
-        // localStorage.setItem("refreshToken", data.refresh);
         router.push("/user");
       } 
     } catch (error) {

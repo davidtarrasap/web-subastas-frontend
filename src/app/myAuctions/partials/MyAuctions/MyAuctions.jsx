@@ -8,8 +8,6 @@ import { useApiManager } from '@/hooks/useApiManager';
 import { API_URL } from "@/hooks/useApiManager";
 import { jwtDecode } from "jwt-decode";
 
-
-
 const MyAuctions = () => {
     const router = useRouter();
     const { auctions, setAuction, deleteAuction } = useAuction(); 
@@ -44,7 +42,6 @@ const MyAuctions = () => {
             };
             fetchAuctions();
         }
-        
     }, []);
 
     const handleNextPage = () => {

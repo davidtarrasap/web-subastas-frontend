@@ -45,7 +45,7 @@ export default function CommentsList({ auctionId }) {
         try {
         await del(`api/subastas/${auctionId}/comment/${commentId}/`)
         deleteComment(commentId); // Eliminar del contexto local
-        alert("Comentario eliminada");
+        alert("Comentario eliminado.");
         } catch (error) {
         console.error("Error:", error);
         alert("Hubo un problema al eliminar el comentario");
