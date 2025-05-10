@@ -45,7 +45,7 @@ const MyAuctions = () => {
             fetchAuctions();
         }
         
-    }, [get, setAuction, token, currentPage]);
+    }, []);
 
     const handleNextPage = () => {
         if (currentPage < totalPages) {
