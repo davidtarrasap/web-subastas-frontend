@@ -18,11 +18,11 @@ const MyAuctions = () => {
     const auctionsPerPage = 5;
 
     useEffect(() => {
-    const sessionToken = localStorage.getItem("accessToken");
-    setToken(sessionToken);
-    if (!sessionToken) {
-        router.push("/login");
-    }
+        const sessionToken = localStorage.getItem("accessToken");
+        setToken(sessionToken);
+        if (!sessionToken) {
+            router.push("/login");
+        }
     }, [router]);
 
     // Obtener las subastas del backend al montar el componente
@@ -42,7 +42,7 @@ const MyAuctions = () => {
             };
             fetchAuctions();
         }
-    }, []);
+    }, [token, currentPage]);
 
     const handleNextPage = () => {
         if (currentPage < totalPages) {
