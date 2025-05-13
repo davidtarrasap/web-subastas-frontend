@@ -140,7 +140,7 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
             type="number"
             placeholder="Rating mínimo"
             className={styles.priceInput}
-            value={minPrice}
+            value={minRating}
             onChange={(e) => setMinRating(e.target.value)}
             onKeyDown={handleKeyPress}
           />
@@ -148,7 +148,7 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
             type="number"
             placeholder="Rating máximo"
             className={styles.priceInput}
-            value={maxPrice}
+            value={maxRating}
             onChange={(e) => setMaxRating(e.target.value)}
             onKeyDown={handleKeyPress}
           />

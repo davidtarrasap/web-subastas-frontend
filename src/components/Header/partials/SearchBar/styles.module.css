@@ -5,7 +5,7 @@
     flex-direction: row;
     justify-content: center; /* Centrar la barra */
     align-items: center;
-    gap: 15px; 
+    /*gap: 1%; */
     color: #001a40;
     position: relative; /* Permite que las sugerencias se mantengan dentro */
 }
@@ -31,10 +31,10 @@
     background: white;
     display: flex;
     align-items: center;
-    border-radius: 30px; 
-    width: 65%; 
+    border-radius: 30px;
+    width: 75%; 
     position: relative; 
-    margin-left: 15%;
+    margin-left: 10%;
 }
 
 
