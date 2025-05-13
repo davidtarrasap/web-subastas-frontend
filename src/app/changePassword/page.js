@@ -40,7 +40,7 @@ const ChangePasswordPage = () => {
 
     try {
       const response = await fetch(
-        "https://backend-app-aesthetic-4.onrender.com/api/users/change-password/",
+        "https://backend-app-aesthetic-5.onrender.com/api/users/change-password/",
         {
           method: "POST",
           headers: {
