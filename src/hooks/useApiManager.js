@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 
-export const API_URL = "http://localhost:8000/";
-// export const API_URL = "https://backend-app-aesthetic-5.onrender.com/";
+// export const API_URL = "http://localhost:8000/";
+export const API_URL = "https://backend-app-aesthetic-5.onrender.com/";
 
 const getHeaderWithAuth = (subdomain, method) => {
   const token = localStorage.getItem("accessToken");

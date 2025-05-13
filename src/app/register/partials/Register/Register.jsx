@@ -64,8 +64,8 @@ export default function RegisterForm() {
     };
   
     try {
-      // const response = await fetch ("https://backend-app-aesthetic-5.onrender.com/api/users/register/", {
-      const response = await fetch ("https://localhost:8000/api/users/register/", {
+      const response = await fetch ("https://backend-app-aesthetic-5.onrender.com/api/users/register/", {
+      // const response = await fetch ("https://localhost:8000/api/users/register/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
