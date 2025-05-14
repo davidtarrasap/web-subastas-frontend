@@ -52,7 +52,7 @@ export default function AuctionsForm() {
             formRef.current.stock.value = auction.stock;
             formRef.current.brand.value = auction.brand;
             formRef.current.thumbnail.value = auction.thumbnail || "";
-            formRef.current.rating.value = auction.rating || "";
+            // formRef.current.rating.value = auction.rating || "1";
             formRef.current.status.value = auction.status || "open";
             formRef.current.category.value = auction.category || "";
           }
@@ -82,7 +82,7 @@ export default function AuctionsForm() {
       stock: formData.get("stock"),
       brand: formData.get("brand"),
       thumbnail: formData.get("thumbnail"),
-      rating: formData.get("rating"),
+      // rating: formData.get("rating"),
       status: formData.get("status"),
       category: formData.get("category"),
     };
@@ -188,7 +188,7 @@ export default function AuctionsForm() {
         InputLabelProps={{ shrink: auctionId ? true : undefined }}
       />
 
-      <label htmlFor="rating">Calificación (0-5)</label>
+      {/* <label htmlFor="rating">Calificación (0-5)</label>
       <TextField
         id="rating"
         name="rating"
@@ -199,7 +199,7 @@ export default function AuctionsForm() {
         max = "5"
         required
         InputLabelProps={{ shrink: auctionId ? true : undefined }}
-      />
+      /> */}
 
       <label htmlFor="status">Estado</label>
       <FormControl size="small" required>
@@ -238,7 +238,7 @@ export default function AuctionsForm() {
         </Select>
       </FormControl>
 
-      <button type="submit" className={styles.button}>{auctionId ? "Update Bid" : "Create Bid"}</button>
+      <button type="submit" className={styles.button}>{auctionId ? "Update Auction" : "Create Auction"}</button>
     </form>
   );
 }

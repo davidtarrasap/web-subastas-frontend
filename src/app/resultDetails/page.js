@@ -1,7 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import AuctionDetails from "@/components/DetailsAuction/DetailsAuction";
+import AuctionDetails from "@/app/resultDetails/partials/DetailsAuction/DetailsAuction";
+import CommentsList from "@/app/resultDetails/partials/CommentsList/CommentsList";
 import Header from "@/components/Header/Header"; // Importa tu Header
 import { useState, useEffect } from "react";
 import { useApiManager } from "@/hooks/useApiManager";

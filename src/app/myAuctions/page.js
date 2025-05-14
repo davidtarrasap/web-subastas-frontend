@@ -1,5 +1,5 @@
 import HeaderSimple from "@/components/Header/HeaderLR";
-import MyAuctions from "@/components/MyAuctions/MyAuctions";
+import MyAuctions from "@/app/myAuctions/partials/MyAuctions/MyAuctions";
 
 export default function UserBids() {
   return (

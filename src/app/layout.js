@@ -2,6 +2,7 @@ import "./globals.css";
 import Footer from "@/components/Footer/Footer";
 import { AuctionsProvider } from "@/context/AuctionContext";
 import { BidsProvider } from "@/context/bidContext";
+import { CommentsProvider } from "@/context/commentContext";
 
 export default function RootLayout({ children }) {
   return (
@@ -9,8 +10,10 @@ export default function RootLayout({ children }) {
       <body className="body">
         <AuctionsProvider>
           <BidsProvider>
-            <main>{children}</main>
-            <Footer />
+            <CommentsProvider>
+              <main>{children}</main>
+              <Footer />
+            </CommentsProvider>
           </BidsProvider>
         </AuctionsProvider>
       </body>

@@ -2,7 +2,7 @@
 // usar FormData y subscribirme al evento submit
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import styles from "@/components/Register/styles.module.css";
+import styles from "@/app/register/partials/Register/styles.module.css";
 import TextField from '@mui/material/TextField';
 
 
@@ -64,7 +64,8 @@ export default function RegisterForm() {
     };
   
     try {
-      const response = await fetch ("https://backend-app-aesthetic-3.onrender.com/api/users/register/", {
+      const response = await fetch ("https://backend-app-aesthetic-5.onrender.com/api/users/register/", {
+      // const response = await fetch ("https://localhost:8000/api/users/register/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
