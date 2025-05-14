@@ -11,21 +11,26 @@ const MyBids = () => {
     const { bids, setBids, deleteBid } = useBid(); 
     const { get, post, put, del } = useApiManager();
     const [token, setToken] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const bidsPerPage = 5;
+
     useEffect(() => {
-    const sessionToken = localStorage.getItem("accessToken");
-    setToken(sessionToken);
-    if (!sessionToken) {
-        router.push("/login");
-    }
+        const sessionToken = localStorage.getItem("accessToken");
+        setToken(sessionToken);
+        if (!sessionToken) {
+            router.push("/login");
+        }
     }, [router]);
     
     useEffect(() => {
         const fetchBids = async () => {
           if (!token) return;
           try {
-            const data = await get("api/subastas/mis-pujas/");
+            const data = await get(`api/subastas/mis-pujas/?page=${currentPage}&page_size=${bidsPerPage}`);
             const userBids = Array.isArray(data.results) ? data.results : [];
             setBids(userBids);
+            setTotalPages(data.count ? Math.ceil(data.count / bidsPerPage) : 1)
           } catch (error) {
             console.error("Error al obtener las pujas:", error);
             if (error.message.includes("401")) {
@@ -34,7 +39,19 @@ const MyBids = () => {
           }
         };
         fetchBids();
-      }, [get, setBids, token])
+      }, [get, setBids, token, currentPage])
+
+    const handleNextPage = () => {
+        if (currentPage < totalPages) {
+            setCurrentPage(currentPage + 1);
+        }
+    }
+
+    const handlePrevPage = () => {
+        if (currentPage > 1) {
+            setCurrentPage(currentPage - 1);
+        }
+    }
 
     const handleUpdateBid = (bidId, auctionId) => {
         if (!token) {
@@ -104,6 +121,11 @@ const MyBids = () => {
                     ) : (
                 <p style={{ color: 'red' }}>No bids created.</p>
                 )}
+            </div>
+            <div className={styles.pagination}>
+                <button onClick={handlePrevPage} disabled={currentPage === 1} className={styles.button}>Previous Page</button>
+                <span>Page {currentPage} of {totalPages}</span>
+                <button onClick={handleNextPage} disabled={currentPage === totalPages} className={styles.button}>Next Page</button>
             </div>
         </div>
     );
