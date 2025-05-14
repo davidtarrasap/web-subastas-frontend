@@ -15,7 +15,9 @@ export default function BidsForm() {
   const { addBid, updateBid } = useBid();
   const { get, post, put, del } = useApiManager();
   
-  const auctionId = searchParams.get("auctionId") || searchParams.get("id");
+  const auctionId = searchParams.get("id");
+  
+  // const auctionId = searchParams.get("auctionId") || searchParams.get("id");
   const bidId = searchParams.get("bidId");
 
   useEffect(() => {
