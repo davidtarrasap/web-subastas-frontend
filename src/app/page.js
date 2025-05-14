@@ -62,9 +62,11 @@ export default function HomePage() {
                 >
                   <div className={styles.imageContainer}>
                     {auction.thumbnail && (
-                      <img
+                      <Image
                         src={auction.thumbnail}
                         alt={auction.title}
+                        width={120}
+                        height={120}
                         className={styles.bidImage}
                       />
                     )}
