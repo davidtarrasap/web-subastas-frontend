@@ -71,7 +71,7 @@ export default function HomePage() {
                   </div>
                   <p className={styles.articleTitle}>{auction.title}</p>
                   <p className={styles.articlePrice}>
-                    Última oferta: {auction.price}
+                    Puja más alta: {auction.highest_bid}$
                   </p>
                 </Link>
               ))
