@@ -17,6 +17,9 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [maxPrice, setMaxPrice] = useState("");
   const [minPrice, setMinPrice] = useState("");
+  const [status, setStatus] = useState("");
+  const [minRating, setMinRating] = useState("");
+  const [maxRating, setMaxRating] = useState("");
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -49,6 +52,21 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
       alert("El precio máximo debe ser mayor que el precio mínimo");
       return;
     }
+
+    if (minRating && (Number(minRating) < 1 || Number(minRating) > 5)) {
+      alert("La rating mínimo debe estar entre 1 y 5");
+      return;
+    }
+
+    if (maxRating && (Number(maxRating) < 1 || Number(maxRating) > 5)) {
+      alert("La rating máximo debe estar entre 1 y 5");
+      return;
+    }
+
+    if (minRating && maxRating && Number(maxRating) < Number(minRating)) {
+      alert("El rating máximo debe ser mayor que el rating mínimo");
+      return;
+    }
     
     const trimQuery = searchQuery.trim();
     setSearchQuery(trimQuery);
@@ -66,7 +84,16 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
     if (maxPrice) {
       params.append("precioMax", maxPrice);
     }
-
+    if (status) {
+      params.append("status", status);
+    }
+    if (minRating) {
+      params.append("ratingMin", minRating)
+    }
+    if (maxRating) {
+      params.append("ratingMax", maxRating)
+    }
+    
     if (params.toString()) {
       router.push(`/search?${params.toString()}`);
     }
@@ -109,6 +136,34 @@ export default function SearchBar({ searchQuery, setSearchQuery }) {
             onChange={(e) => setMaxPrice(e.target.value)}
             onKeyDown={handleKeyPress}
           />
+          <input
+            type="number"
+            placeholder="Rating mínimo"
+            className={styles.priceInput}
+            value={minRating}
+            onChange={(e) => setMinRating(e.target.value)}
+            onKeyDown={handleKeyPress}
+          />
+          <input
+            type="number"
+            placeholder="Rating máximo"
+            className={styles.priceInput}
+            value={maxRating}
+            onChange={(e) => setMaxRating(e.target.value)}
+            onKeyDown={handleKeyPress}
+          />
+          <select
+            type="text"
+            placeholder="Estado"
+            className={styles.priceInput}
+            value={status}
+            onKeyDown={handleKeyPress}
+            onChange={(e) => setStatus(e.target.value)}
+          >
+            <option value="">Estado</option>
+            <option value="open">Activa</option>
+            <option value="closed">Cerrada</option>
+          </select>
         </div>
         <select className={styles.categorySelect} value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
           <option value="all">Todas las categorías</option>

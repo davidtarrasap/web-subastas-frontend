@@ -57,20 +57,21 @@ export default function HomePage() {
               auctions.map((auction) => (
                 <Link
                   key={auction.id}
-                  href={`/productos/${auction.id}`}
+                  href={`/resultDetails?id=${String(auction.id)}`}
                   className={styles.articleCard}
                 >
                   <div className={styles.imageContainer}>
-                    <Image
-                      src={`/${auction.title.toLowerCase()}.png`}
-                      alt={auction.title}
-                      width={200}
-                      height={200}
-                    />
+                    {auction.thumbnail && (
+                      <img
+                        src={auction.thumbnail}
+                        alt={auction.title}
+                        className={styles.bidImage}
+                      />
+                    )}
                   </div>
                   <p className={styles.articleTitle}>{auction.title}</p>
                   <p className={styles.articlePrice}>
-                    Última oferta: {auction.price}
+                    Puja más alta: {auction.highest_bid}$
                   </p>
                 </Link>
               ))
@@ -83,8 +84,14 @@ export default function HomePage() {
         <nav className={styles.menuCategories}>
           {categories.length > 0 ? (
             categories.map((categorie, index) => (
-              <div key={index} className={styles.categoryItem}>
+              //<div key={index} className={styles.categoryItem}>
+              <Link
+                key={index}
+                href={`/search?category=${categorie.name.toLowerCase()}`}
+                className={styles.categoryItem}
+              >
                 <Image
+                  key={index}
                   src={`/${categorie.name.toLowerCase()}.png`}
                   alt={categorie.name}
                   width={120}
@@ -92,7 +99,8 @@ export default function HomePage() {
                   className={styles.roundImage}
                 />
                 <p className={styles.categoryName}>{categorie.name}</p>
-              </div>
+              </Link>
+              //</div>
             ))
           ) : (
             <p>No hay categorias disponibles</p>

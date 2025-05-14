@@ -88,7 +88,7 @@ export default function Header({ searchQuery, setSearchQuery }) {
       {/* Menú de categorías */}
       <nav className={styles.menuCategories}>
         {categories.map((category, index) => (
-          <Link key={index} href={`/categorias/${category.name.toLowerCase()}`}>
+          <Link key={index} href={`/search?category=${category.name.toLowerCase()}`}>
             {category.name}
           </Link>
         ))}

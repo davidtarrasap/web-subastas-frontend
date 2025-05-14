@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 // import AuctionsForm from "@/components/CreateAuctions/AuctionsForm";
-import MyAuctions from "@/components/CreateAuctions/AuctionsForm";
-import styles from "@/components/CreateBids/styles.module.css";
+import MyAuctions from "@/app/createAuctions/partials/CreateAuctions/AuctionsForm";
+import styles from "@/app/createAuctions/partials/CreateAuctions/styles.module.css";
 import HeaderSimple from "@/components/Header/HeaderLR";
-import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
+import VideoBackground from "@/app/login/partials/Login/partials/VideoBackground/VideoBackGround";
 
 export default function AuctionsFormPage() {
   return (

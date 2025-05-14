@@ -8,8 +8,6 @@ import { useApiManager } from '@/hooks/useApiManager';
 import { API_URL } from "@/hooks/useApiManager";
 import { jwtDecode } from "jwt-decode";
 
-
-
 const MyAuctions = () => {
     const router = useRouter();
     const { auctions, setAuction, deleteAuction } = useAuction(); 
@@ -20,11 +18,11 @@ const MyAuctions = () => {
     const auctionsPerPage = 5;
 
     useEffect(() => {
-    const sessionToken = localStorage.getItem("accessToken");
-    setToken(sessionToken);
-    if (!sessionToken) {
-        router.push("/login");
-    }
+        const sessionToken = localStorage.getItem("accessToken");
+        setToken(sessionToken);
+        if (!sessionToken) {
+            router.push("/login");
+        }
     }, [router]);
 
     // Obtener las subastas del backend al montar el componente
@@ -32,7 +30,7 @@ const MyAuctions = () => {
         if (token) {
             const fetchAuctions = async () => {
                 try {
-                    const data = await get(`api/subastas/?page=${currentPage}&limit=${auctionsPerPage}/`);
+                    const data = await get(`api/subastas/users/?page=${currentPage}&page_size=${auctionsPerPage}`);
                     const auctionsArray = Array.isArray(data.results) ? data.results : [];
                     setAuction(auctionsArray);
                     setTotalPages(
@@ -44,8 +42,7 @@ const MyAuctions = () => {
             };
             fetchAuctions();
         }
-        
-    }, [get, setAuction, token, currentPage]);
+    }, [token, currentPage]);
 
     const handleNextPage = () => {
         if (currentPage < totalPages) {

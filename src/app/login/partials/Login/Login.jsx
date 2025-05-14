@@ -7,12 +7,14 @@ import styles from "./styles.module.css";
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
+import Link from "next/link";
 
 
 const login = async (user, pass) => {
   try {
     const response = await fetch(
-      "https://backend-app-aesthetic-3.onrender.com/api/token/",
+      "https://backend-app-aesthetic-5.onrender.com/api/token/",
+      //"http://localhost:8000/api/token/",
       {
         method: "POST",
         body: JSON.stringify({
@@ -31,7 +33,6 @@ const login = async (user, pass) => {
       const errorMessage = data.detail || data.non_field_errors?.[0] || "Error en la autenticación";
       throw new Error(errorMessage);
     }
-
     localStorage.setItem("accessToken", data.access);
     localStorage.setItem("refreshToken", data.refresh);
     return data;
@@ -63,8 +64,6 @@ export default function FormLogin() {
 
       if (result) {
         console.log("Inicio de sesión exitoso");
-        // localStorage.setItem("accessToken", data.access);
-        // localStorage.setItem("refreshToken", data.refresh);
         router.push("/user");
       } 
     } catch (error) {
@@ -82,6 +81,10 @@ export default function FormLogin() {
       <TextField id="passwd" type="password"  name="passwd" label="Password" autoComplete="current-password" placeholder="Introduce tu contraseña" required/>
 
       <button type="submit" className={styles.button}>LogIn</button>
+
+      <p>
+        No tienes cuenta? <Link href="/register">Regístrate</Link>
+      </p>
     </form>
   );
 }

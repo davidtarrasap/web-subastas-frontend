@@ -5,7 +5,7 @@
     flex-direction: row;
     justify-content: center; /* Centrar la barra */
     align-items: center;
-    gap: 15px; 
+    /*gap: 1%; */
     color: #001a40;
     position: relative; /* Permite que las sugerencias se mantengan dentro */
 }
@@ -31,9 +31,10 @@
     background: white;
     display: flex;
     align-items: center;
-    border-radius: 30px; 
-    width: 65%; 
-    position: relative; /* Para que las sugerencias aparezcan justo debajo */
+    border-radius: 30px;
+    width: 75%; 
+    position: relative; 
+    margin-left: 10%;
 }
 
 
@@ -53,7 +54,7 @@
     border: none;
     background: #f0f0f0;
     padding: 15px;
-    font-size: 15px;
+    font-size: 13px;
     border-end-end-radius: 30px;
     border-top-right-radius: 30px;
     color: #001a40;
@@ -61,16 +62,18 @@
 
 .priceFilters {
     display: flex;
-    gap: 10px;
+    gap: 6px;
     padding: 1%;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
 .priceInput {
-    width: 100px;
-    padding: 8px;
+    width: 80px;
+    padding: 6px;
     border: 1px solid #ccc;
     border-radius: 5px;
-    font-size: 14px;
+    font-size: 12px;
     outline: none;
     color: #001a40;
     background-color: white;
@@ -101,10 +104,9 @@
 
 /* ICONOS */
 .icon {
-    font-size: 20px;
+    font-size: 25px;
     color:#001a40;
-    margin-right: 10px;
-    margin-left: 10px;
+    padding-left: 1%;
     transition: transform 0.3s ease;
 }
 .icon:hover {

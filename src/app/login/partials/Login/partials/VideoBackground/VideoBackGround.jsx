@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "@/components/Login/styles.module.css";
+import styles from "@/app/login/partials/Login/styles.module.css";
 
 export default function VideoBackGround() {
 

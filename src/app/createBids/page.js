@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 // import { useSearchParams } from "next/navigation";
-import BidsForm from "@/components/CreateBids/BidsForm";
-import styles from "@/components/CreateBids/styles.module.css";
+import BidsForm from "@/app/createBids/partials/CreateBids/BidsForm";
+import styles from "@/app/createBids/partials/CreateBids/styles.module.css";
 import HeaderSimple from "@/components/Header/HeaderLR";
-import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
+import VideoBackground from "@/app/login/partials/Login/partials/VideoBackground/VideoBackGround";
 // import { Suspense } from "react";
 
 export default function BidsFormPage() {

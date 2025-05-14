@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { useApiManager } from "@/hooks/useApiManager";
 import HeaderSimple from "@/components/Header/HeaderLR";
-import VideoBackground from "@/components/Login/partials/VideoBackground/VideoBackGround";
+import VideoBackground from "@/app/login/partials/Login/partials/VideoBackground/VideoBackGround";
 
 const ChangePasswordPage = () => {
   const [currentPassword, setCurrentPassword] = useState("");
@@ -40,7 +40,7 @@ const ChangePasswordPage = () => {
 
     try {
       const response = await fetch(
-        "https://backend-app-aesthetic-3.onrender.com/api/users/change-password/",
+        "https://backend-app-aesthetic-5.onrender.com/api/users/change-password/",
         {
           method: "POST",
           headers: {
