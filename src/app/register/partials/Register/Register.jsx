@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "@/app/register/partials/Register/styles.module.css";
 import TextField from '@mui/material/TextField';
-
+import { useApiManager } from "@/hooks/useApiManager";
+import { API_URL } from "@/hooks/useApiManager";
 
 const citiesPerRegion = {
   madrid: ["madrid", "las rozas", "pozuelo", "majadahonda"],
@@ -19,6 +20,7 @@ export default function RegisterForm() {
   const [cities, setCities] = useState([]);
   const [region, setRegion] = useState("");
   const router = useRouter();
+  const {get, post, put, del} = useApiManager();
   
   useEffect(() => {
     setCities(citiesPerRegion[region] || []);
@@ -62,37 +64,13 @@ export default function RegisterForm() {
       municipality: data.city,
       password: data.password,
     };
-  
+
     try {
-      const response = await fetch ("https://backend-app-aesthetic-5.onrender.com/api/users/register/", {
-      // const response = await fetch ("https://localhost:8000/api/users/register/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(userData),
-      });
-
-      const contentType = response.headers.get("content-type");
-      if (!contentType || !contentType.includes("application/json")) {
-        const text = await response.text();
-        console.error("Respuesta no JSON:", text);
-        throw new Error("La respuesta del servidor no es JSON");
-      }
-
-      const responseData = await response.json();
-
-      if (response.ok) {
-        alert("Usuario registrado correctamente!");
-        router.push("/login");
-      } else {
-        alert(
-          `Error al registrar el usuario: ${responseData.detail || responseData.message || "Error desconocido"}`
-        );
-      }
+      const respose = await post("api/users/register/", userData);
+      alert("Usuario registrado correctamente!");
+      router.push("/login");
     } catch (error) {
-      console.error("Error en la solicitud:", error);
-      alert("Hubo un problema al enviar la solicitud de registro del usuario");
+      alert(`Error al registrar el usuario: ${responseData.detail || responseData.message || "Error desconocido"}`);
     }
   };
 
@@ -107,15 +85,6 @@ export default function RegisterForm() {
           size="small"
           required
         />
-        {/* <label htmlFor="surname">Apellidos</label>
-        <TextField
-          id="surname"
-          name="surname"
-          label="Required"
-          placeholder="Introduce tus apellidos"
-          size="small"
-          required
-        /> */}
 
         <label htmlFor="dateOfBirth">Fecha de nacimiento</label>
         <TextField
@@ -151,26 +120,6 @@ export default function RegisterForm() {
             </option>
           ))}
         </select>
-
-        {/* <label htmlFor="street">Calle</label>
-        <TextField
-          id="street"
-          name="street"
-          label="Required"
-          placeholder="Introduce tu calle"
-          size="small"
-          required
-        />
-
-        <label htmlFor="code">Código postal</label>
-        <TextField
-          id="code"
-          name="code"
-          label="Required"
-          placeholder="Introduce tu código postal"
-          size="small"
-          required
-        /> */}
 
         <label htmlFor="email">Correo</label>
         <TextField
